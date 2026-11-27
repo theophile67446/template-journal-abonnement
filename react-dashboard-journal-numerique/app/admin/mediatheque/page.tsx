@@ -2,7 +2,7 @@ import { getSession } from "@/lib/session";
 import AdminHeader from "@/components/AdminHeader";
 import MediathequeClient from "./MediathequeClient";
 
-const STRAPI = process.env.STRAPI_URL ?? "http://localhost:1337"; // internal Strapi (docker: strapi-ct:1337, local: localhost:1337)
+const STRAPI = process.env.STRAPI_URL ?? "http://localhost:1337"; // internal Strapi (docker: strapi-journal-numerique:1337, local: localhost:1337)
 
 export default async function MediathequePage() {
   const session = await getSession();

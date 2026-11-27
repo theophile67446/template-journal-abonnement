@@ -670,7 +670,7 @@ export async function searchReader(params: { q: string; type?: string; dateFrom?
 
 export async function registerCurrentDevice(subscriberId: string) {
   const fingerprint = [
-    Application.applicationId ?? "mobile-ab-ct",
+    Application.applicationId ?? "expo-abonnement-numerique",
     Device.brand ?? "device",
     Device.modelName ?? "model",
     Device.osName ?? "os",

@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-const CT_BACK_URL = (process.env.CT_BACK_URL || process.env.STRAPI_CT_URL || "http://strapi-ct:1337").replace(/\/$/, "");
-const CT_BACK_API_TOKEN = process.env.CT_BACK_API_TOKEN || process.env.STRAPI_API_TOKEN || "";
+const STRAPI_JOURNAL_NUMERIQUE_URL = (process.env.STRAPI_JOURNAL_NUMERIQUE_URL || process.env.STRAPI_CT_URL || "http://strapi-journal-numerique:1337").replace(/\/$/, "");
+const STRAPI_JOURNAL_NUMERIQUE_API_TOKEN = process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN || process.env.STRAPI_API_TOKEN || "";
 
 export async function POST(req: NextRequest) {
   const { email } = await req.json().catch(() => ({}));
@@ -14,11 +14,11 @@ export async function POST(req: NextRequest) {
   const normalizedEmail = email.toString().trim().toLowerCase();
 
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  if (CT_BACK_API_TOKEN) headers.Authorization = `Bearer ${CT_BACK_API_TOKEN}`;
+  if (STRAPI_JOURNAL_NUMERIQUE_API_TOKEN) headers.Authorization = `Bearer ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}`;
 
   // Trouver le subscriber
   const findRes = await fetch(
-    `${CT_BACK_URL}/api/ct-subscribers?filters[email][$eqi]=${encodeURIComponent(normalizedEmail)}&fields[0]=documentId&fields[1]=name&fields[2]=email&pagination[pageSize]=1`,
+    `${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers?filters[email][$eqi]=${encodeURIComponent(normalizedEmail)}&fields[0]=documentId&fields[1]=name&fields[2]=email&pagination[pageSize]=1`,
     { headers, cache: "no-store", signal: AbortSignal.timeout(8_000) }
   );
   const findData = await findRes.json().catch(() => null);
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
   const token = Math.random().toString(36).substring(2, 8).toUpperCase();
   const expiry = new Date(Date.now() + 60 * 60 * 1000).toISOString(); // 1h
 
-  await fetch(`${CT_BACK_URL}/api/ct-subscribers/${subscriber.documentId}`, {
+  await fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers/${subscriber.documentId}`, {
     method: "PUT",
     headers,
     body: JSON.stringify({ data: { resetToken: token, resetTokenExpiry: expiry } }),

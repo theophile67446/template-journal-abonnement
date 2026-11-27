@@ -11,13 +11,13 @@ if (-not (Test-Path $SshKey)) {
 }
 
 $files = @(
-  @{ Local = "$Root\abonnement\lib\landing-links.ts"; Remote = "/tmp/abonnement/lib/landing-links.ts" },
-  @{ Local = "$Root\abonnement\lib\ct-links.ts"; Remote = "/tmp/abonnement/lib/ct-links.ts" },
-  @{ Local = "$Root\abonnement\components\landing\LandingHero.tsx"; Remote = "/tmp/abonnement/components/landing/LandingHero.tsx" },
-  @{ Local = "$Root\abonnement\components\landing\LandingPlans.tsx"; Remote = "/tmp/abonnement/components/landing/LandingPlans.tsx" },
-  @{ Local = "$Root\abonnement\Dockerfile"; Remote = "/tmp/abonnement/Dockerfile" },
-  @{ Local = "$Root\ct\front-ct\lib\abonnementLinks.ts"; Remote = "/tmp/front-ct/lib/abonnementLinks.ts" },
-  @{ Local = "$Root\ct\front-ct\Dockerfile"; Remote = "/tmp/front-ct/Dockerfile" }
+  @{ Local = "$Root\next-abonnement-numerique\lib\landing-links.ts"; Remote = "/tmp/next-abonnement-numerique/lib/landing-links.ts" },
+  @{ Local = "$Root\next-abonnement-numerique\lib\ct-links.ts"; Remote = "/tmp/next-abonnement-numerique/lib/ct-links.ts" },
+  @{ Local = "$Root\next-abonnement-numerique\components\landing\LandingHero.tsx"; Remote = "/tmp/next-abonnement-numerique/components/landing/LandingHero.tsx" },
+  @{ Local = "$Root\next-abonnement-numerique\components\landing\LandingPlans.tsx"; Remote = "/tmp/next-abonnement-numerique/components/landing/LandingPlans.tsx" },
+  @{ Local = "$Root\next-abonnement-numerique\Dockerfile"; Remote = "/tmp/next-abonnement-numerique/Dockerfile" },
+  @{ Local = "$Root\ct\next-journal-numerique\lib\abonnementLinks.ts"; Remote = "/tmp/next-journal-numerique/lib/abonnementLinks.ts" },
+  @{ Local = "$Root\ct\next-journal-numerique\Dockerfile"; Remote = "/tmp/next-journal-numerique/Dockerfile" }
 )
 
 foreach ($f in $files) {
@@ -34,24 +34,24 @@ set -e
 echo "=== Deploy returnUrl + landing login fix — $(date -Iseconds) ==="
 
 echo "=== Build abonnement ==="
-cd /tmp/abonnement
+cd /tmp/next-abonnement-numerique
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_CT_URL=https://srv1603650.hstgr.cloud:444 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 
-echo "=== Build front-ct ==="
-cd /tmp/front-ct
+echo "=== Build next-journal-numerique ==="
+cd /tmp/next-journal-numerique
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
   --build-arg NEXT_PUBLIC_CT_URL=https://srv1603650.hstgr.cloud:444 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 
-echo "=== Recreate nextjs + nextjs-ct ==="
+echo "=== Recreate nextjs + next-journal-numerique ==="
 cd /opt/ct
-docker compose up -d --no-deps --force-recreate nextjs nextjs-ct
+docker compose up -d --no-deps --force-recreate nextjs next-journal-numerique
 docker compose restart nginx
 
 echo "=== Smoke ==="

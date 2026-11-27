@@ -1,11 +1,11 @@
-# Deploy front-ct (blog) to VPS
-# Usage (from ct/front-ct):
+# Deploy next-journal-numerique (blog) to VPS
+# Usage (from ct/next-journal-numerique):
 #   powershell -ExecutionPolicy Bypass -File scripts/deploy-vps.ps1
 #   powershell -ExecutionPolicy Bypass -File scripts/deploy-vps.ps1 -SkipGitPush
 #
 # This replicates the manual steps from DEPLOY.md but from your Windows machine:
 # - (optionally) git push (triggers GH Actions too)
-# - ssh to VPS, update /tmp/front-ct, docker build the image, restart nextjs-ct
+# - ssh to VPS, update /tmp/next-journal-numerique, docker build the image, restart next-journal-numerique
 
 param(
     [switch]$SkipGitPush
@@ -21,7 +21,7 @@ if (-not (Test-Path $SshKey)) {
     throw "SSH key not found: $SshKey"
 }
 
-Write-Host "=== front-ct VPS deploy ===" -ForegroundColor Cyan
+Write-Host "=== next-journal-numerique VPS deploy ===" -ForegroundColor Cyan
 Write-Host "Project: $ProjectRoot"
 Write-Host "VPS: $VpsHost"
 Write-Host ""
@@ -46,41 +46,41 @@ if (-not $SkipGitPush) {
 $RemoteScript = @"
 #!/bin/bash
 set -e
-echo "=== [front-ct] pull latest in /tmp/front-ct ==="
-cd /tmp/front-ct
+echo "=== [next-journal-numerique] pull latest in /tmp/next-journal-numerique ==="
+cd /tmp/next-journal-numerique
 git fetch origin main
 git reset --hard origin/main
 echo "Now at commit: \$(git rev-parse --short HEAD)"
 echo "Message: \$(git log -1 --pretty=%s)"
 echo ""
-echo "=== [front-ct] docker build with all NEXT_PUBLIC envs ==="
+echo "=== [next-journal-numerique] docker build with all NEXT_PUBLIC envs ==="
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
   --build-arg NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true \
-  -t nextjs-ct:latest \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t next-journal-numerique:latest \
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 echo ""
-echo "=== [front-ct] restart nextjs-ct (force recreate) ==="
+echo "=== [next-journal-numerique] restart next-journal-numerique (force recreate) ==="
 cd /opt/ct
-docker compose up -d --no-deps --force-recreate nextjs-ct
+docker compose up -d --no-deps --force-recreate next-journal-numerique
 docker image prune -f
 echo ""
-echo "=== [front-ct] reload nginx (Docker DNS upstream) ==="
+echo "=== [next-journal-numerique] reload nginx (Docker DNS upstream) ==="
 docker compose exec -T nginx nginx -t && docker compose exec -T nginx nginx -s reload
 echo ""
-echo "=== [front-ct] status ==="
-docker compose ps nextjs-ct
+echo "=== [next-journal-numerique] status ==="
+docker compose ps next-journal-numerique
 echo ""
-echo "=== [front-ct] logs tail ==="
-docker logs --tail=20 ct-nextjs-ct-1 2>&1 | cat
+echo "=== [next-journal-numerique] logs tail ==="
+docker logs --tail=20 ct-next-journal-numerique-1 2>&1 | cat
 echo ""
-echo "Deploy of front-ct finished. Public: https://srv1603650.hstgr.cloud:444"
+echo "Deploy of next-journal-numerique finished. Public: https://srv1603650.hstgr.cloud:444"
 "@
 
-$localSh = Join-Path $env:TEMP "front-ct-deploy-$Timestamp.sh"
-$remoteSh = "/tmp/front-ct-deploy-$Timestamp.sh"
+$localSh = Join-Path $env:TEMP "next-journal-numerique-deploy-$Timestamp.sh"
+$remoteSh = "/tmp/next-journal-numerique-deploy-$Timestamp.sh"
 
 Set-Content -Path $localSh -Value $RemoteScript -Encoding ASCII
 
@@ -91,8 +91,8 @@ Write-Host ">>> Running build + deploy on VPS (this can take time on first build
 ssh -o BatchMode=yes -o StrictHostKeyChecking=no -i $SshKey $VpsHost "bash $remoteSh"
 
 Write-Host ""
-Write-Host "=== front-ct deploy complete ===" -ForegroundColor Green
+Write-Host "=== next-journal-numerique deploy complete ===" -ForegroundColor Green
 Write-Host "Check: https://srv1603650.hstgr.cloud:444" 
-Write-Host "Also via GH Actions if push was done: https://github.com/theophile67446/front-blog-ct/actions"
+Write-Host "Also via GH Actions if push was done: https://github.com/theophile67446/next-journal-numerique/actions"
 
 Remove-Item $localSh -Force -ErrorAction SilentlyContinue

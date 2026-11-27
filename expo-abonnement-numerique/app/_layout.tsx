@@ -25,7 +25,7 @@ function mapWebUrlToAppRoute(rawUrl: string): string | null {
   try {
     const parsed = Linking.parse(rawUrl);
     const hostname = (parsed.hostname || "").toLowerCase();
-    // Schéma natif (mobileabct://...) : expo-router gère déjà.
+    // Schéma natif (expo-abonnement-numerique://...) : expo-router gère déjà.
     if (parsed.scheme && parsed.scheme !== "https" && parsed.scheme !== "http") {
       return null;
     }

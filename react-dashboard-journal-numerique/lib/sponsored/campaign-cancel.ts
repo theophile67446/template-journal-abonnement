@@ -2,7 +2,7 @@ import "server-only";
 
 import { strapiRestFetch } from "@/lib/sponsored/rest";
 
-const API_TOKEN = process.env.CT_STRAPI_API_TOKEN ?? process.env.STRAPI_API_TOKEN ?? "";
+const API_TOKEN = process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN ?? process.env.STRAPI_API_TOKEN ?? "";
 
 export async function cancelCampaignForAdmin(
   token: string,

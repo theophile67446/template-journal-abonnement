@@ -21,17 +21,17 @@ La plateforme CT est une architecture **découplée (headless)** composée de de
                           │ HTTPS
 ┌─────────────────────────▼───────────────────────────────────────────┐
 │                   NGINX (Reverse Proxy + SSL)                       │
-│   Port 444 → nextjs-ct:3000  │  Port 1338 → strapi-ct:1337         │
+│   Port 444 → next-journal-numerique:3000  │  Port 1338 → strapi-journal-numerique:1337         │
 └────────────┬────────────────────────────┬───────────────────────────┘
              │                            │
 ┌────────────▼────────────┐  ┌────────────▼────────────┐
-│     FRONT-CT            │  │     BACK-CT             │
+│     next-journal-numerique            │  │     strapi-journal-numerique             │
 │  Next.js 16 (SSR/SSG)   │  │  Strapi v5 (Headless)   │
 │  Port interne : 3000    │  │  Port interne : 1337    │
 │  React 19 / TypeScript  │  │  Node.js 20 / TypeScript│
 └────────────┬────────────┘  └────────────┬────────────┘
              │ HTTP interne                │
-             │ (strapi-ct:1337)            │
+             │ (strapi-journal-numerique:1337)            │
              └────────────────────────────┘
                                           │
                           ┌───────────────▼───────────────┐
@@ -44,14 +44,14 @@ La plateforme CT est une architecture **découplée (headless)** composée de de
 ## 1.2 Flux de données
 
 ### Rendu SSR (Server-Side Rendering)
-Les pages Next.js appellent l'API Strapi **côté serveur** via le réseau Docker interne (`http://strapi-ct:1337`). Ce flux ne passe jamais par Internet, garantissant vitesse et sécurité.
+Les pages Next.js appellent l'API Strapi **côté serveur** via le réseau Docker interne (`http://strapi-journal-numerique:1337`). Ce flux ne passe jamais par Internet, garantissant vitesse et sécurité.
 
 ### Rendu côté navigateur (Client-Side)
 Les hooks React (`useArticles`, `useJobs`, etc.) appellent l'API Strapi via l'URL publique HTTPS (`https://srv1603650.hstgr.cloud:1338`). Ce flux passe par Nginx.
 
 ### Variable d'environnement duale
 ```
-STRAPI_URL=http://strapi-ct:1337          # SSR server-side (réseau Docker interne)
+STRAPI_URL=http://strapi-journal-numerique:1337          # SSR server-side (réseau Docker interne)
 NEXT_PUBLIC_STRAPI_URL=https://....:1338  # Client-side (navigateur, baked at build time)
 ```
 
@@ -67,7 +67,7 @@ NEXT_PUBLIC_STRAPI_URL=https://....:1338  # Client-side (navigateur, baked at bu
 
 # PARTIE II — STACK TECHNOLOGIQUE
 
-## 2.1 Frontend — front-ct
+## 2.1 Frontend — next-journal-numerique
 
 | Technologie | Version | Rôle |
 |---|---|---|
@@ -94,7 +94,7 @@ NEXT_PUBLIC_STRAPI_URL=https://....:1338  # Client-side (navigateur, baked at bu
 | **input-otp** | 1.x | Champ OTP (2FA) |
 | **cmdk** | 1.x | Palette de commandes (Command K) |
 
-## 2.2 Backend — back-ct
+## 2.2 Backend — strapi-journal-numerique
 
 | Technologie | Version | Rôle |
 |---|---|---|
@@ -123,10 +123,10 @@ NEXT_PUBLIC_STRAPI_URL=https://....:1338  # Client-side (navigateur, baked at bu
 
 # PARTIE III — STRUCTURE DES PROJETS
 
-## 3.1 Structure front-ct
+## 3.1 Structure next-journal-numerique
 
 ```
-front-ct/
+next-journal-numerique/
 ├── app/                          # Routes Next.js (App Router)
 │   ├── layout.tsx                # Layout racine (Providers, fonts)
 │   ├── page.tsx                  # Page d'accueil (/)
@@ -182,10 +182,10 @@ front-ct/
 └── Dockerfile                    # Image Docker (multi-stage)
 ```
 
-## 3.2 Structure back-ct
+## 3.2 Structure strapi-journal-numerique
 
 ```
-back-ct/
+strapi-journal-numerique/
 ├── src/
 │   ├── api/                      # 21 Content Types API
 │   │   ├── article/
@@ -247,7 +247,7 @@ back-ct/
 
 | Environnement | SGBD | Version | Justification |
 |---|---|---|---|
-| Production (back-ct) | MySQL | 8.0 | Performance, fiabilité, compatibilité Strapi |
+| Production (strapi-journal-numerique) | MySQL | 8.0 | Performance, fiabilité, compatibilité Strapi |
 | Développement local | SQLite | 3.x | Pas d'installation requise |
 | Fallback supporté | PostgreSQL | 16.x | Supporté par la config Strapi |
 
@@ -621,44 +621,44 @@ Tailwind CSS responsive avec breakpoints :
 | OS | Ubuntu (Linux) |
 | Accès | SSH (clé RSA) |
 | Répertoire Docker | `/opt/ct` |
-| Répertoires sources | `/tmp/back-ct` et `/tmp/front-ct` |
+| Répertoires sources | `/tmp/strapi-journal-numerique` et `/tmp/next-journal-numerique` |
 
 ## 7.2 Configuration Docker Compose (Production)
 
 ```yaml
 services:
-  mysql:          # MySQL 8.0 — base de données back-ct
-  strapi-ct:      # Strapi v5 — API back-ct (port interne 1337)
-  nextjs-ct:      # Next.js 16 — frontend front-ct (port interne 3000)
+  mysql:          # MySQL 8.0 — base de données strapi-journal-numerique
+  strapi-journal-numerique:      # Strapi v5 — API strapi-journal-numerique (port interne 1337)
+  next-journal-numerique:      # Next.js 16 — frontend next-journal-numerique (port interne 3000)
   nginx:          # Reverse proxy SSL (ports publics 444 et 1338)
 
   # Services colocalisés (projet abonnement)
-  postgres:       # PostgreSQL 16 — base de données back-abonnement
-  strapi:         # Strapi v5 — API back-abonnement (port interne 1337)
+  postgres:       # PostgreSQL 16 — base de données strapi-abonnement-numerique
+  strapi:         # Strapi v5 — API strapi-abonnement-numerique (port interne 1337)
   nextjs:         # Next.js — frontend abonnement (port interne 3000)
 ```
 
-**Réseau interne :** `ct-net` (bridge Docker) — tous les services communiquent par nom de service.
+**Réseau interne :** `journal-numerique-net` (bridge Docker) — tous les services communiquent par nom de service.
 
 **Volumes persistants :**
 - `mysql_data` : Données MySQL
-- `strapi_ct_uploads` : Médias uploadés dans back-ct (`/app/public/uploads`)
+- `strapi_journal_numerique_uploads` : Médias uploadés dans strapi-journal-numerique (`/app/public/uploads`)
 
 ## 7.3 Configuration Nginx
 
 | Port public | Destination | Service |
 |---|---|---|
 | `80` | Redirect HTTPS | — |
-| `443` | `http://nextjs:3000` | Abonnement (front) |
-| `444` | `http://nextjs-ct:3000` | CT Frontend |
-| `1337` | `http://strapi:1337` | Abonnement (API Strapi) |
-| `1338` | `http://strapi-ct:1337` | CT API Strapi |
+| `443` | `http://next-abonnement-numerique:3000` | Abonnement (front) |
+| `444` | `http://next-journal-numerique:3000` | CT Frontend |
+| `1337` | `http://strapi-abonnement-numerique:1337` | Abonnement (API Strapi) |
+| `1338` | `http://strapi-journal-numerique:1337` | CT API Strapi |
 
 **SSL :** Certificats Let's Encrypt montés depuis `/etc/letsencrypt` (wildcard ou domaine spécifique).
 
 ## 7.4 Dockerfiles
 
-### Dockerfile front-ct (multi-stage)
+### Dockerfile next-journal-numerique (multi-stage)
 
 ```dockerfile
 # Stage 1 : Installation des dépendances
@@ -680,7 +680,7 @@ CMD ["node", "server.js"]     # Serveur Next.js standalone
 
 **Point critique** : `NEXT_PUBLIC_STRAPI_URL` est une variable **baked at build time**. Elle doit être fournie lors du `docker build` via `--build-arg`. Elle ne peut pas être changée sans reconstruire l'image.
 
-### Dockerfile back-ct
+### Dockerfile strapi-journal-numerique
 
 ```dockerfile
 FROM node:20-alpine
@@ -692,15 +692,15 @@ CMD ["npm", "run", "start"]
 
 ## 7.5 Variables d'environnement
 
-### front-ct
+### next-journal-numerique
 
 | Variable | Type | Description |
 |---|---|---|
 | `NEXT_PUBLIC_STRAPI_URL` | Build-time | URL publique Strapi (navigateur) — ex: `https://srv:1338` |
-| `STRAPI_URL` | Runtime | URL interne Strapi (SSR) — ex: `http://strapi-ct:1337` |
+| `STRAPI_URL` | Runtime | URL interne Strapi (SSR) — ex: `http://strapi-journal-numerique:1337` |
 | `STRAPI_API_TOKEN` | Runtime | Token d'accès API Strapi |
 
-### back-ct
+### strapi-journal-numerique
 
 | Variable | Type | Description |
 |---|---|---|
@@ -730,25 +730,25 @@ CMD ["npm", "run", "start"]
 
 ## 7.6 Procédure de déploiement (Production)
 
-### Déployer front-ct
+### Déployer next-journal-numerique
 
 ```bash
 # Sur le VPS
-cd /tmp/front-ct && git pull
+cd /tmp/next-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps nextjs-ct
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps next-journal-numerique
 docker image prune -f
 ```
 
-### Déployer back-ct
+### Déployer strapi-journal-numerique
 
 ```bash
 # Sur le VPS
-cd /tmp/back-ct && git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps strapi-ct
+cd /tmp/strapi-journal-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps strapi-journal-numerique
 docker image prune -f
 ```
 
@@ -774,7 +774,7 @@ healthcheck:
   start_period: 30s
 ```
 
-`strapi-ct` démarre uniquement après validation du healthcheck MySQL (`condition: service_healthy`).
+`strapi-journal-numerique` démarre uniquement après validation du healthcheck MySQL (`condition: service_healthy`).
 
 ### Vérification manuelle de l'état des services
 
@@ -783,10 +783,10 @@ healthcheck:
 docker compose -f /opt/ct/docker-compose.yml ps
 
 # Logs Strapi CT
-docker compose -f /opt/ct/docker-compose.yml logs --tail=50 strapi-ct
+docker compose -f /opt/ct/docker-compose.yml logs --tail=50 strapi-journal-numerique
 
 # Logs Next.js CT
-docker compose -f /opt/ct/docker-compose.yml logs --tail=50 nextjs-ct
+docker compose -f /opt/ct/docker-compose.yml logs --tail=50 next-journal-numerique
 ```
 
 ---
@@ -823,7 +823,7 @@ Aucun secret ne doit apparaître dans le code source ou les images Docker. Les v
 
 ## 8.4 Isolation réseau Docker
 
-Tous les containers communiquent sur le réseau privé `ct-net`. Seul Nginx expose des ports vers l'extérieur. MySQL et Strapi ne sont jamais accessibles directement depuis Internet.
+Tous les containers communiquent sur le réseau privé `journal-numerique-net`. Seul Nginx expose des ports vers l'extérieur. MySQL et Strapi ne sont jamais accessibles directement depuis Internet.
 
 ---
 
@@ -914,7 +914,7 @@ Le seed respecte l'ordre des dépendances entre Content Types :
 ## 10.3 Commande de seed sur le VPS
 
 ```bash
-docker exec -it ct-strapi-ct-1 npm run seed:ct
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:ct
 ```
 
 ---
@@ -925,19 +925,19 @@ docker exec -it ct-strapi-ct-1 npm run seed:ct
 
 ```bash
 # Logs temps réel
-docker compose -f /opt/ct/docker-compose.yml logs -f strapi-ct
-docker compose -f /opt/ct/docker-compose.yml logs -f nextjs-ct
+docker compose -f /opt/ct/docker-compose.yml logs -f strapi-journal-numerique
+docker compose -f /opt/ct/docker-compose.yml logs -f next-journal-numerique
 
 # Logs des 50 dernières lignes
-docker compose -f /opt/ct/docker-compose.yml logs --tail=50 strapi-ct
+docker compose -f /opt/ct/docker-compose.yml logs --tail=50 strapi-journal-numerique
 ```
 
 ## 11.2 Indicateurs de bon fonctionnement
 
 | Service | Indicateur attendu dans les logs |
 |---|---|
-| `strapi-ct` | `Strapi started successfully` — `Launched in ~8000ms` |
-| `nextjs-ct` | `✓ Ready in 0ms` |
+| `strapi-journal-numerique` | `Strapi started successfully` — `Launched in ~8000ms` |
+| `next-journal-numerique` | `✓ Ready in 0ms` |
 | `mysql` | `healthcheck: healthy` (dans `docker compose ps`) |
 | `nginx` | Pas d'erreur `[emerg]` ou `[crit]` |
 
@@ -950,7 +950,7 @@ docker exec ct-mysql-1 mysqldump -u root -p${MYSQL_ROOT_PASSWORD} strapi_ct > ba
 ```
 
 **Médias uploadés :**
-Les médias sont stockés dans le volume Docker `strapi_ct_uploads` (`/app/public/uploads`). Une sauvegarde régulière vers Cloudflare R2 ou un stockage distant est recommandée.
+Les médias sont stockés dans le volume Docker `strapi_journal_numerique_uploads` (`/app/public/uploads`). Une sauvegarde régulière vers Cloudflare R2 ou un stockage distant est recommandée.
 
 ## 11.4 Espace disque
 
@@ -977,27 +977,27 @@ docker system prune -f
 
 ## 12.2 Installation et démarrage
 
-### back-ct (Strapi)
+### strapi-journal-numerique (Strapi)
 
 ```bash
-cd ct/back-ct
+cd ct/strapi-journal-numerique
 cp .env.example .env        # Créer le fichier d'environnement
 # Configurer DATABASE_CLIENT=sqlite pour dev (aucune installation requise)
 npm install --legacy-peer-deps
 npm run develop             # Démarre sur http://localhost:1337
 ```
 
-### front-ct (Next.js)
+### next-journal-numerique (Next.js)
 
 ```bash
-cd ct/front-ct
+cd ct/next-journal-numerique
 cp .env.local.example .env.local
 # NEXT_PUBLIC_STRAPI_URL=http://localhost:1337
 npm install --legacy-peer-deps
 npm run dev                 # Démarre sur http://localhost:3000
 ```
 
-## 12.3 Environnement de développement `.env.local` (front-ct)
+## 12.3 Environnement de développement `.env.local` (next-journal-numerique)
 
 ```env
 NEXT_PUBLIC_STRAPI_URL=http://localhost:1337
@@ -1030,10 +1030,10 @@ URL prod     : https://srv1603650.hstgr.cloud:1338/admin
 
 | Repo | URL | Visibilité |
 |---|---|---|
-| `front-blog-ct` | `github.com/theophile67446/front-blog-ct` | Public |
-| `back-blog-ct` | `github.com/theophile67446/back-blog-ct` | Public |
-| `abonnement-cameroun-tribune` | `github.com/theophile67446/abonnement-cameroun-tribune` | Privé |
-| `back-abonnement-ct` | `github.com/theophile67446/back-abonnement-ct` | Privé |
+| `next-journal-numerique` | `github.com/theophile67446/next-journal-numerique` | Public |
+| `strapi-journal-numerique` | `github.com/theophile67446/strapi-journal-numerique` | Public |
+| `next-abonnement-numerique` | `github.com/theophile67446/next-abonnement-numerique` | Privé |
+| `strapi-abonnement-numerique` | `github.com/theophile67446/strapi-abonnement-numerique` | Privé |
 
 ---
 

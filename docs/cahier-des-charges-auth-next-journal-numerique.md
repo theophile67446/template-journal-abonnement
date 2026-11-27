@@ -1,9 +1,9 @@
-# Cahier des Charges — Séparation des responsabilités Auth : front-ct / back-ct
+# Cahier des Charges — Séparation des responsabilités Auth : next-journal-numerique / strapi-journal-numerique
 
 **Version :** 1.0  
 **Date :** 2026-06-29  
 **Auteur :** Analyse codebase Cameroon Tribune  
-**Périmètre :** front-ct · back-ct · custom-back-ct · migration depuis back-abonnement
+**Périmètre :** next-journal-numerique · strapi-journal-numerique · react-dashboard-journal-numerique · migration depuis strapi-abonnement-numerique
 
 ---
 
@@ -13,7 +13,7 @@
 
 ```
 ┌─────────────┐   SSO bootstrap   ┌──────────────────┐   Strapi REST   ┌─────────────────────┐
-│  front-ct   │ ────────────────► │   abonnement     │ ──────────────► │  back-abonnement    │
+│  next-journal-numerique   │ ────────────────► │   abonnement     │ ──────────────► │  strapi-abonnement-numerique    │
 │  (port 444) │                   │   (port 443)     │                 │  Strapi v5 (p. 1337)│
 │             │  cookie ct-session│                  │                 │  collection:         │
 │  /connexion │ ◄──────────────── │  /connexion      │                 │  - subscriber        │
@@ -22,9 +22,9 @@
 └─────────────┘                   └──────────────────┘                 └─────────────────────┘
 ```
 
-**Problème :** front-ct délègue toute l'authentification et la gestion des abonnés à `abonnement`. Les utilisateurs de front-ct (lecteurs CT) partagent leur base avec le portail abonnement.
+**Problème :** next-journal-numerique délègue toute l'authentification et la gestion des abonnés à `abonnement`. Les utilisateurs de next-journal-numerique (lecteurs CT) partagent leur base avec le portail abonnement.
 
-### 1.2 Ce qui existe déjà dans front-ct
+### 1.2 Ce qui existe déjà dans next-journal-numerique
 
 | Fichier/Page | État | Usage actuel |
 |---|---|---|
@@ -43,22 +43,22 @@
 | `app/api/auth/logout/route.ts` | Actif | POST → efface cookies + notifie abonnement |
 | `app/api/auth/sso/route.ts` | Actif | GET résolution SSO |
 
-### 1.3 Ce qui existe dans back-ct (Strapi v5)
+### 1.3 Ce qui existe dans strapi-journal-numerique (Strapi v5)
 
-back-ct ne possède **aucune collection** pour les abonnés. Il gère uniquement :
+strapi-journal-numerique ne possède **aucune collection** pour les abonnés. Il gère uniquement :
 - Contenu éditorial (articles, éditions, catégories, etc.)
 - Auteurs
 - Newsletter subscribers (email uniquement, pas de compte)
 - Sponsoring (campagnes, analytics)
 
-### 1.4 Ce qui existe dans custom-back-ct (admin Next.js)
+### 1.4 Ce qui existe dans react-dashboard-journal-numerique (admin Next.js)
 
-Admin panel sur `back-ct` via login Strapi admin (`ct-admin-session` cookie).  
-Pas de gestion d'abonnés/utilisateurs front-ct.
+Admin panel sur `strapi-journal-numerique` via login Strapi admin (`ct-admin-session` cookie).  
+Pas de gestion d'abonnés/utilisateurs next-journal-numerique.
 
-### 1.5 Ce qui existe dans abonnement / back-abonnement
+### 1.5 Ce qui existe dans abonnement / strapi-abonnement-numerique
 
-- `back-abonnement` : Strapi v5 avec collections complètes :
+- `strapi-abonnement-numerique` : Strapi v5 avec collections complètes :
   - `subscriber` (email, password, accountStatus, subscription, expiry, organization, etc.)
   - `subscription`, `subscription-offer`, `organization`, `invoice`, `payment-transaction`
 - `abonnement` : Next.js avec login complet, espace abonné, gestion abonnement, kiosque, facturation
@@ -68,32 +68,32 @@ Pas de gestion d'abonnés/utilisateurs front-ct.
 1. User se connecte sur `abonnement/connexion`
 2. `abonnement/lib/session.ts` crée un JWT `ct-session` (HS256, secret `SESSION_SECRET`)
 3. Cookie `ct-session` posé avec `domain=.srv1603650.hstgr.cloud` (partagé entre sous-domaines)
-4. front-ct lit ce cookie → `sso-resolve.ts` appelle `abonnement/api/auth/sso-bootstrap` pour récupérer subscription + entitlements
-5. front-ct retourne la session enrichie via `GET /api/auth/session`
+4. next-journal-numerique lit ce cookie → `sso-resolve.ts` appelle `abonnement/api/auth/sso-bootstrap` pour récupérer subscription + entitlements
+5. next-journal-numerique retourne la session enrichie via `GET /api/auth/session`
 
 ---
 
 ## 2. Objectif
 
-**Séparer les responsabilités** : front-ct et back-ct doivent avoir leur propre base d'abonnés, indépendante de `abonnement` / `back-abonnement`.
+**Séparer les responsabilités** : next-journal-numerique et strapi-journal-numerique doivent avoir leur propre base d'abonnés, indépendante de `abonnement` / `strapi-abonnement-numerique`.
 
 ### 2.1 Cible
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│  front-ct (port 444)                                             │
+│  next-journal-numerique (port 444)                                             │
 │                                                                  │
 │  /connexion → LoginPage (local, nouveau)                        │
 │  /inscription → SignupPage (local, nouveau)                     │
 │  /mon-compte → UserAccount.tsx (existant, à activer + brancher) │
-│  /api/auth/login → vérifie contre back-ct                       │
+│  /api/auth/login → vérifie contre strapi-journal-numerique                       │
 │  /api/auth/session → lit ct-session (même cookie, même format)  │
 │  /api/auth/logout → efface cookies locaux (plus de proxy abonnt)│
 └──────────────────────┬──────────────────────────────────────────┘
-                       │ HTTP REST (interne Docker : http://strapi-ct:1337)
+                       │ HTTP REST (interne Docker : http://strapi-journal-numerique:1337)
                        ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  back-ct (Strapi v5, port 1337)                                  │
+│  strapi-journal-numerique (Strapi v5, port 1337)                                  │
 │                                                                  │
 │  Nouvelle collection : ct-subscriber                            │
 │  - email, password (bcrypt), name, phone                        │
@@ -113,7 +113,7 @@ Pas de gestion d'abonnés/utilisateurs front-ct.
 └──────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────┐
-│  custom-back-ct (admin Next.js)                                  │
+│  react-dashboard-journal-numerique (admin Next.js)                                  │
 │                                                                  │
 │  /admin/abonnes → liste + recherche des ct-subscribers          │
 │  /admin/abonnes/[id] → détail + édition                        │
@@ -128,29 +128,29 @@ Pas de gestion d'abonnés/utilisateurs front-ct.
 
 ### 3.1 Ce qui NE change PAS
 
-- L'interface front-ct (Header, Footer, composants existants)
+- L'interface next-journal-numerique (Header, Footer, composants existants)
 - Le système d'entitlements (logique `digitalArticles`, `pdfEditions`)
 - Le cookie `ct-session` (format JWT HS256 identique, même nom)
-- `abonnement` et `back-abonnement` (inchangés, continuent pour leurs abonnés)
-- Le SSO optionnel : si un utilisateur est connecté sur `abonnement`, front-ct peut toujours accepter son `ct-session` (compatibilité)
+- `abonnement` et `strapi-abonnement-numerique` (inchangés, continuent pour leurs abonnés)
+- Le SSO optionnel : si un utilisateur est connecté sur `abonnement`, next-journal-numerique peut toujours accepter son `ct-session` (compatibilité)
 - L'accès aux articles premium (logique `entitlements`)
 
 ### 3.2 Ce qui change
 
 | Composant | Avant | Après |
 |---|---|---|
-| `front-ct/app/connexion/page.tsx` | Redirect vers abonnement | LoginPage locale |
-| `front-ct/app/inscription/page.tsx` | Redirect vers abonnement | SignupPage locale |
-| `front-ct/app/account/page.tsx` | Redirect vers abonnement | UserAccount.tsx local |
-| `front-ct/app/api/auth/login/route.ts` | Proxy vers abonnement | Authentifie contre back-ct |
-| `front-ct/lib/sso-resolve.ts` | Appelle sso-bootstrap abonnement | Lit JWT local seulement |
-| `front-ct/lib/entitlements.ts` | Appelle back-abonnement | Appelle back-ct |
-| `back-ct` | Aucune collection abonné | Collections ct-subscriber + ct-subscription |
-| `custom-back-ct` | Aucune page abonnés | Section Abonnés complète |
+| `next-journal-numerique/app/connexion/page.tsx` | Redirect vers abonnement | LoginPage locale |
+| `next-journal-numerique/app/inscription/page.tsx` | Redirect vers abonnement | SignupPage locale |
+| `next-journal-numerique/app/account/page.tsx` | Redirect vers abonnement | UserAccount.tsx local |
+| `next-journal-numerique/app/api/auth/login/route.ts` | Proxy vers abonnement | Authentifie contre strapi-journal-numerique |
+| `next-journal-numerique/lib/sso-resolve.ts` | Appelle sso-bootstrap abonnement | Lit JWT local seulement |
+| `next-journal-numerique/lib/entitlements.ts` | Appelle strapi-abonnement-numerique | Appelle strapi-journal-numerique |
+| `strapi-journal-numerique` | Aucune collection abonné | Collections ct-subscriber + ct-subscription |
+| `react-dashboard-journal-numerique` | Aucune page abonnés | Section Abonnés complète |
 
 ---
 
-## 4. Base de données back-ct
+## 4. Base de données strapi-journal-numerique
 
 ### 4.1 Collection `ct-subscriber`
 
@@ -232,7 +232,7 @@ Pas de gestion d'abonnés/utilisateurs front-ct.
 }
 ```
 
-### 4.3 Routes API custom dans back-ct
+### 4.3 Routes API custom dans strapi-journal-numerique
 
 Créer `src/api/ct-auth/` avec :
 
@@ -350,7 +350,7 @@ export default {
 
 #### Handler `ct-subscriber.entitlements`
 
-Lit l'en-tête `X-Account-Id` (posé par front-ct), charge la subscription liée, retourne les entitlements :
+Lit l'en-tête `X-Account-Id` (posé par next-journal-numerique), charge la subscription liée, retourne les entitlements :
 
 ```typescript
 async entitlements(ctx) {
@@ -384,29 +384,29 @@ async entitlements(ctx) {
 
 ---
 
-## 5. Modifications front-ct
+## 5. Modifications next-journal-numerique
 
 ### 5.1 `app/api/auth/login/route.ts` — réécrire
 
 **Avant :** proxy vers `abonnement/api/auth/login`  
-**Après :** appel direct à `back-ct/api/ct-auth/login`
+**Après :** appel direct à `strapi-journal-numerique/api/ct-auth/login`
 
 ```typescript
 // Nouvelle variable env requise :
-// CT_BACK_URL=http://strapi-ct:1337 (interne Docker)
-// CT_BACK_API_TOKEN=<token API back-ct>
+// STRAPI_JOURNAL_NUMERIQUE_URL=http://strapi-journal-numerique:1337 (interne Docker)
+// STRAPI_JOURNAL_NUMERIQUE_API_TOKEN=<token API strapi-journal-numerique>
 
-const CT_BACK_URL = process.env.CT_BACK_URL ?? "http://strapi-ct:1337";
-const CT_BACK_API_TOKEN = process.env.CT_BACK_API_TOKEN;
+const STRAPI_JOURNAL_NUMERIQUE_URL = process.env.STRAPI_JOURNAL_NUMERIQUE_URL ?? "http://strapi-journal-numerique:1337";
+const STRAPI_JOURNAL_NUMERIQUE_API_TOKEN = process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN;
 
 export async function POST(req: NextRequest) {
   const { email, password } = await req.json();
 
-  const upstream = await fetch(`${CT_BACK_URL}/api/ct-auth/login`, {
+  const upstream = await fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-auth/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      ...(CT_BACK_API_TOKEN ? { Authorization: `Bearer ${CT_BACK_API_TOKEN}` } : {}),
+      ...(STRAPI_JOURNAL_NUMERIQUE_API_TOKEN ? { Authorization: `Bearer ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}` } : {}),
     },
     body: JSON.stringify({ email, password }),
     signal: AbortSignal.timeout(10_000),
@@ -438,7 +438,7 @@ La fonction `createCtSession` doit signer avec `SESSION_SECRET` (même secret qu
 Retirer l'appel à `sso-bootstrap` sur abonnement. Conserver uniquement :
 
 1. Lecture du cookie `ct-session` → vérification JWT locale
-2. Si `accountType === 'subscriber'` : charger les entitlements depuis back-ct
+2. Si `accountType === 'subscriber'` : charger les entitlements depuis strapi-journal-numerique
 3. Cookie legacy `ct_front_session` : conserver en fallback
 
 ```typescript
@@ -449,7 +449,7 @@ export async function resolveSsoAuth(cookieReader: CookieReader): Promise<SsoRes
   if (ctSessionToken) {
     const jwtSession = await verifyCtSession(ctSessionToken);
     if (jwtSession?.accountType === 'subscriber' && !jwtSession.mustChangePassword) {
-      // Charger entitlements depuis back-ct (pas abonnement)
+      // Charger entitlements depuis strapi-journal-numerique (pas abonnement)
       const entitlements = await fetchCtEntitlements(jwtSession.userId);
       return {
         authenticated: true,
@@ -480,18 +480,18 @@ export async function resolveSsoAuth(cookieReader: CookieReader): Promise<SsoRes
 
 ### 5.3 `lib/entitlements.ts` — modifier `fetchSubscriberEntitlements`
 
-Pointer vers back-ct au lieu de back-abonnement :
+Pointer vers strapi-journal-numerique au lieu de strapi-abonnement-numerique :
 
 ```typescript
-const CT_BACK_URL = process.env.CT_BACK_URL ?? process.env.STRAPI_CT_URL ?? "http://strapi-ct:1337";
-const CT_BACK_API_TOKEN = process.env.CT_BACK_API_TOKEN;
+const STRAPI_JOURNAL_NUMERIQUE_URL = process.env.STRAPI_JOURNAL_NUMERIQUE_URL ?? process.env.STRAPI_CT_URL ?? "http://strapi-journal-numerique:1337";
+const STRAPI_JOURNAL_NUMERIQUE_API_TOKEN = process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN;
 
 export async function fetchSubscriberEntitlements(subscriberId: string): Promise<SubscriberEntitlements> {
-  const res = await fetch(`${CT_BACK_URL}/api/ct-subscribers/me/entitlements`, {
+  const res = await fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers/me/entitlements`, {
     headers: {
       'X-Account-Id': subscriberId,
       'X-Account-Type': 'subscriber',
-      ...(CT_BACK_API_TOKEN ? { Authorization: `Bearer ${CT_BACK_API_TOKEN}` } : {}),
+      ...(STRAPI_JOURNAL_NUMERIQUE_API_TOKEN ? { Authorization: `Bearer ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}` } : {}),
     },
     cache: 'no-store',
     signal: AbortSignal.timeout(8_000),
@@ -500,7 +500,7 @@ export async function fetchSubscriberEntitlements(subscriberId: string): Promise
 }
 ```
 
-### 5.4 Pages front-ct à créer/activer
+### 5.4 Pages next-journal-numerique à créer/activer
 
 #### `/connexion` — LoginPage locale
 
@@ -522,7 +522,7 @@ Formulaire d'inscription :
 
 ```tsx
 // Champs : nom, email, téléphone (optionnel), mot de passe, confirmation
-// POST /api/auth/signup → nouveau route handler → appel back-ct pour créer ct-subscriber
+// POST /api/auth/signup → nouveau route handler → appel strapi-journal-numerique pour créer ct-subscriber
 // Email de confirmation (optionnel phase 1)
 // Redirect vers /connexion après inscription réussie
 ```
@@ -531,7 +531,7 @@ Formulaire d'inscription :
 
 `src-pages/UserAccount.tsx` existe déjà avec toute la structure UI (mock data). Il faut :
 1. Remplacer la mock data par des appels réels à `GET /api/auth/session` (infos user) et `GET /api/user/profile` (profil complet)
-2. Ajouter route `GET /api/user/profile` → proxy vers back-ct `/api/ct-subscribers/me`
+2. Ajouter route `GET /api/user/profile` → proxy vers strapi-journal-numerique `/api/ct-subscribers/me`
 3. Connecter les onglets Abonnement, Sécurité, Notifications
 
 #### `/reinitialiser-mot-de-passe` — ResetPasswordPage
@@ -542,15 +542,15 @@ Formulaire d'inscription :
 // POST /api/auth/reset-password/confirm
 ```
 
-### 5.5 Nouvelles routes API front-ct
+### 5.5 Nouvelles routes API next-journal-numerique
 
 | Route | Méthode | Description |
 |---|---|---|
-| `/api/auth/login` | POST | **Réécrire** : authentifie contre back-ct |
+| `/api/auth/login` | POST | **Réécrire** : authentifie contre strapi-journal-numerique |
 | `/api/auth/logout` | POST | **Simplifier** : efface cookies locaux seulement |
-| `/api/auth/signup` | POST | **Créer** : inscription via back-ct |
+| `/api/auth/signup` | POST | **Créer** : inscription via strapi-journal-numerique |
 | `/api/auth/session` | GET | Inchangé |
-| `/api/user/profile` | GET | **Créer** : proxy → back-ct `/api/ct-subscribers/me` |
+| `/api/user/profile` | GET | **Créer** : proxy → strapi-journal-numerique `/api/ct-subscribers/me` |
 | `/api/user/profile` | PUT | **Créer** : mise à jour profil |
 | `/api/auth/reset-password/request` | POST | **Créer** : demande reset |
 | `/api/auth/reset-password/confirm` | POST | **Créer** : confirme reset |
@@ -558,7 +558,7 @@ Formulaire d'inscription :
 
 ---
 
-## 6. custom-back-ct — Gestion des abonnés
+## 6. react-dashboard-journal-numerique — Gestion des abonnés
 
 ### 6.1 Section dans le sidebar
 
@@ -591,7 +591,7 @@ Inspiré de `abonnement/app/admin/abonnes/` :
 ```
 
 - Appel : `GET /api/admin/ct-subscribers?page=1&search=...&status=...`
-- Route handler → proxy Strapi back-ct avec token admin
+- Route handler → proxy Strapi strapi-journal-numerique avec token admin
 
 #### `/admin/abonnes/[id]` — Détail abonné
 
@@ -623,7 +623,7 @@ Formulaire : nom, email, téléphone, mot de passe temporaire, plan d'abonnement
 - Modifier plan, dates, statut, coversDigital, coversPdf
 - Historique des changements
 
-### 6.3 Routes API custom-back-ct pour les abonnés
+### 6.3 Routes API react-dashboard-journal-numerique pour les abonnés
 
 | Route | Description |
 |---|---|
@@ -641,25 +641,25 @@ Formulaire : nom, email, téléphone, mot de passe temporaire, plan d'abonnement
 
 ### 7.1 Stratégie
 
-**Copie complète** (pas de déplacement) : les données restent dans `back-abonnement`, on les copie dans `back-ct`. Les utilisateurs d'abonnement continuent d'exister dans les deux systèmes.
+**Copie complète** (pas de déplacement) : les données restent dans `strapi-abonnement-numerique`, on les copie dans `strapi-journal-numerique`. Les utilisateurs d'abonnement continuent d'exister dans les deux systèmes.
 
-**Règle de priorité :** front-ct authentifiera uniquement contre back-ct. L'ancienne connexion via cookie partagé `ct-session` abonnement reste fonctionnelle en fallback (compatibilité transparente pour les sessions existantes).
+**Règle de priorité :** next-journal-numerique authentifiera uniquement contre strapi-journal-numerique. L'ancienne connexion via cookie partagé `ct-session` abonnement reste fonctionnelle en fallback (compatibilité transparente pour les sessions existantes).
 
 ### 7.2 Script de migration
 
-Créer `ct/back-ct/scripts/migrate-subscribers.ts` :
+Créer `ct/strapi-journal-numerique/scripts/migrate-subscribers.ts` :
 
 ```typescript
 /**
- * Script de migration : copie les subscribers de back-abonnement vers back-ct.
+ * Script de migration : copie les subscribers de strapi-abonnement-numerique vers strapi-journal-numerique.
  * 
  * Usage : ts-node migrate-subscribers.ts --dry-run
  *         ts-node migrate-subscribers.ts --confirm
  *
  * Variables d'env requises :
- *   ABONNEMENT_STRAPI_URL=http://strapi:1337
+ *   ABONNEMENT_STRAPI_URL=http://strapi-abonnement-numerique:1337
  *   ABONNEMENT_API_TOKEN=...
- *   CT_STRAPI_URL=http://strapi-ct:1337
+ *   STRAPI_JOURNAL_NUMERIQUE_URL=http://strapi-journal-numerique:1337
  *   CT_API_TOKEN=...
  */
 
@@ -703,7 +703,7 @@ async function migrate() {
 
   for (const sub of allSubscribers) {
     try {
-      // Vérifier si l'email existe déjà dans back-ct
+      // Vérifier si l'email existe déjà dans strapi-journal-numerique
       const existing = await fetch(
         `${CT_URL}/api/ct-subscribers?filters[email][$eqi]=${encodeURIComponent(sub.email)}&fields[0]=documentId`,
         { headers: { Authorization: `Bearer ${CT_TOKEN}` } }
@@ -721,7 +721,7 @@ async function migrate() {
         continue;
       }
 
-      // Créer dans back-ct
+      // Créer dans strapi-journal-numerique
       await fetch(`${CT_URL}/api/ct-subscribers`, {
         method: 'POST',
         headers: {
@@ -762,7 +762,7 @@ async function migrate() {
 
 Après la migration des subscribers, exécuter un second script `migrate-subscriptions.ts` :
 
-- Pour chaque subscriber migré, vérifier si le champ `subscription` dans back-abonnement est non vide
+- Pour chaque subscriber migré, vérifier si le champ `subscription` dans strapi-abonnement-numerique est non vide
 - Créer une entrée `ct-subscription` correspondante :
   - `planCode` : valeur du champ `subscription`
   - `status` : `actif` si `accountStatus === 'actif'`, sinon `expiré`
@@ -772,24 +772,24 @@ Après la migration des subscribers, exécuter un second script `migrate-subscri
 
 ### 7.4 Ordre de migration
 
-1. Déployer back-ct avec les nouvelles collections
-2. Générer un API token back-ct pour les scripts
+1. Déployer strapi-journal-numerique avec les nouvelles collections
+2. Générer un API token strapi-journal-numerique pour les scripts
 3. Exécuter `migrate-subscribers.ts --dry-run` → vérifier les logs
 4. Exécuter `migrate-subscribers.ts --confirm`
 5. Exécuter `migrate-subscriptions.ts --confirm`
-6. Vérifier dans custom-back-ct `/admin/abonnes` que les abonnés sont bien présents
-7. Déployer front-ct avec les nouvelles routes auth
+6. Vérifier dans react-dashboard-journal-numerique `/admin/abonnes` que les abonnés sont bien présents
+7. Déployer next-journal-numerique avec les nouvelles routes auth
 
 ---
 
 ## 8. Variables d'environnement
 
-### 8.1 front-ct `.env` (nouvelles variables)
+### 8.1 next-journal-numerique `.env` (nouvelles variables)
 
 ```env
-# Strapi back-ct (pour auth abonnés front-ct)
-CT_BACK_URL=http://strapi-ct:1337
-CT_BACK_API_TOKEN=<api_token_back_ct>
+# Strapi strapi-journal-numerique (pour auth abonnés next-journal-numerique)
+STRAPI_JOURNAL_NUMERIQUE_URL=http://strapi-journal-numerique:1337
+STRAPI_JOURNAL_NUMERIQUE_API_TOKEN=<api_token_strapi-journal-numerique>
 
 # Inchangées
 SESSION_SECRET=<secret_jwt_session>
@@ -797,10 +797,10 @@ CT_SESSION_COOKIE=ct-session
 COOKIE_DOMAIN=.srv1603650.hstgr.cloud
 
 # Optionnel : garder pour SSO abonnement legacy
-ABONNEMENT_URL=http://nextjs:3000
+ABONNEMENT_URL=http://next-abonnement-numerique:3000
 ```
 
-### 8.2 back-ct `.env` (nouvelles variables)
+### 8.2 strapi-journal-numerique `.env` (nouvelles variables)
 
 ```env
 # Inchangé
@@ -811,11 +811,11 @@ JWT_SECRET=...
 # Pas de nouvelles variables — les routes ct-auth sont publiques (auth: false) ou protégées par API token
 ```
 
-### 8.3 custom-back-ct `.env` (inchangé)
+### 8.3 react-dashboard-journal-numerique `.env` (inchangé)
 
 ```env
-# Déjà configuré pour back-ct
-STRAPI_URL=http://strapi-ct:1337
+# Déjà configuré pour strapi-journal-numerique
+STRAPI_URL=http://strapi-journal-numerique:1337
 STRAPI_API_TOKEN=<token_admin>
 ```
 
@@ -823,42 +823,42 @@ STRAPI_API_TOKEN=<token_admin>
 
 ## 9. Plan d'implémentation par étapes
 
-### Phase 1 : back-ct — Nouvelles collections et routes
+### Phase 1 : strapi-journal-numerique — Nouvelles collections et routes
 
 **Durée estimée : 1-2 jours**
 
-1. Créer le schéma `ct-subscriber` dans `ct/back-ct/src/api/ct-subscriber/`
-2. Créer le schéma `ct-subscription` dans `ct/back-ct/src/api/ct-subscription/`
+1. Créer le schéma `ct-subscriber` dans `ct/strapi-journal-numerique/src/api/ct-subscriber/`
+2. Créer le schéma `ct-subscription` dans `ct/strapi-journal-numerique/src/api/ct-subscription/`
 3. Créer les routes custom `ct-auth` (login) et `ct-subscriber` (me, entitlements)
 4. Créer les controllers correspondants avec logique bcrypt
 5. Configurer les permissions dans le plugin users-permissions (rendre les routes publiques)
 6. Tester : `curl -X POST http://localhost:1337/api/ct-auth/login -d '{"email":"test@test.com","password":"..."}'`
-7. Redéployer back-ct sur le VPS
+7. Redéployer strapi-journal-numerique sur le VPS
 
 ### Phase 2 : Migration des données
 
 **Durée estimée : 0.5 jour**
 
-1. Écrire `ct/back-ct/scripts/migrate-subscribers.ts`
+1. Écrire `ct/strapi-journal-numerique/scripts/migrate-subscribers.ts`
 2. Tester avec `--dry-run`
 3. Exécuter la migration en production
 4. Écrire et exécuter `migrate-subscriptions.ts`
 5. Vérifier l'intégrité dans Strapi admin
 
-### Phase 3 : front-ct — Auth contre back-ct
+### Phase 3 : next-journal-numerique — Auth contre strapi-journal-numerique
 
 **Durée estimée : 1 jour**
 
-1. Réécrire `app/api/auth/login/route.ts` → appel back-ct
+1. Réécrire `app/api/auth/login/route.ts` → appel strapi-journal-numerique
 2. Créer `lib/ct-session-create.ts` : `createCtSession()` + `setCtSessionCookie()`
-3. Modifier `lib/sso-resolve.ts` : supprimer l'appel sso-bootstrap, charger entitlements back-ct
-4. Modifier `lib/entitlements.ts` : `fetchSubscriberEntitlements` → back-ct
+3. Modifier `lib/sso-resolve.ts` : supprimer l'appel sso-bootstrap, charger entitlements strapi-journal-numerique
+4. Modifier `lib/entitlements.ts` : `fetchSubscriberEntitlements` → strapi-journal-numerique
 5. Réécrire `app/api/auth/logout/route.ts` : efface uniquement les cookies locaux
 6. Créer `app/api/auth/signup/route.ts`
 7. Créer `app/api/user/profile/route.ts`
 8. Tester la session : connexion → `GET /api/auth/session` → entitlements corrects
 
-### Phase 4 : front-ct — Pages UI
+### Phase 4 : next-journal-numerique — Pages UI
 
 **Durée estimée : 1-2 jours**
 
@@ -868,14 +868,14 @@ STRAPI_API_TOKEN=<token_admin>
 4. **`/reinitialiser-mot-de-passe`** : Créer la page reset password (email + token)
 5. Tester le flow complet : inscription → connexion → mon-compte → déconnexion
 
-### Phase 5 : custom-back-ct — Gestion des abonnés
+### Phase 5 : react-dashboard-journal-numerique — Gestion des abonnés
 
 **Durée estimée : 1-2 jours**
 
-1. Créer routes API admin : `ct/custom-back-ct/app/api/admin/ct-subscribers/`
-2. Créer page liste : `ct/custom-back-ct/app/admin/abonnes/page.tsx`
-3. Créer page détail : `ct/custom-back-ct/app/admin/abonnes/[id]/page.tsx`
-4. Créer page création : `ct/custom-back-ct/app/admin/abonnes/creer/page.tsx`
+1. Créer routes API admin : `ct/react-dashboard-journal-numerique/app/api/admin/ct-subscribers/`
+2. Créer page liste : `ct/react-dashboard-journal-numerique/app/admin/abonnes/page.tsx`
+3. Créer page détail : `ct/react-dashboard-journal-numerique/app/admin/abonnes/[id]/page.tsx`
+4. Créer page création : `ct/react-dashboard-journal-numerique/app/admin/abonnes/creer/page.tsx`
 5. Ajouter lien dans `AdminSidebar.tsx`
 6. Tester CRUD complet
 
@@ -894,27 +894,27 @@ STRAPI_API_TOKEN=<token_admin>
 
 ### 10.1 Compatibilité SSO pendant la transition
 
-Pendant la migration, des utilisateurs peuvent avoir une session `ct-session` émise par `abonnement`. Ces sessions doivent continuer à fonctionner dans front-ct car le JWT est signé avec le même `SESSION_SECRET`. La différence : front-ct chargera les entitlements depuis back-ct (et non plus abonnement).
+Pendant la migration, des utilisateurs peuvent avoir une session `ct-session` émise par `abonnement`. Ces sessions doivent continuer à fonctionner dans next-journal-numerique car le JWT est signé avec le même `SESSION_SECRET`. La différence : next-journal-numerique chargera les entitlements depuis strapi-journal-numerique (et non plus abonnement).
 
-**Risque :** un utilisateur migré avec une session abonnement active verra ses entitlements depuis back-ct. Si la migration a copié correctement sa subscription, ça fonctionnera. Sinon il verra un abonnement "aucun".
+**Risque :** un utilisateur migré avec une session abonnement active verra ses entitlements depuis strapi-journal-numerique. Si la migration a copié correctement sa subscription, ça fonctionnera. Sinon il verra un abonnement "aucun".
 
-**Mitigation :** ajouter un fallback dans `fetchSubscriberEntitlements` : si back-ct retourne `status: 'aucun'` et que le champ `migratedFromAbonnement: true` est présent, on pourrait interroger abonnement en second recours. Mais c'est complexe — préférable d'assurer que la migration des subscriptions est complète.
+**Mitigation :** ajouter un fallback dans `fetchSubscriberEntitlements` : si strapi-journal-numerique retourne `status: 'aucun'` et que le champ `migratedFromAbonnement: true` est présent, on pourrait interroger abonnement en second recours. Mais c'est complexe — préférable d'assurer que la migration des subscriptions est complète.
 
 ### 10.2 Unicité des emails
 
-Les emails sont uniques dans back-abonnement. Lors de la migration, si un utilisateur s'inscrit directement sur front-ct avant la migration, il y aura une collision. Gérer avec `ON CONFLICT DO NOTHING` (skip si email déjà présent).
+Les emails sont uniques dans strapi-abonnement-numerique. Lors de la migration, si un utilisateur s'inscrit directement sur next-journal-numerique avant la migration, il y aura une collision. Gérer avec `ON CONFLICT DO NOTHING` (skip si email déjà présent).
 
 ### 10.3 Mots de passe
 
-Les mots de passe sont stockés en bcrypt dans back-abonnement. La migration copie les hashes bcrypt tels quels → les utilisateurs peuvent se connecter avec leur mot de passe habituel sans action de leur part.
+Les mots de passe sont stockés en bcrypt dans strapi-abonnement-numerique. La migration copie les hashes bcrypt tels quels → les utilisateurs peuvent se connecter avec leur mot de passe habituel sans action de leur part.
 
 ### 10.4 Cookie domain
 
-Le cookie `ct-session` est posé par `abonnement` avec `domain=.srv1603650.hstgr.cloud`. Quand front-ct posera son propre `ct-session`, il faudra utiliser le même `COOKIE_DOMAIN` pour éviter les conflits. Si les deux cookies coexistent (même nom, même domain), le comportement est indéterminé. Solution : s'assurer qu'après migration front-ct, les utilisateurs doivent se reconnecter (déconnexion explicite ou TTL court).
+Le cookie `ct-session` est posé par `abonnement` avec `domain=.srv1603650.hstgr.cloud`. Quand next-journal-numerique posera son propre `ct-session`, il faudra utiliser le même `COOKIE_DOMAIN` pour éviter les conflits. Si les deux cookies coexistent (même nom, même domain), le comportement est indéterminé. Solution : s'assurer qu'après migration next-journal-numerique, les utilisateurs doivent se reconnecter (déconnexion explicite ou TTL court).
 
 ### 10.5 Organisation et abonnement entreprise
 
-back-abonnement supporte les organisations (B2B). La collection `ct-subscriber` dans back-ct peut ignorer la gestion des organisations en phase 1 (champ `organizationId` stocké en string dans le JWT suffit pour la session).
+strapi-abonnement-numerique supporte les organisations (B2B). La collection `ct-subscriber` dans strapi-journal-numerique peut ignorer la gestion des organisations en phase 1 (champ `organizationId` stocké en string dans le JWT suffit pour la session).
 
 ---
 
@@ -933,9 +933,9 @@ back-abonnement supporte les organisations (B2B). La collection `ct-subscriber` 
 ### 11.2 Scénario 2 — Session abonnement existante
 
 1. Se connecter sur `abonnement` (port 443)
-2. Accéder à front-ct (port 444)
+2. Accéder à next-journal-numerique (port 444)
 3. Vérifier : toujours authentifié (cookie `ct-session` partagé via domain)
-4. Vérifier : entitlements chargés depuis back-ct
+4. Vérifier : entitlements chargés depuis strapi-journal-numerique
 
 ### 11.3 Scénario 3 — Mon compte
 
@@ -945,24 +945,24 @@ back-abonnement supporte les organisations (B2B). La collection `ct-subscriber` 
 
 ### 11.4 Scénario 4 — Déconnexion
 
-1. Cliquer "Déconnexion" sur front-ct
+1. Cliquer "Déconnexion" sur next-journal-numerique
 2. Vérifier : cookie `ct-session` supprimé
 3. Vérifier : plus accès articles premium
-4. Vérifier : toujours connecté sur abonnement (la déconnexion front-ct ne propage plus vers abonnement)
+4. Vérifier : toujours connecté sur abonnement (la déconnexion next-journal-numerique ne propage plus vers abonnement)
 
 ### 11.5 Scénario 5 — Gestion admin
 
-1. Accéder à `custom-back-ct/admin/abonnes`
+1. Accéder à `react-dashboard-journal-numerique/admin/abonnes`
 2. Vérifier liste paginée des abonnés migrés
 3. Ouvrir un abonné → vérifier ses infos
-4. Modifier son abonnement → vérifier que l'entitlement est mis à jour sur front-ct
+4. Modifier son abonnement → vérifier que l'entitlement est mis à jour sur next-journal-numerique
 
 ---
 
 ## 12. Arborescence de fichiers finale
 
 ```
-ct/back-ct/src/api/
+ct/strapi-journal-numerique/src/api/
 ├── ct-subscriber/
 │   ├── content-types/ct-subscriber/schema.json
 │   ├── controllers/ct-subscriber.ts
@@ -974,11 +974,11 @@ ct/back-ct/src/api/
 │   ├── controllers/ct-auth.ts
 │   └── routes/ct-auth.ts
 
-ct/back-ct/scripts/
+ct/strapi-journal-numerique/scripts/
 ├── migrate-subscribers.ts
 └── migrate-subscriptions.ts
 
-ct/front-ct/
+ct/next-journal-numerique/
 ├── app/
 │   ├── connexion/page.tsx                     ← MODIFIER (formulaire local)
 │   ├── inscription/page.tsx                   ← MODIFIER (formulaire local)
@@ -998,11 +998,11 @@ ct/front-ct/
 ├── lib/
 │   ├── ct-session-create.ts                   ← CRÉER
 │   ├── sso-resolve.ts                         ← MODIFIER (sans sso-bootstrap)
-│   └── entitlements.ts                        ← MODIFIER (back-ct)
+│   └── entitlements.ts                        ← MODIFIER (strapi-journal-numerique)
 └── src-pages/
     └── UserAccount.tsx                        ← MODIFIER (données réelles)
 
-ct/custom-back-ct/
+ct/react-dashboard-journal-numerique/
 ├── app/
 │   ├── admin/
 │   │   └── abonnes/
@@ -1029,10 +1029,10 @@ ct/custom-back-ct/
 
 | Terme | Définition |
 |---|---|
-| `ct-session` | Cookie JWT HS256 partagé entre abonnement et front-ct |
-| `ct-subscriber` | Collection Strapi v5 dans back-ct pour les abonnés front-ct |
-| `ct-subscription` | Collection Strapi v5 dans back-ct pour les abonnements |
-| `SESSION_SECRET` | Clé de signature JWT (doit être identique entre front-ct et abonnement) |
-| SSO bootstrap | Mécanisme actuel : front-ct appelle abonnement pour récupérer les données abonné |
+| `ct-session` | Cookie JWT HS256 partagé entre abonnement et next-journal-numerique |
+| `ct-subscriber` | Collection Strapi v5 dans strapi-journal-numerique pour les abonnés next-journal-numerique |
+| `ct-subscription` | Collection Strapi v5 dans strapi-journal-numerique pour les abonnements |
+| `SESSION_SECRET` | Clé de signature JWT (doit être identique entre next-journal-numerique et abonnement) |
+| SSO bootstrap | Mécanisme actuel : next-journal-numerique appelle abonnement pour récupérer les données abonné |
 | Entitlements | Droits calculés : `digitalArticles`, `pdfEditions` |
-| Migration | Copie des subscribers back-abonnement → back-ct (non destructive) |
+| Migration | Copie des subscribers strapi-abonnement-numerique → strapi-journal-numerique (non destructive) |

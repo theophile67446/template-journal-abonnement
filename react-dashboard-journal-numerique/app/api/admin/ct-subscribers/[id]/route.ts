@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getValidSession, sessionExpiredResponse } from "@/lib/auth-session";
 
-const CT_BACK_URL = (process.env.CT_BACK_URL || process.env.STRAPI_CT_URL || "http://strapi-ct:1337").replace(/\/$/, "");
-const CT_BACK_API_TOKEN = process.env.CT_BACK_API_TOKEN || process.env.STRAPI_API_TOKEN || "";
+const STRAPI_JOURNAL_NUMERIQUE_URL = (process.env.STRAPI_JOURNAL_NUMERIQUE_URL || process.env.STRAPI_CT_URL || "http://strapi-journal-numerique:1337").replace(/\/$/, "");
+const STRAPI_JOURNAL_NUMERIQUE_API_TOKEN = process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN || process.env.STRAPI_API_TOKEN || "";
 
 function ctHeaders(): Record<string, string> {
   const h: Record<string, string> = { "Content-Type": "application/json" };
-  if (CT_BACK_API_TOKEN) h.Authorization = `Bearer ${CT_BACK_API_TOKEN}`;
+  if (STRAPI_JOURNAL_NUMERIQUE_API_TOKEN) h.Authorization = `Bearer ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}`;
   return h;
 }
 
@@ -20,7 +20,7 @@ export async function GET(
   const { id } = await params;
 
   const res = await fetch(
-    `${CT_BACK_URL}/api/ct-subscribers?filters[documentId][$eq]=${encodeURIComponent(id)}&populate[subscription][populate]=*&fields[0]=documentId&fields[1]=name&fields[2]=email&fields[3]=phone&fields[4]=accountStatus&fields[5]=isActive&fields[6]=registeredAt&fields[7]=lastAccess&fields[8]=deletedAt&fields[9]=migratedFromAbonnement&fields[10]=abonnementId&fields[11]=mustChangePassword&fields[12]=failedLoginAttempts&pagination[pageSize]=1`,
+    `${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers?filters[documentId][$eq]=${encodeURIComponent(id)}&populate[subscription][populate]=*&fields[0]=documentId&fields[1]=name&fields[2]=email&fields[3]=phone&fields[4]=accountStatus&fields[5]=isActive&fields[6]=registeredAt&fields[7]=lastAccess&fields[8]=deletedAt&fields[9]=migratedFromAbonnement&fields[10]=abonnementId&fields[11]=mustChangePassword&fields[12]=failedLoginAttempts&pagination[pageSize]=1`,
     { headers: ctHeaders(), cache: "no-store", signal: AbortSignal.timeout(10_000) }
   );
 
@@ -48,7 +48,7 @@ export async function PUT(
   if (body.accountStatus) allowed.accountStatus = body.accountStatus;
   if (body.isActive !== undefined) allowed.isActive = !!body.isActive;
 
-  const res = await fetch(`${CT_BACK_URL}/api/ct-subscribers/${id}`, {
+  const res = await fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers/${id}`, {
     method: "PUT",
     headers: ctHeaders(),
     body: JSON.stringify({ data: allowed }),
@@ -70,7 +70,7 @@ export async function DELETE(
   const { id } = await params;
 
   // Soft delete : pose deletedAt
-  const res = await fetch(`${CT_BACK_URL}/api/ct-subscribers/${id}`, {
+  const res = await fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers/${id}`, {
     method: "PUT",
     headers: ctHeaders(),
     body: JSON.stringify({ data: { deletedAt: new Date().toISOString(), isActive: false, accountStatus: "inactif" } }),

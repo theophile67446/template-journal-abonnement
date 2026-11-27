@@ -13,4 +13,4 @@ grep -iE 'error|failed|ERROR:' /var/log/ct-build.log 2>/dev/null | tail -10 || t
 echo "--- fin du log ---"
 tail -8 /var/log/ct-build.log 2>/dev/null
 echo "--- images construites ---"
-docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' 2>/dev/null | grep -E 'back-abonnement-ct|nextjs-abonnement|back-blog-ct|nextjs-ct|custom-back-ct' || echo "(aucune encore)"
+docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' 2>/dev/null | grep -E 'strapi-abonnement-numerique|nextjs-abonnement|strapi-journal-numerique|next-journal-numerique|react-dashboard-journal-numerique' || echo "(aucune encore)"

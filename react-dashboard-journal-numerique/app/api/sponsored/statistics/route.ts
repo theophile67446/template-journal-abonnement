@@ -1,6 +1,6 @@
 /**
  * GET /api/sponsored/statistics?from=YYYY-MM-DD&to=YYYY-MM-DD
- * Analytics globales — données front-ct (collect) agrégées Strapi
+ * Analytics globales — données next-journal-numerique (collect) agrégées Strapi
  */
 import { NextRequest, NextResponse } from "next/server";
 import { getValidSession, sessionExpiredResponse } from "@/lib/auth-session";

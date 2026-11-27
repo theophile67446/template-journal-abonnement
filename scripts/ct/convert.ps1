@@ -1,4 +1,4 @@
-﻿$root = "c:\app\cameroun tribune\ct\front-ct"
+﻿$root = "c:\app\cameroun tribune\ct\next-journal-numerique"
 $targetDirs = @("components", "hooks", "lib", "contexts", "src-pages")
 
 $files = @()

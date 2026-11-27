@@ -36,7 +36,7 @@ Le schéma est défini dans le dépôt **`backend/`** (Strapi 5.45). Après modi
 
 | Cible | Mécanisme |
 |-------|-----------|
-| **Strapi (VPS)** | Push sur `back-abonnement-ct` → GitHub Actions `Deploy Strapi → VPS` (image Docker + `docker compose up strapi`) |
+| **Strapi (VPS)** | Push sur `strapi-abonnement-numerique` → GitHub Actions `Deploy Strapi → VPS` (image Docker + `docker compose up strapi`) |
 | **Strapi Cloud** | `cd backend && npx strapi login && npm run deploy` (token CLI requis) |
 | **Next.js (VPS)** | `powershell scripts/deploy-nextjs-vps.ps1` après `npm run build` |
 

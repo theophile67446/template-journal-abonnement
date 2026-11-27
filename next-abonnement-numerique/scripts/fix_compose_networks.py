@@ -5,7 +5,7 @@ for i, line in enumerate(lines):
     if line.strip() == "NEXT_PUBLIC_USE_IMAGE_READER: false":
         if i + 1 < len(lines) and "image: mysql" in lines[i + 1]:
             fixed.append("    networks:")
-            fixed.append("      - ct-net")
+            fixed.append("      - journal-numerique-net")
             fixed.append("      - traefik-net")
             fixed.append("")
 

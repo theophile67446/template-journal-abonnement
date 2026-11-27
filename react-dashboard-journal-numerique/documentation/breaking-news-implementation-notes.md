@@ -63,13 +63,13 @@ Règles non négociables :
 - Animation CSS `animate-ticker` conservée (texte horizontal, items dupliqués)
 - Fusion des sources : entités `breaking-news` Strapi **+** articles `isBreaking=true`
 - Bandeau / Hero / Popup s'ajoutent **en plus**, jamais à la place du ticker
-- Toute PR touchant `front-ct` doit repasser la checklist non-régression (10 points, Annexe B prompts)
+- Toute PR touchant `next-journal-numerique` doit repasser la checklist non-régression (10 points, Annexe B prompts)
 
 ---
 
 ## 3. Fichiers existants à modifier
 
-### back-ct (Strapi CMS)
+### strapi-journal-numerique (Strapi CMS)
 
 | Chemin | Rôle actuel | Action prévue |
 |--------|-------------|---------------|
@@ -83,7 +83,7 @@ Règles non négociables :
 | `src/api/breaking-news/services/display-rules.ts` | — | **Créer** (matrice priorité × canaux) |
 | `src/api/breaking-news/services/lifecycle-runner.ts` | — | **Créer** (expiration auto) |
 
-### custom-back-ct (Admin)
+### react-dashboard-journal-numerique (Admin)
 
 | Chemin | Rôle actuel | Action prévue |
 |--------|-------------|---------------|
@@ -99,7 +99,7 @@ Règles non négociables :
 | `components/breaking/` | — | **Créer** (form, table, pickers) |
 | `app/api/admin/breaking-news/` | — | **Créer** (routes proxy + audit) |
 
-### front-ct (Site public)
+### next-journal-numerique (Site public)
 
 | Chemin | Rôle actuel | Action prévue |
 |--------|-------------|---------------|
@@ -149,11 +149,11 @@ Règles non négociables :
 
 | Variable | Défaut | Projet |
 |----------|--------|--------|
-| `BREAKING_NEWS_V2_ENABLED` | `false` | back-ct, custom-back-ct, front-ct |
-| `BREAKING_LEGACY_ARTICLE_MERGE` | `true` | front-ct |
-| `BREAKING_PUSH_ENABLED` | `false` | back-ct (v2) |
-| `BREAKING_WEBSOCKET_ENABLED` | `false` | back-ct (v2) |
-| `BREAKING_LIFECYCLE_CRON_ENABLED` | `false` | back-ct |
+| `BREAKING_NEWS_V2_ENABLED` | `false` | strapi-journal-numerique, react-dashboard-journal-numerique, next-journal-numerique |
+| `BREAKING_LEGACY_ARTICLE_MERGE` | `true` | next-journal-numerique |
+| `BREAKING_PUSH_ENABLED` | `false` | strapi-journal-numerique (v2) |
+| `BREAKING_WEBSOCKET_ENABLED` | `false` | strapi-journal-numerique (v2) |
+| `BREAKING_LIFECYCLE_CRON_ENABLED` | `false` | strapi-journal-numerique |
 
 Activation prod recommandée : hotfix Phase 2 sans flag → puis `BREAKING_NEWS_V2_ENABLED=true` après PROMPT 12.1.
 
@@ -197,10 +197,10 @@ Phase 12: 12.1 → 12.2 → 12.3        (E2E + deploy)
 
 ## 8. Migration données v2 (PROMPT 3.2)
 
-Script : `back-ct/scripts/migrate-breaking-news-v2.js`
+Script : `strapi-journal-numerique/scripts/migrate-breaking-news-v2.js`
 
 ```bash
-cd ct/back-ct
+cd ct/strapi-journal-numerique
 npm run migrate:breaking-news-v2:dry   # aperçu sans écriture
 npm run migrate:breaking-news-v2         # migration idempotente
 ```

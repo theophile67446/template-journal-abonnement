@@ -6,7 +6,7 @@
 | **Version** | 1.1.0 |
 | **Date** | 2026-06-11 |
 | **Statut** | 📋 Spécification — prêt pour implémentation pas à pas |
-| **Périmètre** | `back-ct` (Strapi) · `custom-back-ct` (admin) · `front-ct` (public) |
+| **Périmètre** | `strapi-journal-numerique` (Strapi) · `react-dashboard-journal-numerique` (admin) · `next-journal-numerique` (public) |
 | **Hors périmètre v1** | Portail self-service annonceur externe (auth dédiée) — prévu M11 en mode admin-only, portail annonceur en M7 phase 2 |
 
 ---
@@ -41,7 +41,7 @@ Mettre en place un **module Articles sponsorisés** permettant à la rédaction 
 
 ### 1.2 Livrable utilisateur clé
 
-Un nouvel item de menu principal dans `custom-back-ct` :
+Un nouvel item de menu principal dans `react-dashboard-journal-numerique` :
 
 ```
 Articles sponsorisés  →  /admin/articles-sponsorises
@@ -53,9 +53,9 @@ Ce hub regroupe : liste des campagnes actives/passées, statistiques, exports, a
 
 | Couche | Projet | Rôle |
 |--------|--------|------|
-| CMS | `ct/back-ct` | Schémas Strapi, API REST, jobs lifecycle |
-| Admin | `ct/custom-back-ct` | Dashboard, formulaires, exports |
-| Public | `ct/front-ct` | Affichage, tracking client, badges |
+| CMS | `ct/strapi-journal-numerique` | Schémas Strapi, API REST, jobs lifecycle |
+| Admin | `ct/react-dashboard-journal-numerique` | Dashboard, formulaires, exports |
+| Public | `ct/next-journal-numerique` | Affichage, tracking client, badges |
 
 Entité **Annonceur** existante : `api::advertiser.advertiser` (régie display). **Réutiliser** — ne pas dupliquer.
 
@@ -67,14 +67,14 @@ Entité **Annonceur** existante : `api::advertiser.advertiser` (régie display).
 
 | Élément | Emplacement | Limitation actuelle |
 |---------|-------------|---------------------|
-| `isSponsored` (boolean) | `back-ct/.../article/schema.json` | Simple flag, sans annonceur obligatoire, sans forfait |
+| `isSponsored` (boolean) | `strapi-journal-numerique/.../article/schema.json` | Simple flag, sans annonceur obligatoire, sans forfait |
 | `isFeatured` (boolean) | idem | Pas de timer, pas de découplage sponsoring |
 | `isArchived` (boolean) | idem | Archivage manuel, non lié au cycle sponsoring |
 | `views` (integer) | idem | Compteur global, non historisé par jour |
 | Annonceur | `api::advertiser.advertiser` | Lié aux bannières/réservations display, pas aux articles |
-| Badge « Sponsorisé » | `front-ct` (`Article.tsx`, `Home.tsx`) | Basé sur `isSponsored` statique |
-| Featured homepage | `front-ct/lib/strapi.ts` → `getFeaturedArticles()` | Filtre `isFeatured: true` sans date |
-| Switch « Sponsorisé » | `custom-back-ct/.../ArticleForm.tsx` | Pas de workflow forfait |
+| Badge « Sponsorisé » | `next-journal-numerique` (`Article.tsx`, `Home.tsx`) | Basé sur `isSponsored` statique |
+| Featured homepage | `next-journal-numerique/lib/strapi.ts` → `getFeaturedArticles()` | Filtre `isFeatured: true` sans date |
+| Switch « Sponsorisé » | `react-dashboard-journal-numerique/.../ArticleForm.tsx` | Pas de workflow forfait |
 
 ### 2.2 Écarts à combler
 
@@ -133,14 +133,14 @@ Entité **Annonceur** existante : `api::advertiser.advertiser` (régie display).
 
 ```mermaid
 flowchart TB
-  subgraph Admin["custom-back-ct"]
+  subgraph Admin["react-dashboard-journal-numerique"]
     Menu["Menu Articles sponsorisés"]
     Dash["Dashboard stats"]
     Form["Formulaire campagne"]
     Export["Export CSV/PDF"]
   end
 
-  subgraph Strapi["back-ct Strapi"]
+  subgraph Strapi["strapi-journal-numerique Strapi"]
     SC["sponsored-campaign"]
     ART["article"]
     ADV["advertiser"]
@@ -150,7 +150,7 @@ flowchart TB
     CRON["Lifecycle cron"]
   end
 
-  subgraph Public["front-ct"]
+  subgraph Public["next-journal-numerique"]
     Track["Beacon tracking"]
     Display["Affichage badge/featured"]
     ArticlePage["Page article"]
@@ -330,7 +330,7 @@ Full Unpublish 14j       → boostDays: 3,  duration: 14d,    price: 50000,  cur
 | `SPONSORED_ARTICLES_ENABLED` | `false` | Active menu dashboard + tracking front |
 | `SPONSORED_LIFECYCLE_CRON_ENABLED` | `false` | Active jobs Strapi |
 
-Fichiers : `.env` back-ct, custom-back-ct, front-ct + `docker-compose.vps.yml`.
+Fichiers : `.env` strapi-journal-numerique, react-dashboard-journal-numerique, next-journal-numerique + `docker-compose.vps.yml`.
 
 #### M0.2 Conventions de nommage
 
@@ -338,7 +338,7 @@ Fichiers : `.env` back-ct, custom-back-ct, front-ct + `docker-compose.vps.yml`.
 |--------|------------|---------|
 | Strapi UID | `api::sponsored-*` | `api::sponsored-campaign.sponsored-campaign` |
 | Routes admin | `/admin/articles-sponsorises/...` | kebab-case français |
-| API custom | `/api/sponsored/...` | proxy custom-back-ct |
+| API custom | `/api/sponsored/...` | proxy react-dashboard-journal-numerique |
 | Events | `sponsored.{view\|click\|read_time}` | — |
 
 #### M0.3 Critères d'acceptation M0
@@ -355,13 +355,13 @@ Fichiers : `.env` back-ct, custom-back-ct, front-ct + `docker-compose.vps.yml`.
 **Fichiers cibles :**
 
 ```
-back-ct/src/api/sponsored-campaign/content-types/sponsored-campaign/schema.json
-back-ct/src/api/sponsored-analytics-event/content-types/.../schema.json
-back-ct/src/api/sponsored-analytics-daily/content-types/.../schema.json
-back-ct/src/api/sponsored-lifecycle-log/content-types/.../schema.json
-back-ct/src/api/sponsored-reboost/content-types/.../schema.json  (option M10, prévoir dès M1)
-back-ct/src/api/article/content-types/article/schema.json  (extensions)
-back-ct/src/api/advertiser/content-types/advertiser/schema.json  (extensions)
+strapi-journal-numerique/src/api/sponsored-campaign/content-types/sponsored-campaign/schema.json
+strapi-journal-numerique/src/api/sponsored-analytics-event/content-types/.../schema.json
+strapi-journal-numerique/src/api/sponsored-analytics-daily/content-types/.../schema.json
+strapi-journal-numerique/src/api/sponsored-lifecycle-log/content-types/.../schema.json
+strapi-journal-numerique/src/api/sponsored-reboost/content-types/.../schema.json  (option M10, prévoir dès M1)
+strapi-journal-numerique/src/api/article/content-types/article/schema.json  (extensions)
+strapi-journal-numerique/src/api/advertiser/content-types/advertiser/schema.json  (extensions)
 ```
 
 #### M1.1 Content-type `sponsored-campaign`
@@ -477,7 +477,7 @@ Ajouter (sans supprimer l'existant en v1) :
 
 **Objectif :** Encapsuler les 4 modèles dans un service réutilisable par admin, cron et front.
 
-**Fichier cible :** `back-ct/src/api/sponsored-campaign/services/lifecycle-rules.ts`
+**Fichier cible :** `strapi-journal-numerique/src/api/sponsored-campaign/services/lifecycle-rules.ts`
 
 #### M2.1 API service — méthodes
 
@@ -520,10 +520,10 @@ Ajouter (sans supprimer l'existant en v1) :
 **Fichiers cibles :**
 
 ```
-back-ct/src/index.ts  (register cron)
-back-ct/src/api/sponsored-campaign/services/lifecycle-runner.ts
-back-ct/src/api/sponsored-campaign/controllers/lifecycle.ts  (manual trigger admin)
-back-ct/src/api/sponsored-campaign/routes/custom-lifecycle.ts
+strapi-journal-numerique/src/index.ts  (register cron)
+strapi-journal-numerique/src/api/sponsored-campaign/services/lifecycle-runner.ts
+strapi-journal-numerique/src/api/sponsored-campaign/controllers/lifecycle.ts  (manual trigger admin)
+strapi-journal-numerique/src/api/sponsored-campaign/routes/custom-lifecycle.ts
 ```
 
 #### M3.1 Job `sponsored-lifecycle-tick` (toutes les 15 min)
@@ -563,8 +563,8 @@ POUR chaque campaign WHERE status IN (scheduled, active, boost_ended):
 
 | Route | Méthode | Émetteur |
 |-------|---------|----------|
-| `POST /api/sponsored-analytics/collect` | POST | front-ct (beacon) |
-| Proxy admin | `custom-back-ct/app/api/sponsored/analytics/...` | dashboard |
+| `POST /api/sponsored-analytics/collect` | POST | next-journal-numerique (beacon) |
+| Proxy admin | `react-dashboard-journal-numerique/app/api/sponsored/analytics/...` | dashboard |
 
 **Payload collect (public) :**
 
@@ -577,15 +577,15 @@ POUR chaque campaign WHERE status IN (scheduled, active, boost_ended):
 }
 ```
 
-#### M4.2 Implémentation front-ct
+#### M4.2 Implémentation next-journal-numerique
 
 **Fichiers :**
 
 ```
-front-ct/lib/sponsoredTracking.ts
-front-ct/components/SponsoredArticleTracker.tsx
-front-ct/src-pages/Article.tsx  (intégration)
-front-ct/components/ArticleBody.tsx  (clics liens sortants)
+next-journal-numerique/lib/sponsoredTracking.ts
+next-journal-numerique/components/SponsoredArticleTracker.tsx
+next-journal-numerique/src-pages/Article.tsx  (intégration)
+next-journal-numerique/components/ArticleBody.tsx  (clics liens sortants)
 ```
 
 | Événement | Déclencheur |
@@ -663,13 +663,13 @@ Les alertes sont visibles dans le widget "Expirations et alertes" du dashboard M
 
 ---
 
-### M6 — Dashboard admin (custom-back-ct)
+### M6 — Dashboard admin (react-dashboard-journal-numerique)
 
 **Objectif :** Hub « Articles sponsorisés » — cœur UX de la régie.
 
 #### M6.1 Navigation
 
-**Fichier :** `custom-back-ct/components/AdminSidebar.tsx`
+**Fichier :** `react-dashboard-journal-numerique/components/AdminSidebar.tsx`
 
 Ajouter section **Régie & Sponsoring** (ou sous-section Éditorial) :
 
@@ -685,13 +685,13 @@ Ajouter section **Régie & Sponsoring** (ou sous-section Éditorial) :
 #### M6.2 Pages à créer
 
 ```
-custom-back-ct/app/admin/articles-sponsorises/page.tsx                    → Dashboard KPI
-custom-back-ct/app/admin/articles-sponsorises/campagnes/page.tsx          → Liste
-custom-back-ct/app/admin/articles-sponsorises/campagnes/nouveau/page.tsx  → Wizard création
-custom-back-ct/app/admin/articles-sponsorises/campagnes/[id]/page.tsx     → Détail + stats
-custom-back-ct/app/admin/articles-sponsorises/statistiques/page.tsx       → Vue globale
-custom-back-ct/app/admin/articles-sponsorises/exports/page.tsx            → Centre exports
-custom-back-ct/components/pages/sponsored/*                               → Composants
+react-dashboard-journal-numerique/app/admin/articles-sponsorises/page.tsx                    → Dashboard KPI
+react-dashboard-journal-numerique/app/admin/articles-sponsorises/campagnes/page.tsx          → Liste
+react-dashboard-journal-numerique/app/admin/articles-sponsorises/campagnes/nouveau/page.tsx  → Wizard création
+react-dashboard-journal-numerique/app/admin/articles-sponsorises/campagnes/[id]/page.tsx     → Détail + stats
+react-dashboard-journal-numerique/app/admin/articles-sponsorises/statistiques/page.tsx       → Vue globale
+react-dashboard-journal-numerique/app/admin/articles-sponsorises/exports/page.tsx            → Centre exports
+react-dashboard-journal-numerique/components/pages/sponsored/*                               → Composants
 ```
 
 #### M6.3 Dashboard KPI (page accueil module)
@@ -733,7 +733,7 @@ Widgets :
 
 #### M6.6 Modifications ArticleForm existant
 
-**Fichier :** `custom-back-ct/components/pages/ArticleForm.tsx`
+**Fichier :** `react-dashboard-journal-numerique/components/pages/ArticleForm.tsx`
 
 - Remplacer switch `isSponsored` isolé par :
   - Si pas de campagne → lien « Configurer le sponsoring » → wizard
@@ -809,7 +809,7 @@ Colonnes : `campaignId, articleTitle, sponsorshipModel, startAt, endAt, priceAmo
 - **Top sources de trafic** (top 3 referrers sur la période)
 - Pied : date génération + utilisateur admin + mention légale "Données confidentielles - usage interne annonceur"
 
-**Lib suggérée :** `pdfkit` ou `@react-pdf/renderer` côté custom-back-ct API route.
+**Lib suggérée :** `pdfkit` ou `@react-pdf/renderer` côté react-dashboard-journal-numerique API route.
 
 #### M8.4 Critères d'acceptation M8
 
@@ -819,19 +819,19 @@ Colonnes : `campaignId, articleTitle, sponsorshipModel, startAt, endAt, priceAmo
 
 ---
 
-### M9 — Front public (front-ct)
+### M9 — Front public (next-journal-numerique)
 
 **Objectif :** Affichage correct badge, featured, archivage et 404 selon modèle.
 
 #### M9.1 Fichiers impactés
 
 ```
-front-ct/lib/strapi.ts              → filtres listes (exclure archived sauf direct)
-front-ct/lib/article.ts           → map sponsoredBadgeActive, campaign meta
-front-ct/src-pages/Home.tsx         → hero/une : featured + not archived
-front-ct/src-pages/Article.tsx      → badge, tracker, paywall inchangé
-front-ct/app/article/[slug]/page.tsx → metadata robots si archived
-front-ct/components/SponsoredBadge.tsx  (nouveau composant unifié)
+next-journal-numerique/lib/strapi.ts              → filtres listes (exclure archived sauf direct)
+next-journal-numerique/lib/article.ts           → map sponsoredBadgeActive, campaign meta
+next-journal-numerique/src-pages/Home.tsx         → hero/une : featured + not archived
+next-journal-numerique/src-pages/Article.tsx      → badge, tracker, paywall inchangé
+next-journal-numerique/app/article/[slug]/page.tsx → metadata robots si archived
+next-journal-numerique/components/SponsoredBadge.tsx  (nouveau composant unifié)
 ```
 
 #### M9.2 Règles affichage badge
@@ -1040,9 +1040,9 @@ M12 en continu
 | Variable | Projet | Description |
 |----------|--------|-------------|
 | `SPONSORED_ARTICLES_ENABLED` | tous | Feature flag |
-| `SPONSORED_LIFECYCLE_CRON_ENABLED` | back-ct | Active cron |
-| `SPONSORED_ANALYTICS_RATE_LIMIT` | back-ct | Default 60/min |
-| `SPONSORED_EXPORT_MAX_ROWS` | custom-back-ct | Default 10000 |
+| `SPONSORED_LIFECYCLE_CRON_ENABLED` | strapi-journal-numerique | Active cron |
+| `SPONSORED_ANALYTICS_RATE_LIMIT` | strapi-journal-numerique | Default 60/min |
+| `SPONSORED_EXPORT_MAX_ROWS` | react-dashboard-journal-numerique | Default 10000 |
 
 ### Annexe D — Maquettes écrans (références)
 
@@ -1107,23 +1107,23 @@ Quand l'admin sélectionne un modèle à l'étape 3 :
 | Document | Chemin |
 |----------|--------|
 | Plan test CT complet | `ct/documentation/plan-test-ct-complet.md` |
-| Spec formulaires (modèle) | `ct/custom-back-ct/documentation/multimedia-form-spec.md` |
-| Architecture technique | `ct/front-ct/documentation/ARCHITECTURE_TECHNIQUE.md` |
-| Schéma article actuel | `ct/back-ct/src/api/article/content-types/article/schema.json` |
-| Annonceur actuel | `ct/back-ct/src/api/advertiser/content-types/advertiser/schema.json` |
+| Spec formulaires (modèle) | `ct/react-dashboard-journal-numerique/documentation/multimedia-form-spec.md` |
+| Architecture technique | `ct/next-journal-numerique/documentation/ARCHITECTURE_TECHNIQUE.md` |
+| Schéma article actuel | `ct/strapi-journal-numerique/src/api/article/content-types/article/schema.json` |
+| Annonceur actuel | `ct/strapi-journal-numerique/src/api/advertiser/content-types/advertiser/schema.json` |
 
 ### Annexe F — Prompts d'implémentation IA (par module)
 
 Utiliser ces prompts dans Cursor pour implémenter module par module :
 
 **Prompt M1 :**
-> Implémente le module M1 du CDC `CT-DOC-SPONSOR-001` : crée les content-types Strapi `sponsored-campaign`, `sponsored-analytics-event`, `sponsored-analytics-daily`, `sponsored-lifecycle-log` dans `back-ct`, étends `article` et `advertiser`, ajoute validations service (annonceur obligatoire, un seul campagne active par article).
+> Implémente le module M1 du CDC `CT-DOC-SPONSOR-001` : crée les content-types Strapi `sponsored-campaign`, `sponsored-analytics-event`, `sponsored-analytics-daily`, `sponsored-lifecycle-log` dans `strapi-journal-numerique`, étends `article` et `advertiser`, ajoute validations service (annonceur obligatoire, un seul campagne active par article).
 
 **Prompt M3 :**
 > Implémente M3 lifecycle-runner + cron 15min selon CDC SPONSOR-001 §M3, avec idempotence et logs, pour les 4 modèles §6.
 
 **Prompt M6 :**
-> Implémente M6 dashboard custom-back-ct : menu Articles sponsorisés, pages liste/wizard/fiche/stats selon CDC SPONSOR-001 §M6. Feature flag `SPONSORED_ARTICLES_ENABLED`.
+> Implémente M6 dashboard react-dashboard-journal-numerique : menu Articles sponsorisés, pages liste/wizard/fiche/stats selon CDC SPONSOR-001 §M6. Feature flag `SPONSORED_ARTICLES_ENABLED`.
 
 *(Répéter pattern pour M4, M5, M8, M9, M10.)*
 

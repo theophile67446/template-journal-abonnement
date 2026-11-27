@@ -6,7 +6,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}   # theophile67446/back-abonnement-ct
+  IMAGE_NAME: ${{ github.repository }}   # theophile67446/strapi-abonnement-numerique
 
 jobs:
   build-and-push:

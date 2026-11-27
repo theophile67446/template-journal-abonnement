@@ -339,7 +339,7 @@ export const FIREBASE_DOC: ApiDocContent = {
     },
     {
       title: "(Android) Télécharger google-services.json",
-      body: "Pour l'app Android Expo : Project settings → Your apps → Add app → Android (package: com.cameroontribune.abonnement). Téléchargez google-services.json et placez-le à la racine du dossier mobile-ab-ct.",
+      body: "Pour l'app Android Expo : Project settings → Your apps → Add app → Android (package: com.cameroontribune.abonnement). Téléchargez google-services.json et placez-le à la racine du dossier expo-abonnement-numerique.",
     },
     {
       title: "Activer les notifications push dans Cameroon Tribune",

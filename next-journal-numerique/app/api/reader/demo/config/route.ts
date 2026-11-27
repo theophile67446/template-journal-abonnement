@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 
 // URL interne Docker vers abonnement (nextjs:3000)
 const ABONNEMENT_INTERNAL_URL =
-  process.env.ABONNEMENT_URL ?? process.env.ABONNEMENT_INTERNAL_URL ?? "http://nextjs:3000";
+  process.env.ABONNEMENT_URL ?? process.env.ABONNEMENT_INTERNAL_URL ?? "http://next-abonnement-numerique:3000";
 
 export async function GET() {
   try {

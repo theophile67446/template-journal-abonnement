@@ -1,7 +1,7 @@
 'use strict';
 
 // Generic "personalities" content type (Suivi de personnalités).
-// Mirrors front-ct/lib/governmentData.ts but keeps slimmer payload.
+// Mirrors next-journal-numerique/lib/governmentData.ts but keeps slimmer payload.
 
 module.exports = [
   { slug: 'paul-biya', name: 'Paul BIYA', role: 'Président de la République du Cameroun', category: 'politique', bio: 'Chef de l\'État camerounais depuis 1982. Profil central de la continuité institutionnelle.', articlesCount: 342, views: 45200, tags: ['Présidence', 'Institution'] },

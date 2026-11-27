@@ -34,58 +34,58 @@ pull_repo() {
   echo "  commit: $(git rev-parse --short HEAD) — $(git log -1 --pretty=%s)"
 }
 
-pull_repo /tmp/back-abonnement back-abonnement
-pull_repo /tmp/abonnement abonnement
-pull_repo /tmp/back-ct back-ct
-pull_repo /tmp/front-ct front-ct
-pull_repo /tmp/custom-back-ct custom-back-ct
+pull_repo /tmp/strapi-abonnement-numerique strapi-abonnement-numerique
+pull_repo /tmp/next-abonnement-numerique next-abonnement-numerique
+pull_repo /tmp/strapi-journal-numerique strapi-journal-numerique
+pull_repo /tmp/next-journal-numerique next-journal-numerique
+pull_repo /tmp/react-dashboard-journal-numerique react-dashboard-journal-numerique
 
 echo ""
-echo "=== Build back-abonnement (strapi) ==="
-cd /tmp/back-abonnement
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+echo "=== Build strapi-abonnement-numerique (strapi) ==="
+cd /tmp/strapi-abonnement-numerique
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 
 echo ""
 echo "=== Build abonnement (nextjs) ==="
-cd /tmp/abonnement
+cd /tmp/next-abonnement-numerique
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_CT_URL=https://srv1603650.hstgr.cloud:444 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 
 echo ""
-echo "=== Build back-ct (strapi-ct) ==="
-cd /tmp/back-ct
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
+echo "=== Build strapi-journal-numerique (strapi-journal-numerique) ==="
+cd /tmp/strapi-journal-numerique
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
 
 echo ""
-echo "=== Build front-ct (nextjs-ct) ==="
-cd /tmp/front-ct
+echo "=== Build next-journal-numerique (next-journal-numerique) ==="
+cd /tmp/next-journal-numerique
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
   --build-arg NEXT_PUBLIC_CT_URL=https://srv1603650.hstgr.cloud:444 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 
 echo ""
-echo "=== Build custom-back-ct ==="
-cd /tmp/custom-back-ct
+echo "=== Build react-dashboard-journal-numerique ==="
+cd /tmp/react-dashboard-journal-numerique
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/custom-back-ct:latest .
+  -t ghcr.io/theophile67446/react-dashboard-journal-numerique:latest .
 
 echo ""
 echo "=== Restart services ==="
 cd /opt/ct
-docker compose up -d --no-deps --force-recreate strapi nextjs strapi-ct nextjs-ct custom-back-ct
+docker compose up -d --no-deps --force-recreate strapi nextjs strapi-journal-numerique next-journal-numerique react-dashboard-journal-numerique
 docker compose restart nginx
 echo "nginx restarted (upstream DNS refresh)"
 docker image prune -f
 
 echo ""
 echo "=== Status ==="
-docker compose ps strapi nextjs strapi-ct nextjs-ct custom-back-ct
+docker compose ps strapi nextjs strapi-journal-numerique next-journal-numerique react-dashboard-journal-numerique
 echo ""
 echo "Deploy termine."
 '@

@@ -60,7 +60,7 @@ function isAbonnementInternalPath(pathname: string): boolean {
 }
 
 /**
- * Valide un `returnUrl` externe (retour vers front-ct après login).
+ * Valide un `returnUrl` externe (retour vers next-journal-numerique après login).
  * Retourne une URL absolue autorisée ou `null`.
  */
 export function validateReturnUrl(

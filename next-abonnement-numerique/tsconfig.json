@@ -39,6 +39,6 @@
   "exclude": [
     "node_modules",
     "backend/**",
-    "abonnement-cameroun-tribune/**"
+    "next-abonnement-numerique/**"
   ]
 }

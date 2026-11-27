@@ -2,7 +2,7 @@
 ## Cameroon Tribune — Amélioration fonctionnelle
 
 > **Version** : 1.0 — 21 juin 2026  
-> **Périmètre** : custom-back-ct (administration) · front-ct (pages publiques) · Strapi CT (schéma)  
+> **Périmètre** : react-dashboard-journal-numerique (administration) · next-journal-numerique (pages publiques) · Strapi CT (schéma)  
 > **Objectif** : Clarifier et implémenter la distinction "Mise en avant / À la une", corriger le fil En continu, créer sa page dédiée, et mettre à jour le plan de recette.
 
 ---
@@ -26,7 +26,7 @@ uneArticles  = featuredPool SANS heroArticle            ← les autres "À la un
 
 **Problème :** Un rédacteur ne peut pas mettre un article "À la une" sans risquer qu'il devienne le hero principal. Et un article mis "en avant" porte systématiquement le badge "À la une".
 
-### 1.2 ArticleForm dans custom-back-ct
+### 1.2 ArticleForm dans react-dashboard-journal-numerique
 
 **Situation actuelle :**
 - Le champ `isFeatured` est présent dans le formulaire sous le libellé **"À la une"** (ligne 439 de ArticleForm.tsx).
@@ -104,13 +104,13 @@ Titre court de la brève ou dépêche
 
 ### 3.1 Ajout du champ `isHighlight` dans `article`
 
-Dans `/back-ct/src/api/article/content-types/article/schema.json`, ajouter l'attribut :
+Dans `/strapi-journal-numerique/src/api/article/content-types/article/schema.json`, ajouter l'attribut :
 
 ```json
 "isHighlight": { "type": "boolean", "default": false }
 ```
 
-> Ce champ est **distinct** de `isFeatured`. Le mapper dans la fonction `mapArticle` de `lib/hooks.ts` front-ct.
+> Ce champ est **distinct** de `isFeatured`. Le mapper dans la fonction `mapArticle` de `lib/hooks.ts` next-journal-numerique.
 
 ### 3.2 Aucun autre changement de schéma requis
 
@@ -118,7 +118,7 @@ Les champs `isFeatured`, `isBreaking`, `publishedAt` sont déjà présents et su
 
 ---
 
-## 4. Administration (custom-back-ct) — ArticleForm
+## 4. Administration (react-dashboard-journal-numerique) — ArticleForm
 
 ### 4.1 Nouveaux libellés et organisation de la section "Publication"
 
@@ -154,7 +154,7 @@ Les champs `isFeatured`, `isBreaking`, `publishedAt` sont déjà présents et su
 
 **Comportement du toggle "Mise en avant" :**
 - Quand activé : afficher un avertissement si un autre article est déjà mis en avant : *"Un autre article est déjà mis en avant. En activant cette option, il sera automatiquement retiré de la mise en avant."*
-- L'API gère la désactivation de l'ancien article mis en avant lors de l'enregistrement (via une requête `PUT` supplémentaire côté custom-back-ct pour passer `isHighlight: false` sur l'article précédent, ou via un lifecycle hook Strapi).
+- L'API gère la désactivation de l'ancien article mis en avant lors de l'enregistrement (via une requête `PUT` supplémentaire côté react-dashboard-journal-numerique pour passer `isHighlight: false` sur l'article précédent, ou via un lifecycle hook Strapi).
 
 **Implémentation côté ArticleForm.tsx :**
 ```ts
@@ -177,7 +177,7 @@ Ajouter dans les colonnes de la table une colonne (ou des badges dans la colonne
 
 ---
 
-## 5. Front-ct — Logique de la page d'accueil
+## 5. next-journal-numerique — Logique de la page d'accueil
 
 ### 5.1 Nouveau sélecteur du hero
 
@@ -262,7 +262,7 @@ useEffect(() => {
 
 ### 6.1 Route
 
-Créer `/front-ct/app/en-continu/page.tsx` avec :
+Créer `/next-journal-numerique/app/en-continu/page.tsx` avec :
 ```ts
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -396,16 +396,16 @@ export const metadata = {
 - [ ] Redémarrer Strapi CT
 - [ ] Vérifier que la colonne `is_highlight` existe dans la table `articles`
 
-### Phase 2 — Administration custom-back-ct (2-3h)
+### Phase 2 — Administration react-dashboard-journal-numerique (2-3h)
 - [ ] **ArticleForm.tsx** : ajouter le toggle `isHighlight` avec libellé "Mise en avant (Hero)"
   - Ajouter l'état `isHighlight` dans useState
   - Ajouter le toggle dans la section Publication entre le hero "Mise en avant" et "À la une"
   - Inclure `isHighlight` dans le payload de sauvegarde
   - Afficher l'avertissement si un autre article est déjà mis en avant (call API vers `/api/articles?filters[isHighlight][$eq]=true&fields=title`)
 - [ ] **ArticlesTable.tsx** : ajouter les badges visuels (⭐ Hero, 🏷 Une)
-- [ ] Rebuild et déploiement custom-back-ct
+- [ ] Rebuild et déploiement react-dashboard-journal-numerique
 
-### Phase 3 — Front-ct : logique hero et section "À la une" (2h)
+### Phase 3 — next-journal-numerique : logique hero et section "À la une" (2h)
 - [ ] **lib/hooks.ts** : ajouter `isHighlight` dans le mapper `mapArticle` / `ArticleData`
 - [ ] **Home.tsx** : remplacer `pickEditorialHeroArticle(featuredPool)` par la nouvelle logique :
   ```ts
@@ -442,7 +442,7 @@ export const metadata = {
 - [ ] Ajouter les tests NEW-1 à NEW-9
 - [ ] Mettre à jour le tableau de bord du document
 
-### Phase 7 — Rebuild et déploiement front-ct (30min)
+### Phase 7 — Rebuild et déploiement next-journal-numerique (30min)
 - [ ] Copier les fichiers modifiés sur le VPS
 - [ ] Rebuild avec `--no-cache` et tous les `--build-arg`
 - [ ] Vérifier sur le site en production

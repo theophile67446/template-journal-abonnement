@@ -1,6 +1,6 @@
 'use strict';
 
-// Lightweight version of front-ct/lib/institutionalPages.tsx
+// Lightweight version of next-journal-numerique/lib/institutionalPages.tsx
 // Sections stored as JSON, rendered client-side.
 
 module.exports = [

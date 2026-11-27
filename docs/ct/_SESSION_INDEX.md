@@ -14,12 +14,12 @@
 **Documentation** :
 - [SEARCH_IMPLEMENTATION.md](./SEARCH_IMPLEMENTATION.md) — Architecture
 - [SEARCH_API_TEST_GUIDE.md](./SEARCH_API_TEST_GUIDE.md) — Tests
-- [SEARCH_API.md](./back-ct/src/api/search/SEARCH_API.md) — Endpoint
-- [SEARCH_API_INTEGRATION.md](./front-ct/documentation/SEARCH_API_INTEGRATION.md) — Hook usage
+- [SEARCH_API.md](./strapi-journal-numerique/src/api/search/SEARCH_API.md) — Endpoint
+- [SEARCH_API_INTEGRATION.md](./next-journal-numerique/documentation/SEARCH_API_INTEGRATION.md) — Hook usage
 
 **Commits** :
-- `back-ct`: feat: implement consolidated search API
-- `front-ct`: feat: add useConsolidatedSearch hook
+- `strapi-journal-numerique`: feat: implement consolidated search API
+- `next-journal-numerique`: feat: add useConsolidatedSearch hook
 
 ---
 
@@ -33,11 +33,11 @@
 - ArticleForm refactorisée
 
 **Documentation** :
-- [UI_IMPROVEMENTS.md](./custom-back-ct/UI_IMPROVEMENTS.md) — Design + implementation
+- [UI_IMPROVEMENTS.md](./react-dashboard-journal-numerique/UI_IMPROVEMENTS.md) — Design + implementation
 - [ARTICLE_FORM_IMPROVEMENTS.md](./ARTICLE_FORM_IMPROVEMENTS.md) — Session summary
 
 **Commits** :
-- `custom-back-ct`: refactor: improve article form UI with SearchSelect and MediaPicker
+- `react-dashboard-journal-numerique`: refactor: improve article form UI with SearchSelect and MediaPicker
 
 ---
 
@@ -66,10 +66,10 @@ Statut            : ✅ 95% du projet fonctionnel
 
 ### Pour les APIs
 - [API_REFERENCE.md](./API_REFERENCE.md) — Tous les endpoints
-- [SEARCH_API.md](./back-ct/src/api/search/SEARCH_API.md) — Search endpoint
+- [SEARCH_API.md](./strapi-journal-numerique/src/api/search/SEARCH_API.md) — Search endpoint
 
 ### Pour le formulaire
-- [UI_IMPROVEMENTS.md](./custom-back-ct/UI_IMPROVEMENTS.md) — Details
+- [UI_IMPROVEMENTS.md](./react-dashboard-journal-numerique/UI_IMPROVEMENTS.md) — Details
 
 ---
 

@@ -24,7 +24,7 @@ const eslintConfig = defineConfig([
     // Project-specific ignores to keep frontend lint focused.
     "backend/**",
     "**/dist/**",
-    "abonnement-cameroun-tribune/**",
+    "next-abonnement-numerique/**",
   ]),
 ]);
 

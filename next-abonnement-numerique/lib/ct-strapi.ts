@@ -1,12 +1,12 @@
 import "server-only";
 
-// Connexion à back-ct (Strapi éditorial) depuis l'admin abonnement.
+// Connexion à strapi-journal-numerique (Strapi éditorial) depuis l'admin abonnement.
 // Env vars à définir sur le VPS dans le container nextjs (abonnement) :
-//   CT_STRAPI_URL=http://strapi-ct:1337
-//   CT_STRAPI_API_TOKEN=<token api back-ct>
+//   STRAPI_JOURNAL_NUMERIQUE_URL=http://strapi-journal-numerique:1337
+//   STRAPI_JOURNAL_NUMERIQUE_API_TOKEN=<token api strapi-journal-numerique>
 
-const CT_URL   = process.env.CT_STRAPI_URL   ?? "http://strapi-ct:1337";
-const CT_TOKEN = process.env.CT_STRAPI_API_TOKEN ?? process.env.STRAPI_API_TOKEN ?? "";
+const CT_URL   = process.env.STRAPI_JOURNAL_NUMERIQUE_URL   ?? "http://strapi-journal-numerique:1337";
+const CT_TOKEN = process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN ?? process.env.STRAPI_API_TOKEN ?? "";
 
 function ctHeaders(): Record<string, string> {
   const h: Record<string, string> = { "Content-Type": "application/json" };

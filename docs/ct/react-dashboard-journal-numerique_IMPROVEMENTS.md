@@ -1,4 +1,4 @@
-# 🎨 Custom-Back-CT Improvements — Session complète
+# 🎨 react-dashboard-journal-numerique Improvements — Session complète
 
 **Date** : 2026-05-29  
 **Total commits** : 6  

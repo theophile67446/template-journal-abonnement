@@ -12,4 +12,4 @@ tail -6 /var/log/ct-build.log
 echo "=== etapes OK ==="
 grep -c '^OK$' /var/log/ct-build.log
 echo "=== images ==="
-docker images --format '{{.Repository}}:{{.Tag}}' | grep -E 'back-abonnement-ct|nextjs-abonnement|back-blog-ct|nextjs-ct|custom-back-ct' || echo '(aucune encore)'
+docker images --format '{{.Repository}}:{{.Tag}}' | grep -E 'strapi-abonnement-numerique|nextjs-abonnement|strapi-journal-numerique|next-journal-numerique|react-dashboard-journal-numerique' || echo '(aucune encore)'

@@ -5,7 +5,7 @@
 **Version** : 1.0  
 **Date** : Mai 2026  
 **Statut** : Document de référence — dérivé des schémas Strapi v5 réels  
-**Sources** : `back-ct/src/api/*/content-types/*/schema.json` · `back-abonnement/src/api/*/content-types/*/schema.json`
+**Sources** : `strapi-journal-numerique/src/api/*/content-types/*/schema.json` · `strapi-abonnement-numerique/src/api/*/content-types/*/schema.json`
 
 > **Note Strapi v5** : Strapi v5 génère les tables automatiquement depuis les `schema.json`.  
 > Chaque table inclut `id` (integer PK) **et** `document_id` (UUID, l'identifiant public).  
@@ -17,8 +17,8 @@
 ## TABLE DES MATIÈRES
 
 1. [Conventions et architecture](#1-conventions-et-architecture)
-2. [Base MySQL — back-ct (éditorial)](#2-base-mysql--back-ct-éditorial)
-3. [Base PostgreSQL — back-abonnement](#3-base-postgresql--back-abonnement)
+2. [Base MySQL — strapi-journal-numerique (éditorial)](#2-base-mysql--strapi-journal-numerique-éditorial)
+3. [Base PostgreSQL — strapi-abonnement-numerique](#3-base-postgresql--strapi-abonnement-numerique)
 4. [Tables système Strapi](#4-tables-système-strapi)
 5. [Index et performances](#5-index-et-performances)
 6. [Contraintes et règles d'intégrité](#6-contraintes-et-règles-dintégrité)
@@ -33,14 +33,14 @@
 ### 1.1 Deux bases de données indépendantes
 
 ```
-VPS ct-net (Docker bridge)
+VPS journal-numerique-net (Docker bridge)
 │
 ├── ct-mysql-1     (MySQL 8.0)
-│   └── strapi_ct           ← Base éditorial (back-ct)
+│   └── strapi_ct           ← Base éditorial (strapi-journal-numerique)
 │       21 content types    ← articles, rubriques, authors, ...
 │
 └── ct-postgres-1  (PostgreSQL 16)
-    └── strapi_abonnement   ← Base abonnement (back-abonnement)
+    └── strapi_abonnement   ← Base abonnement (strapi-abonnement-numerique)
         6+ content types    ← subscribers, password_resets, ...
 ```
 
@@ -85,7 +85,7 @@ VPS ct-net (Docker bridge)
 
 ---
 
-## 2. BASE MYSQL — BACK-CT (ÉDITORIAL)
+## 2. BASE MYSQL — strapi-journal-numerique (ÉDITORIAL)
 
 ### 2.1 Table `articles`
 
@@ -477,7 +477,7 @@ CREATE TABLE `ad_packages` (
   UNIQUE KEY `ad_packages_document_id_locale_unique` (`document_id`, `locale`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- subscription_plans (plans back-ct, séparé du back-abonnement)
+-- subscription_plans (plans strapi-journal-numerique, séparé du strapi-abonnement-numerique)
 CREATE TABLE `subscription_plans` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `document_id` VARCHAR(255) NOT NULL,
@@ -634,7 +634,7 @@ CREATE TABLE `government_mandates_function_lnk` (
 
 ---
 
-## 3. BASE POSTGRESQL — BACK-ABONNEMENT
+## 3. BASE POSTGRESQL — strapi-abonnement-numerique
 
 ### 3.1 Table `subscribers` (principale)
 
@@ -784,7 +784,7 @@ CREATE TABLE renewal_intents_subscriber_lnk (
 );
 ```
 
-### 3.5 Table `subscription_plans` (back-abonnement)
+### 3.5 Table `subscription_plans` (strapi-abonnement-numerique)
 
 ```sql
 CREATE TABLE subscription_plans (
@@ -809,7 +809,7 @@ CREATE TABLE subscription_plans (
 Ces tables sont créées et gérées automatiquement par Strapi. Ne pas les modifier manuellement.
 
 ```sql
--- Présentes dans les deux bases (MySQL back-ct et PostgreSQL back-abonnement)
+-- Présentes dans les deux bases (MySQL strapi-journal-numerique et PostgreSQL strapi-abonnement-numerique)
 
 -- Utilisateurs admin Strapi
 -- strapi_users (id, firstname, lastname, username, email, password, reset_password_token,
@@ -842,7 +842,7 @@ Ces tables sont créées et gérées automatiquement par Strapi. Ne pas les modi
 
 ## 5. INDEX ET PERFORMANCES
 
-### 5.1 Index critiques MySQL (back-ct)
+### 5.1 Index critiques MySQL (strapi-journal-numerique)
 
 ```sql
 -- Articles : requêtes fréquentes
@@ -870,7 +870,7 @@ CREATE INDEX idx_jobs_deadline             ON jobs (deadline);
 CREATE INDEX idx_tenders_deadline          ON tenders (deadline);
 ```
 
-### 5.2 Index critiques PostgreSQL (back-abonnement)
+### 5.2 Index critiques PostgreSQL (strapi-abonnement-numerique)
 
 ```sql
 -- Subscribers : recherche par email (login — requête critique)
@@ -927,7 +927,7 @@ Ces règles sont garanties par le service Strapi, non par des contraintes SQL (p
 | Rate limiting 10 req/15min | `rate-limit.ts` middleware | In-memory Map |
 | mustChangePassword flow | Middleware + session JWT | `change-password/route.ts` |
 
-### 6.2 Contraintes SQL explicites (back-abonnement)
+### 6.2 Contraintes SQL explicites (strapi-abonnement-numerique)
 
 ```sql
 -- À ajouter en évolution (actuellement gérées applicativement)
@@ -1073,7 +1073,7 @@ const article = await strapi.documents("api::article.article").findOne({
 
 ## 8. REQUÊTES DE RÉFÉRENCE
 
-### 8.1 MySQL (back-ct) — Requêtes analytiques
+### 8.1 MySQL (strapi-journal-numerique) — Requêtes analytiques
 
 ```sql
 -- Nombre d'articles publiés par rubrique
@@ -1119,7 +1119,7 @@ GROUP BY annee, mois
 ORDER BY annee DESC, mois DESC;
 ```
 
-### 8.2 PostgreSQL (back-abonnement) — Requêtes opérationnelles
+### 8.2 PostgreSQL (strapi-abonnement-numerique) — Requêtes opérationnelles
 
 ```sql
 -- Abonnés actifs avec abonnement qui expire dans 30 jours
@@ -1187,27 +1187,27 @@ WHERE status = 'pending'
 
 ```bash
 # 1. Modifier le schema.json
-nano back-ct/src/api/article/content-types/article/schema.json
+nano strapi-journal-numerique/src/api/article/content-types/article/schema.json
 # → Ajouter le nouveau champ dans "attributes"
 
 # 2. Strapi v5 migre automatiquement au redémarrage (en développement)
 # En production :
-docker compose -f /opt/ct/docker-compose.yml restart strapi-ct
+docker compose -f /opt/ct/docker-compose.yml restart strapi-journal-numerique
 
 # Strapi v5 détecte le delta schema → ALTER TABLE automatique
 # Vérifier dans les logs :
-docker logs ct-strapi-ct-1 2>&1 | grep -i "migration\|alter\|column"
+docker logs ct-strapi-journal-numerique-1 2>&1 | grep -i "migration\|alter\|column"
 ```
 
 ### 9.2 Ajouter un index manuellement
 
 ```bash
-# MySQL (back-ct) — via le container
+# MySQL (strapi-journal-numerique) — via le container
 docker exec ct-mysql-1 mysql \
   -u strapi_ct_user -p${MYSQL_PASSWORD} strapi_ct \
   -e "CREATE INDEX idx_articles_new_field ON articles (new_field);"
 
-# PostgreSQL (back-abonnement)
+# PostgreSQL (strapi-abonnement-numerique)
 docker exec ct-postgres-1 psql \
   -U strapi_ab_user -d strapi_abonnement \
   -c "CREATE INDEX CONCURRENTLY idx_subscribers_new_field ON subscribers (new_field);"
@@ -1242,5 +1242,5 @@ ls -lt /opt/ct/backup/ | head -5
 ---
 
 *CT-DOC-DB-001 — Modèle SQL Complet — Mai 2026*  
-*Basé sur les schémas Strapi v5 réels des apps back-ct et back-abonnement*  
+*Basé sur les schémas Strapi v5 réels des apps strapi-journal-numerique et strapi-abonnement-numerique*  
 *Voir aussi : [BASE_DONNEES_LOGIQUE_METIER.md](BASE_DONNEES_LOGIQUE_METIER.md) (ERD) · [SPECIFICATION_API_BACKEND.md](SPECIFICATION_API_BACKEND.md) (payloads API)*

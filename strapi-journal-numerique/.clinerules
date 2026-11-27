@@ -1,9 +1,9 @@
-# CT-DIGITAL-2026 — back-ct (API éditoriale Cameroon Tribune)
+# CT-DIGITAL-2026 — strapi-journal-numerique (API éditoriale Cameroon Tribune)
 # Cline Rules — IA Context
 
 ## PROJET
 Strapi v5 — API REST éditoriale de Cameroon Tribune (SOPECAM).
-Backend de front-ct : contenu éditorial, rubriques, auteurs, kiosque PDF, gouvernement.
+Backend de next-journal-numerique : contenu éditorial, rubriques, auteurs, kiosque PDF, gouvernement.
 Base de données MySQL 8.0. 21 types de contenu.
 
 ## STACK
@@ -11,7 +11,7 @@ Base de données MySQL 8.0. 21 types de contenu.
 - TypeScript 5 — typage strict
 - MySQL 8.0 — base de données principale (jamais accès direct externe)
 - Node.js 18 LTS
-- Docker — conteneur strapi-ct, réseau ct-net
+- Docker — conteneur strapi-journal-numerique, réseau journal-numerique-net
 - Cloudflare R2 — stockage médias (plugin strapi-provider-upload-aws-s3)
 
 ## ARCHITECTURE
@@ -142,7 +142,7 @@ export default (_config: unknown, { strapi }: { strapi: Strapi.Strapi }) =>
   };
 ```
 
-### Variables d'environnement (back-ct)
+### Variables d'environnement (strapi-journal-numerique)
 - `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`
 - `JWT_SECRET` — Strapi admin JWT
 - `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`
@@ -173,13 +173,13 @@ export default (_config: unknown, { strapi }: { strapi: Strapi.Strapi }) =>
 ### Qui utilise ce projet ?
 - **Journalistes CT** — rédigent les articles via Strapi admin (:1338/admin)
 - **Rédacteurs en chef** — valident et publient (workflow draft → publish)
-- **front-ct** — consomme l'API REST pour tout le contenu éditorial
+- **next-journal-numerique** — consomme l'API REST pour tout le contenu éditorial
 - **Portail abonné** — lit les articles premium via l'API
 
 ### Workflow éditorial
 1. Journaliste crée un article `draft`
 2. Rédacteur en chef révise et publie (`publish` → `publishedAt` renseigné)
-3. Article visible sur front-ct immédiatement après publication
+3. Article visible sur next-journal-numerique immédiatement après publication
 4. Retour en draft possible pour corrections
 
 ### Contenu géré
@@ -198,21 +198,21 @@ export default (_config: unknown, { strapi }: { strapi: Strapi.Strapi }) =>
 - `documentId` (UUID) stable après migrations
 
 ### Séparation des responsabilités
-- back-ct = contenu éditorial public uniquement
-- Toute donnée abonné (identité, paiement) → back-abonnement
+- strapi-journal-numerique = contenu éditorial public uniquement
+- Toute donnée abonné (identité, paiement) → strapi-abonnement-numerique
 
 ## RÈGLES CRITIQUES — NE JAMAIS FAIRE
 - ❌ Utiliser `strapi.entityService` (v4) — toujours `strapi.documents()` (v5)
 - ❌ Utiliser `id` integer dans les filtres ou relations — toujours `documentId`
 - ❌ Activer `draftAndPublish: true` sur un nouveau type sans validation — seul `article` l'a
-- ❌ Exposer la DB MySQL directement (hors réseau Docker ct-net)
+- ❌ Exposer la DB MySQL directement (hors réseau Docker journal-numerique-net)
 - ❌ `populate: "*"` dans les controllers — toujours populate sélectif
-- ❌ Stocker des données sensibles abonnés dans back-ct — c'est le rôle de back-abonnement
+- ❌ Stocker des données sensibles abonnés dans strapi-journal-numerique — c'est le rôle de strapi-abonnement-numerique
 - ❌ Modifier `config/database.ts` sans tester la migration en staging
 - ❌ Créer des routes sans policy d'authentification appropriée
 
 ## RELATIONS INTER-PROJETS
-- front-ct (../front-ct) : consomme cette API via REST, port :1338
-- back-abonnement (../../back-abonnement) : API séparée pour abonnés, port :1337
-- abonnement (../../abonnement) : portail abonné Next.js, lit aussi back-ct
-- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx → :1338/api
+- next-journal-numerique (../next-journal-numerique) : consomme cette API via REST, port :1338
+- strapi-abonnement-numerique (../../strapi-abonnement-numerique) : API séparée pour abonnés, port :1337
+- abonnement (../../abonnement) : portail abonné Next.js, lit aussi strapi-journal-numerique
+- VPS : srv1603650.hstgr.cloud, Docker journal-numerique-net, Nginx → :1338/api

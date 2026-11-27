@@ -5,7 +5,7 @@
     "singularName": "ct-subscriber",
     "pluralName": "ct-subscribers",
     "displayName": "CT Subscriber",
-    "description": "Abonnés front-ct (lecteurs Cameroon Tribune)"
+    "description": "Abonnés next-journal-numerique (lecteurs Cameroon Tribune)"
   },
   "options": {
     "draftAndPublish": false

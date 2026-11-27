@@ -1,10 +1,10 @@
-# GitHub Copilot Instructions — mobile-ab-ct
+# GitHub Copilot Instructions — expo-abonnement-numerique
 # CT-DIGITAL-2026 — Application Mobile Cameroon Tribune
 
 ## PROJET
 Application mobile React Native / Expo — portail abonné mobile de Cameroon Tribune (SOPECAM).
 Authentification, lecture d'articles, kiosque PDF, gestion d'abonnement, notifications push.
-Données via back-abonnement (Strapi v5, :1337).
+Données via strapi-abonnement-numerique (Strapi v5, :1337).
 
 ## STACK
 - Expo SDK 52 — Expo Router (file-based routing)
@@ -72,7 +72,7 @@ const token = await SecureStore.getItemAsync("ct-token");
 await SecureStore.deleteItemAsync("ct-token");
 ```
 
-### Appels API back-abonnement
+### Appels API strapi-abonnement-numerique
 ```typescript
 const token = await SecureStore.getItemAsync("ct-token");
 const res = await fetch(`${process.env.EXPO_PUBLIC_BACK_URL}/api/[endpoint]`, {
@@ -111,8 +111,8 @@ if (payload.mustChangePassword) {
 ```
 
 ## VARIABLES D'ENVIRONNEMENT (EXPO_PUBLIC_*)
-- `EXPO_PUBLIC_BACK_URL` — URL back-abonnement (https://srv1603650.hstgr.cloud:1337)
-- `EXPO_PUBLIC_STRAPI_URL` — URL back-ct (https://srv1603650.hstgr.cloud:1338)
+- `EXPO_PUBLIC_BACK_URL` — URL strapi-abonnement-numerique (https://srv1603650.hstgr.cloud:1337)
+- `EXPO_PUBLIC_STRAPI_URL` — URL strapi-journal-numerique (https://srv1603650.hstgr.cloud:1338)
 
 ## IDENTITÉ VISUELLE
 - CT Green #0A8A43 (primaire) — CT Red #F21F26 (alertes)
@@ -131,7 +131,7 @@ if (payload.mustChangePassword) {
 - Tailwind — pas compatible React Native
 
 ## RELATIONS INTER-PROJETS
-- back-abonnement (../back-abonnement) : source principale :1337
-- back-ct (../ct/back-ct) : articles :1338
+- strapi-abonnement-numerique (../strapi-abonnement-numerique) : source principale :1337
+- strapi-journal-numerique (../ct/strapi-journal-numerique) : articles :1338
 - abonnement (../abonnement) : portail web équivalent :443
-- VPS : srv1603650.hstgr.cloud, Docker ct-net
+- VPS : srv1603650.hstgr.cloud, Docker journal-numerique-net

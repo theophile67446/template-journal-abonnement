@@ -12,7 +12,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│  front-ct/components/Header.tsx                                             │
+│  next-journal-numerique/components/Header.tsx                                             │
 │  HeaderInner() retourne un fragment <>                                      │
 │    ├─ <header> … 3 niveaux (top bar, logo+pub, nav sticky z-50) … </header> │
 │    └─ <BreakingNews />          ← ligne 520, APRÈS </header>, pas sticky    │
@@ -20,7 +20,7 @@
                                       │
                                       ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│  front-ct/components/BreakingNews.tsx (client component)                    │
+│  next-journal-numerique/components/BreakingNews.tsx (client component)                    │
 │    useState(visible) — fermeture locale (BUG-BN-05, pas de cookie)           │
 │    useBreakingNews()     → liveItems (entités breaking-news Strapi)         │
 │    useBreakingArticles() → articleItems (articles isBreaking=true)          │
@@ -50,14 +50,14 @@
            │                                    │
            └────────────────┬───────────────────┘
                             ▼
-              back-ct (Strapi) — content-type `breaking-news`
+              strapi-journal-numerique (Strapi) — content-type `breaking-news`
               collectionName: `breaking_news_items`
               route publique: `/api/breaking-news-items`
 
 Notes :
 - `STRAPI_URL` = `process.env.NEXT_PUBLIC_STRAPI_URL` (défaut `http://localhost:1337`) — `hooks.ts` L31–32, L50–55.
 - `getBreakingNews()` existe dans `lib/strapi.ts` L276–284 (fetch SSR via `fetchAPI`, tags `breaking-news`) mais **n'est consommé par aucun composant** ; le ticker passe exclusivement par les hooks client.
-- Proxy admin : `custom-back-ct` → `/api/strapi/collection-types/api::breaking-news.breaking-news` (formulaire `BreakingNewsForm.tsx` L28–31).
+- Proxy admin : `react-dashboard-journal-numerique` → `/api/strapi/collection-types/api::breaking-news.breaking-news` (formulaire `BreakingNewsForm.tsx` L28–31).
 
 ---
 
@@ -134,7 +134,7 @@ const newsItems = [...fromArticles, ...dedicatedItems];
 
 ### 4. Mapping champs — API consommée vs admin envoyée
 
-#### 4.1 Schéma Strapi (`back-ct/.../breaking-news/schema.json`)
+#### 4.1 Schéma Strapi (`strapi-journal-numerique/.../breaking-news/schema.json`)
 
 | Champ Strapi | Type | Requis | Défaut | Consommé front ticker |
 |--------------|------|--------|--------|----------------------|
@@ -162,7 +162,7 @@ Champs **ignorés** côté front : `documentId`, `isActive` (filtré en query), 
 
 Filtres : `isBreaking=true`, `isArchived≠true`.
 
-#### 4.4 Admin `custom-back-ct` — champs **envoyés** vs schéma
+#### 4.4 Admin `react-dashboard-journal-numerique` — champs **envoyés** vs schéma
 
 | UI admin | Payload JSON (POST/PUT) | Champ Strapi attendu | Statut |
 |----------|-------------------------|----------------------|--------|
@@ -192,7 +192,7 @@ Correction prévue : **PROMPT 2.1** (`url` → `link` dans admin + interfaces).
 
 ### 5. Checklist de non-régression ticker (≥ 10 points)
 
-À exécuter **après chaque modification touchant `front-ct`** (cf. Annexe B prompts).
+À exécuter **après chaque modification touchant `next-journal-numerique`** (cf. Annexe B prompts).
 
 | # | Critère | Référence code | Comment vérifier |
 |---|---------|----------------|------------------|
@@ -231,7 +231,7 @@ Correction prévue : **PROMPT 2.1** (`url` → `link` dans admin + interfaces).
 
 ### 1. État actuel — content-type `breaking-news`
 
-**Fichier** : `back-ct/src/api/breaking-news/content-types/breaking-news/schema.json`
+**Fichier** : `strapi-journal-numerique/src/api/breaking-news/content-types/breaking-news/schema.json`
 
 | Métadonnée | Valeur |
 |------------|--------|
@@ -392,7 +392,7 @@ Objectif : pendant et après migration v2, **`useBreakingNews()` et le ticker le
 2. **Champs legacy présents dans chaque réponse** — `text`, `link`, `level`, `isActive`, `order` toujours peuplés.
 3. **Migration additive** — nouveaux champs v2 ajoutés ; pas de suppression des legacy en v1 (PROMPT 3.1).
 4. **Feature flag** — `BREAKING_NEWS_V2_ENABLED=false` par défaut ; bascule progressive front/admin.
-5. **Zero downtime** — déployer back-ct (schéma + sync) **avant** front v2 ; ticker lit legacy fields immédiatement.
+5. **Zero downtime** — déployer strapi-journal-numerique (schéma + sync) **avant** front v2 ; ticker lit legacy fields immédiatement.
 
 #### 4.2 Sync bidirectionnelle (service Strapi — PROMPT 3.1)
 
@@ -433,7 +433,7 @@ function toLegacyShape(entity) {
 }
 ```
 
-**Entrée admin (transition)** — accepter **temporairement** `url` comme alias de `link` / `externalUrl` dans le controller ou middleware proxy `custom-back-ct` :
+**Entrée admin (transition)** — accepter **temporairement** `url` comme alias de `link` / `externalUrl` dans le controller ou middleware proxy `react-dashboard-journal-numerique` :
 
 ```typescript
 if (body.url && !body.link) body.link = body.url;
@@ -467,7 +467,7 @@ Phase 6 (front v2)   → hook enrichi ; ticker UI inchangé (animate-ticker)
 
 #### 5.1 `breaking-news-audit-log` (CDC §7.2 — PROMPT 3.3)
 
-**Chemin prévu** : `back-ct/src/api/breaking-news-audit-log/`
+**Chemin prévu** : `strapi-journal-numerique/src/api/breaking-news-audit-log/`
 
 | Champ | Type | Rôle |
 |-------|------|------|
@@ -478,7 +478,7 @@ Phase 6 (front v2)   → hook enrichi ; ticker UI inchangé (animate-ticker)
 | `newSnapshot` | json | État après |
 | `occurredAt` | datetime | Horodatage événement |
 
-**Exposition API** : admin uniquement (via `custom-back-ct` `/api/admin/breaking-news/*` ou populate contrôlé). Pas consommé par le ticker.
+**Exposition API** : admin uniquement (via `react-dashboard-journal-numerique` `/api/admin/breaking-news/*` ou populate contrôlé). Pas consommé par le ticker.
 
 #### 5.2 Content-types existants — inchangés
 
@@ -517,8 +517,8 @@ Phase 6 (front v2)   → hook enrichi ; ticker UI inchangé (animate-ticker)
 
 ## API publique (compat layer v2 + legacy)
 
-> **PROMPT 11.1** — contrat consommation pour **front-ct**, **app mobile** et intégrateurs tiers.  
-> **Références** : CDC §10.1, §11, §7.3, §8.1 ; implémentation `back-ct/src/api/breaking-news/`.
+> **PROMPT 11.1** — contrat consommation pour **next-journal-numerique**, **app mobile** et intégrateurs tiers.  
+> **Références** : CDC §10.1, §11, §7.3, §8.1 ; implémentation `strapi-journal-numerique/src/api/breaking-news/`.
 
 ### 1. Vue d'ensemble des endpoints
 
@@ -529,13 +529,13 @@ Phase 6 (front v2)   → hook enrichi ; ticker UI inchangé (animate-ticker)
 | Temps réel (M14) | GET | `/api/breaking-news/stream` | Aucune | SSE — événements `BREAKING_*` (flag `BREAKING_WEBSOCKET_ENABLED=true`) |
 | Lifecycle (ops) | POST | `/api/breaking-news/run-lifecycle` | Token optionnel | Tick manuel scheduled→active, active→expired |
 
-**Base URL** : `{STRAPI_URL}` — en local `http://localhost:1337` (ou `1338` selon déploiement `back-ct`).  
+**Base URL** : `{STRAPI_URL}` — en local `http://localhost:1337` (ou `1338` selon déploiement `strapi-journal-numerique`).  
 **Cache** : la route `/active` renvoie `Cache-Control: public, max-age=60`.
 
 > **Note CDC vs implémentation** : le cahier des charges §10.1 mentionne aussi `GET /api/breaking-news/active/by-channel/:channel`.  
 > La route **déployée** utilise un **query param** : `?channel=ticker`. Les clients doivent cibler cette forme.
 
-**Feature flags back-ct** (`.env`) :
+**Feature flags strapi-journal-numerique** (`.env`) :
 
 | Variable | Effet sur l'API publique |
 |----------|--------------------------|
@@ -633,7 +633,7 @@ Pas de filtre `displayModes`, pas de `ctaUrl` résolu, pas de tri par priorité 
 #### 2.4 SSE temps réel
 
 ```bash
-# Nécessite BREAKING_WEBSOCKET_ENABLED=true sur back-ct
+# Nécessite BREAKING_WEBSOCKET_ENABLED=true sur strapi-journal-numerique
 curl -sSN "{STRAPI}/api/breaking-news/stream" \
   -H "Accept: text/event-stream"
 ```
@@ -658,7 +658,7 @@ data: {"type":"BREAKING_EXPIRED","payload":{"documentId":"xyz789","status":"expi
 **Événements** : `BREAKING_CREATED`, `BREAKING_UPDATED`, `BREAKING_EXPIRED`.  
 Heartbeat comment `: ping` toutes les ~25 s.
 
-**App mobile / navigateur** : reconnect avec backoff exponentiel ; en cas d'échec SSE, polling `GET /active` toutes les **60 s** (comportement `front-ct`).
+**App mobile / navigateur** : reconnect avec backoff exponentiel ; en cas d'échec SSE, polling `GET /active` toutes les **60 s** (comportement `next-journal-numerique`).
 
 #### 2.5 Script de smoke test rapide
 
@@ -724,7 +724,7 @@ Les deux champs sont **toujours renseignés** dans `/active` pour clients legacy
 4. sinon                    → ctaUrl = null  (pas de lien cliquable)
 ```
 
-Implémentation : `back-ct/.../services/active-query.ts` → `resolveCtaUrl()`.
+Implémentation : `strapi-journal-numerique/.../services/active-query.ts` → `resolveCtaUrl()`.
 
 #### 3.3 Champs admin / internes — **non exposés** API publique
 
@@ -811,11 +811,11 @@ interface BreakingAlertPublic {
 5. Conserver lecture text/link/level tant que l'app n'est pas migrée — champs toujours présents
 ```
 
-**Fallback** (identique `front-ct/lib/breaking-news.ts`) : si `/active` retourne `404` ou `5xx`, retomber sur `/breaking-news-items` avec filtre `isActive=true`.
+**Fallback** (identique `next-journal-numerique/lib/breaking-news.ts`) : si `/active` retourne `404` ou `5xx`, retomber sur `/breaking-news-items` avec filtre `isActive=true`.
 
 ---
 
-### 5. Consommation front-ct (référence interne)
+### 5. Consommation next-journal-numerique (référence interne)
 
 | Composant | Hook | Endpoint effectif |
 |-----------|------|-------------------|
@@ -823,7 +823,7 @@ interface BreakingAlertPublic {
 | Bandeau `BreakingBanner` | `useBreakingBanner()` | `/active?channel=banner` |
 | Hero `BreakingHero` | `useBreakingHero()` | `/active?channel=hero` (filtre critical) |
 | Popup `BreakingPopup` | `useBreakingPopup()` | `/active?channel=popup` |
-| SSE refresh ticker | `useBreakingNewsStream()` | Proxy same-origin `front-ct` → `/api/breaking-news/stream` |
+| SSE refresh ticker | `useBreakingNewsStream()` | Proxy same-origin `next-journal-numerique` → `/api/breaking-news/stream` |
 
 Flags client : `NEXT_PUBLIC_BREAKING_NEWS_V2_ENABLED`, `NEXT_PUBLIC_BREAKING_WEBSOCKET_ENABLED`.
 
@@ -834,9 +834,9 @@ Flags client : `NEXT_PUBLIC_BREAKING_NEWS_V2_ENABLED`, `NEXT_PUBLIC_BREAKING_WEB
 - [x] Section API publique ajoutée avec exemples curl `/api/breaking-news/active?channel=ticker`
 - [x] Tableau champs legacy vs v2 (réponse `/active`)
 - [x] Contrat mobile repris (CDC §11.2–§11.4) + événements SSE §11.3
-- [ ] Exemples curl exécutés contre Strapi local (nécessite `back-ct` démarré + données seed)
+- [ ] Exemples curl exécutés contre Strapi local (nécessite `strapi-journal-numerique` démarré + données seed)
 
-**Test manuel** : lancer le script §2.5 avec `STRAPI=http://localhost:1337` après `npm run develop` dans `back-ct`.
+**Test manuel** : lancer le script §2.5 avec `STRAPI=http://localhost:1337` après `npm run develop` dans `strapi-journal-numerique`.
 
 ---
 

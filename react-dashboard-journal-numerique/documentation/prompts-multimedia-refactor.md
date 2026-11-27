@@ -1,7 +1,7 @@
-# Prompts — Refactorisation page Multimédia (custom-back-ct)
+# Prompts — Refactorisation page Multimédia (react-dashboard-journal-numerique)
 
-> **Fichier** : `custom-back-ct/documentation/prompts-multimedia-refactor.md`  
-> **Objectif** : prompts structurés et exécutables un par un pour refondre complètement la page Multimédia de l'admin, avec formulaires par type, synchronisation front-ct, et mise en forme cohérente avec ArticleForm.  
+> **Fichier** : `react-dashboard-journal-numerique/documentation/prompts-multimedia-refactor.md`  
+> **Objectif** : prompts structurés et exécutables un par un pour refondre complètement la page Multimédia de l'admin, avec formulaires par type, synchronisation next-journal-numerique, et mise en forme cohérente avec ArticleForm.  
 > **Règle d'usage** : exécuter **un seul prompt à la fois**. Ne passer au suivant qu'après validation du livrable.
 
 ---
@@ -27,9 +27,9 @@ RÔLE → CONTEXTE → RÉFÉRENCES → TÂCHE → CONTRAINTES → LIVRABLE → 
 
 | Alias | Chemin | Rôle |
 |---|---|---|
-| **custom-back-ct** | `ct/custom-back-ct/` | Admin rédaction (Next.js 15) |
-| **back-ct** | `ct/back-ct/` | CMS Strapi v5 (:1338) |
-| **front-ct** | `ct/front-ct/` | Site public CT |
+| **react-dashboard-journal-numerique** | `ct/react-dashboard-journal-numerique/` | Admin rédaction (Next.js 15) |
+| **strapi-journal-numerique** | `ct/strapi-journal-numerique/` | CMS Strapi v5 (:1338) |
+| **next-journal-numerique** | `ct/next-journal-numerique/` | Site public CT |
 
 ### État actuel (baseline)
 
@@ -43,7 +43,7 @@ RÔLE → CONTEXTE → RÉFÉRENCES → TÂCHE → CONTRAINTES → LIVRABLE → 
   - `MediaPicker` 3 onglets au lieu des 2 boutons `GalleryButton` + `ImportButton`
   - Tags en input texte libre (pas le composant `TagInput`)
   - Toggles visibilité en cards cliquables (pas des switches comme ArticleForm)
-  - Pas de synchronisation avec les pages front-ct dédiées (`/multimedia`, `/video`, etc.)
+  - Pas de synchronisation avec les pages next-journal-numerique dédiées (`/multimedia`, `/video`, etc.)
   - Pagination serveur non câblée côté client
   - Pas de lien "Voir sur le site" par item
 
@@ -51,26 +51,26 @@ RÔLE → CONTEXTE → RÉFÉRENCES → TÂCHE → CONTRAINTES → LIVRABLE → 
 
 ## Phase 1 — Audit et cartographie
 
-### PROMPT 1.1 — Cartographier les pages multimédia du front-ct
+### PROMPT 1.1 — Cartographier les pages multimédia du next-journal-numerique
 
 **RÔLE**  
 Tu es un développeur senior. Tu analyses le code existant sans le modifier.
 
 **CONTEXTE**  
-Avant de refondre l'admin, il faut connaître précisément comment front-ct consomme les contenus multimédia Strapi, pour que les champs du formulaire admin correspondent exactement à ce qu'affiche le front.
+Avant de refondre l'admin, il faut connaître précisément comment next-journal-numerique consomme les contenus multimédia Strapi, pour que les champs du formulaire admin correspondent exactement à ce qu'affiche le front.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/front-ct/src-pages/Multimedia.tsx`
-- `ct/front-ct/lib/strapi.ts` (fonctions fetch multimedia)
-- `ct/front-ct/lib/hooks.ts` (hooks multimedia si existants)
-- `ct/front-ct/app/multimedia/` (pages route si existantes)
-- `ct/front-ct/app/videos/` (idem)
-- `ct/front-ct/app/podcasts/` (idem)
-- `ct/back-ct/src/api/multimedia-item/content-types/multimedia-item/schema.json`
+- `ct/next-journal-numerique/src-pages/Multimedia.tsx`
+- `ct/next-journal-numerique/lib/strapi.ts` (fonctions fetch multimedia)
+- `ct/next-journal-numerique/lib/hooks.ts` (hooks multimedia si existants)
+- `ct/next-journal-numerique/app/multimedia/` (pages route si existantes)
+- `ct/next-journal-numerique/app/videos/` (idem)
+- `ct/next-journal-numerique/app/podcasts/` (idem)
+- `ct/strapi-journal-numerique/src/api/multimedia-item/content-types/multimedia-item/schema.json`
 
 **TÂCHE**  
 Produire un tableau markdown listant pour chaque type (`video`, `podcast`, `gallery`, `infographic`, `live`) :
-1. La page front-ct qui l'affiche (chemin fichier + URL)
+1. La page next-journal-numerique qui l'affiche (chemin fichier + URL)
 2. Les champs utilisés à l'affichage (titre, thumbnail, durée, url, etc.)
 3. Les champs présents dans le schéma Strapi mais absents du formulaire admin actuel
 4. Les champs dans le formulaire admin mais pas utilisés par le front
@@ -81,7 +81,7 @@ Produire un tableau markdown listant pour chaque type (`video`, `podcast`, `gall
 - Si une page front dédiée n'existe pas pour un type, le noter explicitement.
 
 **LIVRABLE**  
-Tableau de correspondance dans `custom-back-ct/documentation/multimedia-field-mapping.md`
+Tableau de correspondance dans `react-dashboard-journal-numerique/documentation/multimedia-field-mapping.md`
 
 **VALIDATION**
 - [ ] Les 5 types sont documentés
@@ -99,9 +99,9 @@ Tu es un développeur Strapi v5.
 Le formulaire admin doit refléter exactement le schéma Strapi. Certains champs peuvent manquer dans le formulaire, d'autres peuvent être obsolètes.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/back-ct/src/api/multimedia-item/content-types/multimedia-item/schema.json`
-- `ct/custom-back-ct/app/admin/multimedia/MultimediaForm.tsx` (état actuel)
-- `ct/custom-back-ct/lib/strapi.ts` (UID + populate actuels)
+- `ct/strapi-journal-numerique/src/api/multimedia-item/content-types/multimedia-item/schema.json`
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/MultimediaForm.tsx` (état actuel)
+- `ct/react-dashboard-journal-numerique/lib/strapi.ts` (UID + populate actuels)
 
 **TÂCHE**  
 1. Lister tous les champs du schéma Strapi avec leur type (`string`, `text`, `enumeration`, `media`, `boolean`, etc.)
@@ -136,7 +136,7 @@ Chaque type de média a des besoins différents. Une vidéo nécessite une URL Y
 **RÉFÉRENCES**
 - Livrable PROMPT 1.1 (champs par type)
 - Livrable PROMPT 1.2 (schéma Strapi)
-- `ct/custom-back-ct/components/pages/ArticleForm.tsx` (référence de style formulaire)
+- `ct/react-dashboard-journal-numerique/components/pages/ArticleForm.tsx` (référence de style formulaire)
 
 **TÂCHE**  
 Rédiger une spec de champs par type sous forme de tableau :
@@ -182,12 +182,12 @@ Tu es un développeur React/TypeScript senior.
 Le sélecteur de type doit être la **première chose** que voit l'utilisateur quand il crée ou modifie un contenu multimédia. Il doit être visuel, avec icône + label, et changer dynamiquement les sections du formulaire en dessous. En mode édition, le type est verrouillé (non modifiable une fois créé).
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/custom-back-ct/app/admin/multimedia/MultimediaForm.tsx` (état actuel du sélecteur de type)
-- `ct/custom-back-ct/components/pages/ArticleForm.tsx` (pattern de référence UI)
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/MultimediaForm.tsx` (état actuel du sélecteur de type)
+- `ct/react-dashboard-journal-numerique/components/pages/ArticleForm.tsx` (pattern de référence UI)
 - Spec PROMPT 2.1
 
 **TÂCHE**  
-Créer le composant `ct/custom-back-ct/components/MediaTypeSelector.tsx` :
+Créer le composant `ct/react-dashboard-journal-numerique/components/MediaTypeSelector.tsx` :
 
 ```tsx
 interface Props {
@@ -235,15 +235,15 @@ Tu es un développeur React/TypeScript senior.
 Le formulaire vidéo est le plus utilisé. Il doit permettre d'insérer une URL YouTube/Vimeo/CRTV, une durée, une vignette via les boutons `GalleryButton` + `ImportButton` (pas `MediaPicker`), et les métadonnées habituelles. Le layout doit suivre le même pattern que `ArticleForm` : colonne principale + sidebar droite.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/custom-back-ct/components/pages/ArticleForm.tsx` (layout de référence)
-- `ct/custom-back-ct/components/GalleryButton.tsx`
-- `ct/custom-back-ct/components/ImportButton.tsx`
-- `ct/custom-back-ct/components/TagInput.tsx`
+- `ct/react-dashboard-journal-numerique/components/pages/ArticleForm.tsx` (layout de référence)
+- `ct/react-dashboard-journal-numerique/components/GalleryButton.tsx`
+- `ct/react-dashboard-journal-numerique/components/ImportButton.tsx`
+- `ct/react-dashboard-journal-numerique/components/TagInput.tsx`
 - Spec PROMPT 2.1 (champs vidéo)
-- `ct/front-ct/src-pages/Multimedia.tsx` (ce que le front affiche pour une vidéo)
+- `ct/next-journal-numerique/src-pages/Multimedia.tsx` (ce que le front affiche pour une vidéo)
 
 **TÂCHE**  
-Créer `ct/custom-back-ct/components/multimedia-forms/VideoForm.tsx` :
+Créer `ct/react-dashboard-journal-numerique/components/multimedia-forms/VideoForm.tsx` :
 
 **Colonne principale :**
 - Champ titre (grand, comme ArticleForm)
@@ -293,9 +293,9 @@ Tu es un développeur React/TypeScript senior.
 Le formulaire podcast diffère de la vidéo : il a un numéro d'épisode, un fichier audio (URL SoundCloud, Spotify, ou fichier direct), et pas nécessairement de vignette vidéo mais une cover de podcast.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/custom-back-ct/components/multimedia-forms/VideoForm.tsx` (livrable PROMPT 3.1)
+- `ct/react-dashboard-journal-numerique/components/multimedia-forms/VideoForm.tsx` (livrable PROMPT 3.1)
 - Spec PROMPT 2.1 (champs podcast)
-- `ct/front-ct/src-pages/Multimedia.tsx` (affichage podcast front)
+- `ct/next-journal-numerique/src-pages/Multimedia.tsx` (affichage podcast front)
 
 **TÂCHE**  
 Créer `components/multimedia-forms/PodcastForm.tsx` :
@@ -338,9 +338,9 @@ Tu es un développeur React/TypeScript senior.
 Une galerie photo est fondamentalement différente : elle contient **plusieurs images** (pas une vignette unique). L'utilisateur doit pouvoir ajouter, réordonner et supprimer des images individuelles. Chaque image peut avoir une légende.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/custom-back-ct/components/GalleryButton.tsx`
-- `ct/custom-back-ct/components/ImportButton.tsx`
-- `ct/back-ct/src/api/multimedia-item/content-types/multimedia-item/schema.json` (champs galerie)
+- `ct/react-dashboard-journal-numerique/components/GalleryButton.tsx`
+- `ct/react-dashboard-journal-numerique/components/ImportButton.tsx`
+- `ct/strapi-journal-numerique/src/api/multimedia-item/content-types/multimedia-item/schema.json` (champs galerie)
 - Spec PROMPT 2.1 (champs galerie)
 
 **TÂCHE**  
@@ -386,8 +386,8 @@ Tu es un développeur React/TypeScript senior.
 Une infographie est une image unique (haute résolution, souvent PNG ou SVG) accompagnée d'un titre, d'une description et d'une source. Le formulaire est le plus simple des 5 types.
 
 **RÉFÉRENCES**
-- `ct/custom-back-ct/components/GalleryButton.tsx`
-- `ct/custom-back-ct/components/ImportButton.tsx`
+- `ct/react-dashboard-journal-numerique/components/GalleryButton.tsx`
+- `ct/react-dashboard-journal-numerique/components/ImportButton.tsx`
 - Spec PROMPT 2.1 (champs infographie)
 
 **TÂCHE**  
@@ -429,7 +429,7 @@ Un live a une date/heure de début, un lien de stream (YouTube Live, Facebook Li
 
 **RÉFÉRENCES**
 - Spec PROMPT 2.1 (champs live)
-- `ct/front-ct/src-pages/Multimedia.tsx` (affichage live front)
+- `ct/next-journal-numerique/src-pages/Multimedia.tsx` (affichage live front)
 
 **TÂCHE**  
 Créer `components/multimedia-forms/LiveForm.tsx` :
@@ -479,13 +479,13 @@ Il faut remplacer `MultimediaForm.tsx` par un orchestrateur qui :
 4. Centralise la logique de sauvegarde (POST/PUT Strapi)
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/custom-back-ct/app/admin/multimedia/MultimediaForm.tsx` (remplacer)
-- `ct/custom-back-ct/components/MediaTypeSelector.tsx` (livrable 2.2)
-- `ct/custom-back-ct/components/multimedia-forms/VideoForm.tsx` (livrable 3.1)
-- `ct/custom-back-ct/components/multimedia-forms/PodcastForm.tsx` (livrable 3.2)
-- `ct/custom-back-ct/components/multimedia-forms/GalleryForm.tsx` (livrable 3.3)
-- `ct/custom-back-ct/components/multimedia-forms/InfographicForm.tsx` (livrable 3.4)
-- `ct/custom-back-ct/components/multimedia-forms/LiveForm.tsx` (livrable 3.5)
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/MultimediaForm.tsx` (remplacer)
+- `ct/react-dashboard-journal-numerique/components/MediaTypeSelector.tsx` (livrable 2.2)
+- `ct/react-dashboard-journal-numerique/components/multimedia-forms/VideoForm.tsx` (livrable 3.1)
+- `ct/react-dashboard-journal-numerique/components/multimedia-forms/PodcastForm.tsx` (livrable 3.2)
+- `ct/react-dashboard-journal-numerique/components/multimedia-forms/GalleryForm.tsx` (livrable 3.3)
+- `ct/react-dashboard-journal-numerique/components/multimedia-forms/InfographicForm.tsx` (livrable 3.4)
+- `ct/react-dashboard-journal-numerique/components/multimedia-forms/LiveForm.tsx` (livrable 3.5)
 
 **TÂCHE**  
 Réécrire `MultimediaForm.tsx` :
@@ -539,9 +539,9 @@ Tu es un développeur React/TypeScript senior.
 Le client de liste multimédia a plusieurs lacunes : pas de pagination côté client, pas de lien "Voir sur le site" par item, pas de vue liste (seulement grille). La pagination serveur charge 25 items mais il peut y en avoir des centaines.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/custom-back-ct/app/admin/multimedia/MultimediaClient.tsx` (refactoriser)
-- `ct/custom-back-ct/app/admin/multimedia/page.tsx` (voir comment la pagination est passée)
-- `ct/front-ct/src-pages/Multimedia.tsx` (URLs des pages front par type)
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/MultimediaClient.tsx` (refactoriser)
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/page.tsx` (voir comment la pagination est passée)
+- `ct/next-journal-numerique/src-pages/Multimedia.tsx` (URLs des pages front par type)
 
 **TÂCHE**  
 Refactoriser `MultimediaClient.tsx` :
@@ -557,7 +557,7 @@ Refactoriser `MultimediaClient.tsx` :
 - URL front par type :
   - video → `/videos/{documentId}` ou `/multimedia/{documentId}`
   - podcast → `/podcasts/{documentId}` ou `/multimedia/{documentId}`
-  - Vérifier les routes réelles dans front-ct avant de coder les URLs
+  - Vérifier les routes réelles dans next-journal-numerique avant de coder les URLs
 - Vue liste uniquement si `items.length > 0`.
 
 **LIVRABLE**  
@@ -581,9 +581,9 @@ Tu es un développeur Next.js App Router / Strapi v5.
 Avec les nouveaux formulaires, le populate de `getEntry()` et `listEntries()` doit inclure toutes les relations nécessaires (vignette, images galerie, etc.). La page serveur doit aussi transmettre `NEXT_PUBLIC_FRONT_URL` au client pour les liens "Voir sur le site".
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/custom-back-ct/app/admin/multimedia/page.tsx`
-- `ct/custom-back-ct/app/admin/multimedia/[documentId]/modifier/page.tsx`
-- `ct/custom-back-ct/lib/strapi.ts` (fonctions listEntries, getEntry)
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/page.tsx`
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/[documentId]/modifier/page.tsx`
+- `ct/react-dashboard-journal-numerique/lib/strapi.ts` (fonctions listEntries, getEntry)
 - Livrables Phase 3 (champs par type)
 
 **TÂCHE**  
@@ -608,25 +608,25 @@ Avec les nouveaux formulaires, le populate de `getEntry()` et `listEntries()` do
 
 ---
 
-## Phase 5 — Synchronisation avec front-ct
+## Phase 5 — Synchronisation avec next-journal-numerique
 
-### PROMPT 5.1 — Vérifier et aligner les URLs front-ct par type de média
+### PROMPT 5.1 — Vérifier et aligner les URLs next-journal-numerique par type de média
 
 **RÔLE**  
 Tu es un développeur full-stack.
 
 **CONTEXTE**  
-Le lien "Voir sur le site" dans l'admin doit pointer vers la bonne page front-ct selon le type. Les routes front peuvent être `/multimedia/{id}`, `/videos/{id}`, `/podcasts/{id}`, etc. Il faut les vérifier avant de les coder en dur dans l'admin.
+Le lien "Voir sur le site" dans l'admin doit pointer vers la bonne page next-journal-numerique selon le type. Les routes front peuvent être `/multimedia/{id}`, `/videos/{id}`, `/podcasts/{id}`, etc. Il faut les vérifier avant de les coder en dur dans l'admin.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/front-ct/app/` (chercher les routes multimedia/videos/podcasts)
-- `ct/front-ct/src-pages/Multimedia.tsx`
-- `ct/custom-back-ct/app/admin/multimedia/MultimediaClient.tsx` (livrable 4.2)
-- `ct/DEPLOY.md` (URL de prod front-ct)
+- `ct/next-journal-numerique/app/` (chercher les routes multimedia/videos/podcasts)
+- `ct/next-journal-numerique/src-pages/Multimedia.tsx`
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/MultimediaClient.tsx` (livrable 4.2)
+- `ct/DEPLOY.md` (URL de prod next-journal-numerique)
 
 **TÂCHE**  
-1. Lister les routes front-ct réelles pour chaque type de média
-2. Créer `ct/custom-back-ct/lib/frontUrls.ts` :
+1. Lister les routes next-journal-numerique réelles pour chaque type de média
+2. Créer `ct/react-dashboard-journal-numerique/lib/frontUrls.ts` :
 ```ts
 const FRONT_URL = process.env.NEXT_PUBLIC_FRONT_URL ?? "https://ct.cm";
 
@@ -638,7 +638,7 @@ export function getMultimediaUrl(type: MediaType, documentId: string): string {
 
 **CONTRAINTES**
 - Si une route front n'existe pas pour un type donné, fallback vers `/multimedia/{documentId}`.
-- Signaler les routes manquantes dans front-ct.
+- Signaler les routes manquantes dans next-journal-numerique.
 
 **LIVRABLE**  
 `lib/frontUrls.ts` + utilisation dans `MultimediaClient.tsx`
@@ -659,8 +659,8 @@ Tu es un développeur React/TypeScript.
 Les rédacteurs ont besoin de savoir d'un coup d'œil si un contenu est publié et visible sur le site public. Le statut `isActive` est déjà présent mais affiché seulement comme un petit point vert/gris. Il faut le rendre plus explicite.
 
 **RÉFÉRENCES**
-- `ct/custom-back-ct/app/admin/multimedia/MultimediaClient.tsx` (livrable 4.2)
-- `ct/custom-back-ct/components/pages/ArticleForm.tsx` (pattern statut publié/brouillon)
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/MultimediaClient.tsx` (livrable 4.2)
+- `ct/react-dashboard-journal-numerique/components/pages/ArticleForm.tsx` (pattern statut publié/brouillon)
 
 **TÂCHE**  
 Dans la carte et la vue liste de `MultimediaClient` :
@@ -693,9 +693,9 @@ Tu es un développeur React/UI.
 ArticleForm a été récemment refactorisé avec des switches, des metaboxes collapsibles, des SearchSelect et TagInput. Les formulaires multimédia doivent adopter le même style.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/custom-back-ct/components/pages/ArticleForm.tsx` (référence de style)
+- `ct/react-dashboard-journal-numerique/components/pages/ArticleForm.tsx` (référence de style)
 - Tous les fichiers `components/multimedia-forms/*.tsx` (livrables Phase 3)
-- `ct/custom-back-ct/components/TagInput.tsx`
+- `ct/react-dashboard-journal-numerique/components/TagInput.tsx`
 
 **TÂCHE**  
 Audit et correction de cohérence UI sur tous les formulaires multimédia :
@@ -729,9 +729,9 @@ Tu es un développeur TypeScript.
 Après la refonte, plusieurs fichiers sont devenus obsolètes : les `.bak`, et potentiellement `MediaPicker.tsx` si plus utilisé par les formulaires multimédia.
 
 **RÉFÉRENCES**
-- `ct/custom-back-ct/app/admin/multimedia/MultimediaClient.tsx.bak`
-- `ct/custom-back-ct/app/admin/multimedia/MultimediaForm.tsx.bak`
-- `ct/custom-back-ct/components/MediaPicker.tsx` (vérifier si encore utilisé ailleurs)
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/MultimediaClient.tsx.bak`
+- `ct/react-dashboard-journal-numerique/app/admin/multimedia/MultimediaForm.tsx.bak`
+- `ct/react-dashboard-journal-numerique/components/MediaPicker.tsx` (vérifier si encore utilisé ailleurs)
 
 **TÂCHE**  
 1. Supprimer les fichiers `.bak`
@@ -784,7 +784,7 @@ Exécuter et documenter les tests suivants pour chaque type (`video`, `podcast`,
 | Vue liste / grille bascule | — (global) | — | — | — | — |
 
 **CONTRAINTES**
-- Tester avec le serveur Strapi (back-ct) démarré.
+- Tester avec le serveur Strapi (strapi-journal-numerique) démarré.
 - Documenter les erreurs rencontrées avec le message exact.
 
 **LIVRABLE**  
@@ -793,7 +793,7 @@ Checklist remplie dans `documentation/multimedia-test-report.md`
 **VALIDATION**
 - [ ] Les 5 types créés et sauvegardés sans erreur
 - [ ] Aucune erreur TypeScript en console
-- [ ] Lien front-ct fonctionnel pour au moins 2 types
+- [ ] Lien next-journal-numerique fonctionnel pour au moins 2 types
 
 ---
 
@@ -813,7 +813,7 @@ Après validation des tests, pousser toutes les modifications et déclencher le 
 1. Vérifier qu'il n'y a pas d'erreurs TypeScript (`npm run build`)
 2. `git add` + `git commit` avec message clair
 3. `git push origin main`
-4. Sur le serveur : `cd /tmp/custom-back-ct && git pull && docker build ... && docker compose up -d`
+4. Sur le serveur : `cd /tmp/react-dashboard-journal-numerique && git pull && docker build ... && docker compose up -d`
 
 **CONTRAINTES**
 - Ne pas pousser si le build échoue.
@@ -840,7 +840,7 @@ Code déployé en production
 → 4.1 (orchestrateur MultimediaForm)
 → 4.2 (refonte liste MultimediaClient)
 → 4.3 (page.tsx + populate)
-→ 5.1 → 5.2 (sync front-ct)
+→ 5.1 → 5.2 (sync next-journal-numerique)
 → 6.1 → 6.2 (nettoyage)
 → 7.1 → 7.2 (tests + déploiement)
 ```
@@ -875,4 +875,4 @@ Code déployé en production
 
 ---
 
-*Dernière mise à jour : 2026-06-11 — Refactorisation page Multimédia custom-back-ct*
+*Dernière mise à jour : 2026-06-11 — Refactorisation page Multimédia react-dashboard-journal-numerique*

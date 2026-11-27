@@ -144,7 +144,7 @@ export default function BreakingNewsForm({
       displayModes: ["ticker"],
       // Ne pas envoyer "status" : Strapi v5 CM l'intercepte comme statut de
       // publication (draft/published) et rejette "active" comme valeur invalide.
-      // isActive est le seul champ utilisé pour l'affichage côté front-ct.
+      // isActive est le seul champ utilisé pour l'affichage côté next-journal-numerique.
       isActive: true,
       startAt: item?.startAt || item?.publishedDate || nowIso,
       publishedDate: item?.publishedDate || item?.startAt || nowIso,

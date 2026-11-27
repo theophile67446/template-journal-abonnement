@@ -239,7 +239,7 @@ Un script Node.js sera créé : `scripts/convert-all-editions.mjs`
 
 **Fonctionnement :**
 
-1. Se connecte à l'API Strapi (back-abonnement) avec le token admin
+1. Se connecte à l'API Strapi (strapi-abonnement-numerique) avec le token admin
 2. Récupère la liste complète de toutes les éditions ayant un PDF (filtre `filters[pdfUrl][$notNull]`)
 3. Pour chaque édition :
    - Vérifie si le cache existe déjà (`/app/storage/editions-images/{id}/metadata.json`)
@@ -504,7 +504,7 @@ docker logs -f ct-nextjs-1 | grep "convert"
 
 ```bash
 cp -r "c:\app\cameroun tribune\temp-ct\Journal-main\src\packages\image-document-reader" \
-      "c:\app\cameroun tribune\abonnement\packages\image-document-reader"
+      "c:\app\cameroun tribune\next-abonnement-numerique\packages\image-document-reader"
 ```
 
 **Fichiers copiés :**

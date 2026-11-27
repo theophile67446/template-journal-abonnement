@@ -455,7 +455,7 @@ export default function SponsoringStatisticsPanel() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Postbox title="Types d'événements (front-ct)">
+        <Postbox title="Types d'événements (next-journal-numerique)">
           {loading ? <Skeleton className="h-52 w-full" /> : eventPie.length === 0 ? (
             <p className="text-[13px] text-gray-400 py-6 text-center">Aucun événement</p>
           ) : (

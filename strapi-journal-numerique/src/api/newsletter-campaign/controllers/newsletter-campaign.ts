@@ -1,6 +1,6 @@
 import { factories } from "@strapi/strapi";
 
-const FRONT_CT_URL = process.env.FRONT_CT_URL ?? "https://www.cameroon-tribune.cm";
+const next-journal-numerique_URL = process.env.next-journal-numerique_URL ?? "https://www.cameroon-tribune.cm";
 
 function buildCampaignHtml(
   subject: string,
@@ -9,8 +9,8 @@ function buildCampaignHtml(
   unsubToken?: string
 ): string {
   const unsubUrl = unsubToken
-    ? `${FRONT_CT_URL}/api/newsletter/unsubscribe?token=${unsubToken}`
-    : `${FRONT_CT_URL}/newsletter`;
+    ? `${next-journal-numerique_URL}/api/newsletter/unsubscribe?token=${unsubToken}`
+    : `${next-journal-numerique_URL}/newsletter`;
 
   const date = new Date().toLocaleDateString("fr-FR", {
     day: "2-digit", month: "long", year: "numeric",

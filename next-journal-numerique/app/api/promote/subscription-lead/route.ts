@@ -4,8 +4,8 @@ import { z } from "zod";
 export const dynamic = "force-dynamic";
 
 const ABONNEMENT_API_URL = (
-  process.env.BACK_ABONNEMENT_PROMOTE_URL ||
-  process.env.BACK_ABONNEMENT_URL ||
+  process.env.STRAPI_ABONNEMENT_NUMERIQUE_PROMOTE_URL ||
+  process.env.STRAPI_ABONNEMENT_NUMERIQUE_URL ||
   process.env.ABONNEMENT_API_URL ||
   "http://localhost:1338"
 ).replace(/\/$/, "");
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: `Données invalides : ${message}` }, { status: 400 });
   }
 
-  // Forward IP pour le rate limit back-abonnement
+  // Forward IP pour le rate limit strapi-abonnement-numerique
   const clientIp =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     req.headers.get("x-real-ip") ??

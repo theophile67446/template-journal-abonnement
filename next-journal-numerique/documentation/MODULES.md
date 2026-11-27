@@ -299,7 +299,7 @@ Le module Commentaires permet aux lecteurs d'exprimer leurs réactions sous chaq
 - **Stockage** : Collection Strapi `comment` en base de données MySQL
 - **Champs** : `authorName`, `authorEmail`, `body`, `article` (relation), `parent` (auto-référence pour les réponses), `likes`, `dislikes`, `isPinned`, `isActive`
 - **API publique** : `GET /api/comments` (lecture) et `POST /api/comments` (création) — nécessite que le rôle Public ait les permissions `find`, `findOne`, `create`, `update` dans Strapi Admin → Réglages → Rôles → Public → Comment
-- **Gestion admin** : Interface dédiée `/admin/commentaires` dans custom-back-ct, utilisant le Content Manager API Strapi avec authentification JWT
+- **Gestion admin** : Interface dédiée `/admin/commentaires` dans react-dashboard-journal-numerique, utilisant le Content Manager API Strapi avec authentification JWT
 
 ### Points importants
 

@@ -1,5 +1,5 @@
 /**
- * Strapi API client for Cameroon Tribune front-ct (Next.js).
+ * Strapi API client for Cameroon Tribune next-journal-numerique (Next.js).
  *
  * - Server-side fetches use STRAPI_API_TOKEN (read-only token).
  * - Client-side fetches rely on public role permissions.
@@ -13,7 +13,7 @@ import { articlePlaceholderForRubric } from "./articleImages";
 import { mapArticle as mapArticleShared, mapRubric, type RubricConfig, createMediaUrl } from "./article";
 import { mapGovPersonality, mapGovFunction, mapGovEvent, mapGovMandate } from "./governmentData";
 
-// STRAPI_URL is a runtime server-side override (e.g. http://strapi-ct:1337 in Docker).
+// STRAPI_URL is a runtime server-side override (e.g. http://strapi-journal-numerique:1337 in Docker).
 // NEXT_PUBLIC_STRAPI_URL is baked at build time for browser use.
 const STRAPI_URL =
   process.env.STRAPI_URL ||
@@ -25,7 +25,7 @@ const getStrapIToken = () => process.env.STRAPI_API_TOKEN ?? "";
 
 // URL interne pour les fetch serveur (API calls)
 const ABONNEMENT_API_URL =
-  process.env.BACK_ABONNEMENT_URL ||
+  process.env.STRAPI_ABONNEMENT_NUMERIQUE_URL ||
   process.env.ABONNEMENT_API_URL ||
   process.env.NEXT_PUBLIC_ABONNEMENT_API_URL ||
   "http://localhost:1337";
@@ -36,7 +36,7 @@ const ABONNEMENT_PUBLIC_ASSET_URL =
   process.env.NEXT_PUBLIC_ABONNEMENT_API_URL ||
   process.env.ABONNEMENT_API_URL ||
   "http://localhost:1337";
-const getAbonnementToken = () => process.env.BACK_ABONNEMENT_API_TOKEN || process.env.ABONNEMENT_API_TOKEN || "";
+const getAbonnementToken = () => process.env.STRAPI_ABONNEMENT_NUMERIQUE_API_TOKEN || process.env.ABONNEMENT_API_TOKEN || "";
 
 type FetchOptions = {
   query?: Record<string, unknown>;
@@ -340,7 +340,7 @@ export async function getAuthorBySlug(slug: string) {
 // ============================================================================
 
 export async function getKiosqueEditions(params: { publication?: string; limit?: number } = {}) {
-  // Now sources REAL editions directly from back-abonnement via its public Strapi API
+  // Now sources REAL editions directly from strapi-abonnement-numerique via its public Strapi API
   const filters: Record<string, unknown> = { publicationStatus: { $eq: "published" } };
   if (params.publication) {
     // flexible filter on type or title for "publication"
@@ -361,7 +361,7 @@ export async function getKiosqueEditions(params: { publication?: string; limit?:
 }
 
 export async function getKiosqueEditionById(editionId: string) {
-  // Fetch from back-abonnement
+  // Fetch from strapi-abonnement-numerique
   const res = await fetchAbonnementAPI<StrapiList<unknown>>("/editions", {
     query: {
       filters: {
@@ -378,7 +378,7 @@ export async function getKiosqueEditionById(editionId: string) {
   return res.data?.[0] || null;
 }
 
-/** Mappe un objet édition brute (back-abonnement) vers l'interface Edition. */
+/** Mappe un objet édition brute (strapi-abonnement-numerique) vers l'interface Edition. */
 function mapEditionServer(item: any): Edition {
   const root = item.attributes || item;
   const id = root.documentId || item.documentId || String(item.id || "");

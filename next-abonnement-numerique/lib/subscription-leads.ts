@@ -1,6 +1,6 @@
 /**
  * Client admin — demandes SOPECAM (subscription-lead).
- * Passe par le proxy existant /api/strapi/api → back-abonnement Strapi.
+ * Passe par le proxy existant /api/strapi/api → strapi-abonnement-numerique Strapi.
  * Mêmes patterns que lib/api.ts.
  */
 

@@ -1,8 +1,8 @@
 # Prompts — Module Breaking News (Actualité chaude)
 
-> **Fichier** : `custom-back-ct/documentation/prompts-breaking-news-refactor.md`  
+> **Fichier** : `react-dashboard-journal-numerique/documentation/prompts-breaking-news-refactor.md`  
 > **CDC de référence** : `ct/documentation/cahier-charges-breaking-news.md` (`CT-DOC-BREAKING-001`)  
-> **Objectif** : prompts structurés et exécutables un par un pour implémenter le module Breaking News complet, **sans régression** du ticker défilant actuel sur front-ct.  
+> **Objectif** : prompts structurés et exécutables un par un pour implémenter le module Breaking News complet, **sans régression** du ticker défilant actuel sur next-journal-numerique.  
 > **Règle d'usage** : exécuter **un seul prompt à la fois**. Ne passer au suivant qu'après validation de la checklist.
 
 ---
@@ -30,25 +30,25 @@ RÔLE → CONTEXTE → RÉFÉRENCES → TÂCHE → CONTRAINTES → LIVRABLE → 
 
 | Alias | Chemin | Rôle |
 |---|---|---|
-| **custom-back-ct** | `ct/custom-back-ct/` | Admin rédaction (Next.js 15) — port `:446` |
-| **back-ct** | `ct/back-ct/` | CMS Strapi v5 CT — port `:1338` |
-| **front-ct** | `ct/front-ct/` | Site public CT — port `:444` |
+| **react-dashboard-journal-numerique** | `ct/react-dashboard-journal-numerique/` | Admin rédaction (Next.js 15) — port `:446` |
+| **strapi-journal-numerique** | `ct/strapi-journal-numerique/` | CMS Strapi v5 CT — port `:1338` |
+| **next-journal-numerique** | `ct/next-journal-numerique/` | Site public CT — port `:444` |
 
 ### État actuel (baseline — ne pas casser)
 
 | Élément | Fichier | Comportement actuel |
 |---|---|---|
-| **Schéma Strapi** | `back-ct/.../breaking-news/schema.json` | `text`, `link`, `level`, `isActive`, `order`, `publishedDate` |
+| **Schéma Strapi** | `strapi-journal-numerique/.../breaking-news/schema.json` | `text`, `link`, `level`, `isActive`, `order`, `publishedDate` |
 | **API publique** | `GET /api/breaking-news-items` | Liste Strapi standard |
-| **Admin liste** | `custom-back-ct/app/admin/breaking-news/` | Liste + création rapide |
+| **Admin liste** | `react-dashboard-journal-numerique/app/admin/breaking-news/` | Liste + création rapide |
 | **Admin form** | `BreakingNewsForm.tsx` | texte, url (**bug: envoie `url` au lieu de `link`**), isActive |
 | **Admin client** | `BreakingNewsClient.tsx` | toggle, edit, delete |
 | **Menu** | `AdminSidebar.tsx` | « Breaking News » sous Éditorial |
-| **Ticker front** | `front-ct/components/BreakingNews.tsx` | Bandeau rouge défilant `animate-ticker` sous header |
-| **Hook dédié** | `front-ct/lib/hooks.ts` → `useBreakingNews()` | `isActive=true`, tri `order` |
+| **Ticker front** | `next-journal-numerique/components/BreakingNews.tsx` | Bandeau rouge défilant `animate-ticker` sous header |
+| **Hook dédié** | `next-journal-numerique/lib/hooks.ts` → `useBreakingNews()` | `isActive=true`, tri `order` |
 | **Hook articles** | `useBreakingArticles()` | Fusionne articles `isBreaking=true` dans le ticker |
-| **Intégration header** | `front-ct/components/Header.tsx` | `<BreakingNews />` après top bar |
-| **Badge article** | `front-ct/src-pages/Article.tsx` | Badge si `article.isBreaking` (distinct du module) |
+| **Intégration header** | `next-journal-numerique/components/Header.tsx` | `<BreakingNews />` après top bar |
+| **Badge article** | `next-journal-numerique/src-pages/Article.tsx` | Badge si `article.isBreaking` (distinct du module) |
 
 ### Bugs connus à corriger en priorité (Phase 1)
 
@@ -83,12 +83,12 @@ Le module Breaking News est spécifié dans `CT-DOC-BREAKING-001`. Avant toute m
 
 **RÉFÉRENCES (lire obligatoirement)**
 - `ct/documentation/cahier-charges-breaking-news.md` (intégral)
-- `ct/custom-back-ct/documentation/prompts-breaking-news-refactor.md` (ce fichier)
-- `ct/front-ct/components/BreakingNews.tsx`
-- `ct/back-ct/src/api/breaking-news/content-types/breaking-news/schema.json`
+- `ct/react-dashboard-journal-numerique/documentation/prompts-breaking-news-refactor.md` (ce fichier)
+- `ct/next-journal-numerique/components/BreakingNews.tsx`
+- `ct/strapi-journal-numerique/src/api/breaking-news/content-types/breaking-news/schema.json`
 
 **TÂCHE**  
-Produire un résumé exécutif (1 page max) dans `custom-back-ct/documentation/breaking-news-implementation-notes.md` avec :
+Produire un résumé exécutif (1 page max) dans `react-dashboard-journal-numerique/documentation/breaking-news-implementation-notes.md` avec :
 1. Périmètre **MVP v1** (Phases 1–8 + tests) vs **v2** (push, SSE, popup)
 2. Liste des fichiers existants à modifier (tableau chemin → rôle)
 3. Rappel explicite : **le ticker `animate-ticker` reste le canal principal et ne doit jamais disparaître**
@@ -117,9 +117,9 @@ Les nouvelles fonctionnalités ne doivent pas casser la prod tant qu'elles ne so
 
 **RÉFÉRENCES**
 - CDC §4.3 feature flags
-- `ct/back-ct/.env.example` (ou `.env` si absent)
-- `ct/custom-back-ct/.env.example`
-- `ct/front-ct/.env.example`
+- `ct/strapi-journal-numerique/.env.example` (ou `.env` si absent)
+- `ct/react-dashboard-journal-numerique/.env.example`
+- `ct/next-journal-numerique/.env.example`
 
 **TÂCHE**  
 Ajouter les 4 variables `BREAKING_*` documentées dans chaque `.env.example` concerné, avec commentaire en français.
@@ -132,14 +132,14 @@ Ajouter les 4 variables `BREAKING_*` documentées dans chaque `.env.example` con
 Fichiers `.env.example` mis à jour
 
 **VALIDATION**
-- [ ] 4 variables présentes dans back-ct, custom-back-ct, front-ct
+- [ ] 4 variables présentes dans strapi-journal-numerique, react-dashboard-journal-numerique, next-journal-numerique
 - [ ] Commentaires explicites
 
 ---
 
 ## Phase 1 — Audit et cartographie (lecture seule)
 
-### PROMPT 1.1 — Cartographier le flux ticker actuel front-ct
+### PROMPT 1.1 — Cartographier le flux ticker actuel next-journal-numerique
 
 **RÔLE**  
 Tu es un développeur senior front-end. Tu analyses sans modifier.
@@ -148,14 +148,14 @@ Tu es un développeur senior front-end. Tu analyses sans modifier.
 Le ticker défilant est **le cœur visuel** du breaking news aujourd'hui. Toute évolution doit préserver : position sous header, animation `animate-ticker`, fusion breaking dédiés + articles `isBreaking`.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/front-ct/components/BreakingNews.tsx`
-- `ct/front-ct/components/Header.tsx` (emplacement `<BreakingNews />`)
-- `ct/front-ct/lib/hooks.ts` (`useBreakingNews`, `useBreakingArticles`)
-- `ct/front-ct/lib/strapi.ts` (`getBreakingNews` si présent)
-- `ct/front-ct/app/globals.css` ou `tailwind.config` (classe `animate-ticker`)
+- `ct/next-journal-numerique/components/BreakingNews.tsx`
+- `ct/next-journal-numerique/components/Header.tsx` (emplacement `<BreakingNews />`)
+- `ct/next-journal-numerique/lib/hooks.ts` (`useBreakingNews`, `useBreakingArticles`)
+- `ct/next-journal-numerique/lib/strapi.ts` (`getBreakingNews` si présent)
+- `ct/next-journal-numerique/app/globals.css` ou `tailwind.config` (classe `animate-ticker`)
 
 **TÂCHE**  
-Produire `custom-back-ct/documentation/breaking-news-field-mapping.md` section **« Flux ticker actuel »** avec :
+Produire `react-dashboard-journal-numerique/documentation/breaking-news-field-mapping.md` section **« Flux ticker actuel »** avec :
 1. Diagramme texte : Header → BreakingNews → hooks → API Strapi
 2. Structure DOM/CSS du ticker (hauteur, couleur `#F21F26`, badge niveau)
 3. Règle de fusion `dedicatedItems + fromArticles`
@@ -185,9 +185,9 @@ Tu es un développeur Strapi v5.
 Le schéma actuel est minimal. Le CDC définit un schéma enrichi. Il faut cartographier l'écart et planifier la migration sans downtime du ticker.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/back-ct/src/api/breaking-news/content-types/breaking-news/schema.json`
-- `ct/custom-back-ct/app/admin/breaking-news/BreakingNewsForm.tsx`
-- `ct/custom-back-ct/app/admin/breaking-news/BreakingNewsClient.tsx`
+- `ct/strapi-journal-numerique/src/api/breaking-news/content-types/breaking-news/schema.json`
+- `ct/react-dashboard-journal-numerique/app/admin/breaking-news/BreakingNewsForm.tsx`
+- `ct/react-dashboard-journal-numerique/app/admin/breaking-news/BreakingNewsClient.tsx`
 - CDC §7 Modèle de données cible
 - CDC §2.2 bugs BUG-BN-01 à 05
 
@@ -221,12 +221,12 @@ Le formulaire actuel (3 champs) doit évoluer vers le CDC §4.2 / §6.6 sans per
 
 **RÉFÉRENCES**
 - Livrables PROMPT 1.1 et 1.2
-- `ct/custom-back-ct/components/pages/ArticleForm.tsx` (référence UI)
+- `ct/react-dashboard-journal-numerique/components/pages/ArticleForm.tsx` (référence UI)
 - CDC §6.6 Wizard création
-- `ct/custom-back-ct/documentation/multimedia-form-spec.md` (modèle de spec)
+- `ct/react-dashboard-journal-numerique/documentation/multimedia-form-spec.md` (modèle de spec)
 
 **TÂCHE**  
-Créer `custom-back-ct/documentation/breaking-news-form-spec.md` avec :
+Créer `react-dashboard-journal-numerique/documentation/breaking-news-form-spec.md` avec :
 1. Tableau champs (titre, sous-titre, résumé, image, article, URL externe, priorité, modes, dates, popup)
 2. Matrice priorité × canaux (reprise CDC §8.2)
 3. Wireframe textuel : formulaire complet + **encart création rapide conservé** en haut de liste
@@ -256,10 +256,10 @@ Tu es un développeur React/TypeScript senior.
 Les liens du ticker ne fonctionnent pas car l'admin envoie `url` au lieu de `link`. **Hotfix prioritaire** avant toute migration.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `ct/custom-back-ct/app/admin/breaking-news/BreakingNewsForm.tsx`
-- `ct/custom-back-ct/app/admin/breaking-news/BreakingNewsClient.tsx`
-- `ct/back-ct/.../breaking-news/schema.json` (champ `link`)
-- `ct/front-ct/lib/hooks.ts` (lit `b.link`)
+- `ct/react-dashboard-journal-numerique/app/admin/breaking-news/BreakingNewsForm.tsx`
+- `ct/react-dashboard-journal-numerique/app/admin/breaking-news/BreakingNewsClient.tsx`
+- `ct/strapi-journal-numerique/.../breaking-news/schema.json` (champ `link`)
+- `ct/next-journal-numerique/lib/hooks.ts` (lit `b.link`)
 
 **TÂCHE**  
 1. Remplacer `url` par `link` dans les payloads POST/PUT admin
@@ -291,9 +291,9 @@ Tu es un développeur full-stack.
 Le schéma a `level` (urgent/major/info/minor) mais l'admin ne l'expose pas. Le front a déjà `LEVEL_PRIORITY` dans `BreakingNews.tsx`.
 
 **RÉFÉRENCES**
-- `ct/front-ct/components/BreakingNews.tsx` (`LEVEL_PRIORITY`, `LEVEL_LABEL`)
+- `ct/next-journal-numerique/components/BreakingNews.tsx` (`LEVEL_PRIORITY`, `LEVEL_LABEL`)
 - `BreakingNewsForm.tsx`, `BreakingNewsClient.tsx`
-- `ct/front-ct/lib/hooks.ts` → `useBreakingNews()`
+- `ct/next-journal-numerique/lib/hooks.ts` → `useBreakingNews()`
 
 **TÂCHE**  
 **Admin :**
@@ -328,7 +328,7 @@ Tu es un développeur front-end.
 Fermer le ticker le masque jusqu'au refresh. Améliorer UX sans casser l'affichage.
 
 **RÉFÉRENCES**
-- `ct/front-ct/components/BreakingNews.tsx`
+- `ct/next-journal-numerique/components/BreakingNews.tsx`
 
 **TÂCHE**  
 1. Au clic X, stocker en `sessionStorage` : `bn-ticker-dismissed-at` (timestamp)
@@ -363,7 +363,7 @@ Tu es un développeur Strapi v5.
 **RÉFÉRENCES**
 - `breaking-news-field-mapping.md`
 - CDC §7.1
-- `ct/back-ct/src/api/breaking-news/`
+- `ct/strapi-journal-numerique/src/api/breaking-news/`
 
 **TÂCHE**  
 1. Ajouter champs cibles : `title`, `subtitle`, `summary`, `image`, `article` (relation), `externalUrl`, `priority`, `displayModes`, `status`, `startAt`, `expiresAt`, `popupDurationSec`, etc.
@@ -400,7 +400,7 @@ Les entrées existantes n'ont que `text`/`link`/`level`/`isActive`.
 - Service créé en PROMPT 3.1
 
 **TÂCHE**  
-Créer `ct/back-ct/scripts/migrate-breaking-news-v2.js` :
+Créer `ct/strapi-journal-numerique/scripts/migrate-breaking-news-v2.js` :
 1. `text` → `title`
 2. `link` → `externalUrl`
 3. `level` → `priority` (mapping CDC §8.1)
@@ -462,7 +462,7 @@ Matrice CDC §8.2 doit être centralisée côté serveur.
 - `breaking-news-form-spec.md`
 
 **TÂCHE**  
-Créer `back-ct/src/api/breaking-news/services/display-rules.ts` :
+Créer `strapi-journal-numerique/src/api/breaking-news/services/display-rules.ts` :
 ```typescript
 export type Priority = 'critical' | 'elevated' | 'normal';
 export type DisplayMode = 'ticker' | 'banner' | 'hero' | 'popup' | 'web_push' | 'mobile_push';
@@ -501,7 +501,7 @@ Expiration automatique (CDC §M3). Doit désactiver ticker sans supprimer histor
 
 **RÉFÉRENCES**
 - CDC §9 M3
-- `back-ct/src/index.ts`
+- `strapi-journal-numerique/src/index.ts`
 
 **TÂCHE**  
 1. `lifecycle-runner.ts` : transitions scheduled→active, active→expired
@@ -567,8 +567,8 @@ Tu es un développeur Next.js admin.
 CDC §M5 — restructurer menu sans perdre accès rapide.
 
 **RÉFÉRENCES**
-- `ct/custom-back-ct/components/AdminSidebar.tsx`
-- `ct/custom-back-ct/app/admin/layout.tsx` (badge breaking)
+- `ct/react-dashboard-journal-numerique/components/AdminSidebar.tsx`
+- `ct/react-dashboard-journal-numerique/app/admin/layout.tsx` (badge breaking)
 
 **TÂCHE**  
 1. Section **Actualité chaude** (icône `Flame`) avec 3 sous-liens
@@ -602,7 +602,7 @@ Liste CDC §4.1 avec colonnes enrichies + **conserver création rapide** en haut
 **RÉFÉRENCES**
 - `BreakingNewsClient.tsx` actuel
 - `breaking-news-form-spec.md`
-- `ct/custom-back-ct/components/CrudPage.tsx` (Badge, formatDateTime)
+- `ct/react-dashboard-journal-numerique/components/CrudPage.tsx` (Badge, formatDateTime)
 
 **TÂCHE**  
 Créer `components/breaking/BreakingNewsTable.tsx` + migrer page :
@@ -692,13 +692,13 @@ CDC menu : programmées + historique.
 ### PROMPT 6.1 — Hook `useBreakingNewsV2` avec fallback legacy
 
 **RÔLE**  
-Tu es un développeur front-ct senior.
+Tu es un développeur next-journal-numerique senior.
 
 **CONTEXTE**  
 **Contrainte absolue** : le ticker défilant actuel doit continuer à fonctionner. Enrichir les données sans casser l'UI.
 
 **RÉFÉRENCES**
-- `ct/front-ct/lib/hooks.ts`
+- `ct/next-journal-numerique/lib/hooks.ts`
 - `BreakingNews.tsx`
 - Route `GET /api/breaking-news/active?channel=ticker` (PROMPT 4.2)
 - CDC §8.3 Ticker
@@ -728,7 +728,7 @@ Tu es un développeur front-ct senior.
 ### PROMPT 6.2 — Refactor `BreakingNews.tsx` (ticker sacré)
 
 **RÔLE**  
-Tu es un développeur front-ct UI.
+Tu es un développeur next-journal-numerique UI.
 
 **CONTEXTE**  
 Améliorer le ticker **sans changer** l'expérience visuelle principale : bandeau rouge, texte défilant, badge niveau, bouton fermer.
@@ -763,7 +763,7 @@ Améliorer le ticker **sans changer** l'expérience visuelle principale : bandea
 
 ---
 
-### PROMPT 6.3 — Tests visuels ticker + build front-ct
+### PROMPT 6.3 — Tests visuels ticker + build next-journal-numerique
 
 **RÔLE**  
 Tu es QA front.
@@ -773,10 +773,10 @@ Gate obligatoire avant d'ajouter bandeau/hero/popup.
 
 **RÉFÉRENCES**
 - Checklist PROMPT 1.1
-- `ct/front-ct/package.json`
+- `ct/next-journal-numerique/package.json`
 
 **TÂCHE**  
-1. `npm run build` front-ct — corriger erreurs TS
+1. `npm run build` next-journal-numerique — corriger erreurs TS
 2. Documenter dans `documentation/breaking-news-test-report.md` section **Ticker** :
 
 | Test | Résultat |
@@ -809,7 +809,7 @@ Test report section Ticker
 ### PROMPT 7.1 — Composant `BreakingBanner.tsx`
 
 **RÔLE**  
-Tu es un développeur front-ct.
+Tu es un développeur next-journal-numerique.
 
 **CONTEXTE**  
 Bandeau fixe **en plus du ticker** (pas remplacement). CDC §8.3.
@@ -841,13 +841,13 @@ Bandeau fixe **en plus du ticker** (pas remplacement). CDC §8.3.
 ### PROMPT 7.2 — Composant `BreakingHero.tsx` + intégration Home
 
 **RÔLE**  
-Tu es un développeur front-ct.
+Tu es un développeur next-journal-numerique.
 
 **CONTEXTE**  
 Hero breaking pour priorité critique uniquement (CDC §9).
 
 **RÉFÉRENCES**
-- `ct/front-ct/src-pages/Home.tsx` (heroArticle logic)
+- `ct/next-journal-numerique/src-pages/Home.tsx` (heroArticle logic)
 - `fetchActiveBreaking('hero')`
 
 **TÂCHE**  
@@ -872,7 +872,7 @@ BreakingHero + Home.tsx
 ### PROMPT 7.3 — Composant `BreakingPopup.tsx`
 
 **RÔLE**  
-Tu es un développeur front-ct.
+Tu es un développeur next-journal-numerique.
 
 **CONTEXTE**  
 Modale urgence CDC §10.
@@ -901,7 +901,7 @@ Modale urgence CDC §10.
 
 ---
 
-## Phase 8 — API admin proxy + audit côté custom-back-ct
+## Phase 8 — API admin proxy + audit côté react-dashboard-journal-numerique
 
 ### PROMPT 8.1 — Routes `/api/admin/breaking-news/*`
 
@@ -912,7 +912,7 @@ Tu es un développeur Next.js API routes.
 CDC §10.2 — centraliser mutations admin avec audit.
 
 **RÉFÉRENCES**
-- `custom-back-ct/app/api/strapi/[...path]/route.ts` (pattern existant)
+- `react-dashboard-journal-numerique/app/api/strapi/[...path]/route.ts` (pattern existant)
 - CDC §10.2
 
 **TÂCHE**  
@@ -923,7 +923,7 @@ Créer `app/api/admin/breaking-news/route.ts` et `[id]/route.ts` :
 - Session admin requise
 
 **CONTRAINTES**  
-- Réutiliser auth session custom-back-ct existante.
+- Réutiliser auth session react-dashboard-journal-numerique existante.
 
 **LIVRABLE**  
 Routes API admin
@@ -937,7 +937,7 @@ Routes API admin
 
 ## Phase 9 — Temps réel (SSE)
 
-### PROMPT 9.1 — SSE `/api/breaking-news/stream` (back-ct)
+### PROMPT 9.1 — SSE `/api/breaking-news/stream` (strapi-journal-numerique)
 
 **RÔLE**  
 Tu es un développeur backend.
@@ -950,7 +950,7 @@ CDC §M14 — propagation ≤ 30s. Optionnel si flag OFF.
 - lifecycle-runner (émettre events)
 
 **TÂCHE**  
-1. Route SSE Strapi ou custom-back proxy
+1. Route SSE Strapi ou react-dashboard-journal-numerique proxy
 2. Events : `BREAKING_CREATED`, `BREAKING_UPDATED`, `BREAKING_EXPIRED`
 3. Hook front `useBreakingNewsStream()` → invalidate / refetch ticker
 
@@ -969,7 +969,7 @@ SSE + hook client
 
 ## Phase 10 — Push notifications (optionnel v2)
 
-### PROMPT 10.1 — Web Push client (front-ct)
+### PROMPT 10.1 — Web Push client (next-journal-numerique)
 
 **RÔLE**  
 Tu es un développeur PWA.
@@ -979,7 +979,7 @@ CDC §M11 — opt-in navigateur.
 
 **RÉFÉRENCES**
 - CDC §11 Notification Web
-- `front-ct/public/` (service worker)
+- `next-journal-numerique/public/` (service worker)
 
 **TÂCHE**  
 1. `lib/breakingWebPush.ts` + prompt opt-in discret
@@ -999,7 +999,7 @@ Web Push client
 
 ---
 
-### PROMPT 10.2 — FCM dispatch (back-ct / abonnement)
+### PROMPT 10.2 — FCM dispatch (strapi-journal-numerique / abonnement)
 
 **RÔLE**  
 Tu es un développeur backend push.
@@ -1067,13 +1067,13 @@ Tu es un développeur TypeScript.
 Nettoyage post-intégration.
 
 **RÉFÉRENCES**
-- Grep `breaking-news` dans custom-back-ct et front-ct
+- Grep `breaking-news` dans react-dashboard-journal-numerique et next-journal-numerique
 - Ancien path `/admin/breaking-news/` (garder redirects)
 
 **TÂCHE**  
 1. Supprimer doublons si pages old path vides (garder redirects only)
 2. Imports morts
-3. `npm run build` custom-back-ct + front-ct + back-ct
+3. `npm run build` react-dashboard-journal-numerique + next-journal-numerique + strapi-journal-numerique
 
 **CONTRAINTES**  
 - Ne pas supprimer `BreakingNews.tsx` ni `useBreakingArticles`.
@@ -1206,15 +1206,15 @@ Tu es DevOps.
 Déployer sans régression 502 (nginx DNS). Ordre critique.
 
 **RÉFÉRENCES**
-- `ct/front-ct/scripts/deploy-vps.ps1` (inclut nginx reload)
-- `ct/custom-back-ct` scripts deploy si existants
+- `ct/next-journal-numerique/scripts/deploy-vps.ps1` (inclut nginx reload)
+- `ct/react-dashboard-journal-numerique` scripts deploy si existants
 - `nginx.vps.conf` (resolver Docker)
 
 **TÂCHE**  
-1. Deploy **back-ct** Strapi (schema + migration script)
+1. Deploy **strapi-journal-numerique** Strapi (schema + migration script)
 2. Exécuter migration breaking v2 sur VPS
-3. Deploy **custom-back-ct**
-4. Deploy **front-ct**
+3. Deploy **react-dashboard-journal-numerique**
+4. Deploy **next-journal-numerique**
 5. **`docker compose exec nginx nginx -s reload`** (obligatoire)
 6. Activer `BREAKING_NEWS_V2_ENABLED=true` progressivement
 
@@ -1260,7 +1260,7 @@ Phase 12: 12.1 → 12.2 → 12.3        (E2E + deploy)
 
 ## Annexe B — Checklist non-régression ticker (copie rapide)
 
-À exécuter **après chaque prompt touchant front-ct** :
+À exécuter **après chaque prompt touchant next-journal-numerique** :
 
 - [ ] `BreakingNews` monté dans `Header.tsx`
 - [ ] Classe `animate-ticker` présente
@@ -1279,11 +1279,11 @@ Phase 12: 12.1 → 12.2 → 12.3        (E2E + deploy)
 
 | Fichier | Raison |
 |---|---|
-| `front-ct/components/BreakingNews.tsx` | Ticker principal — évolution, pas remplacement |
-| `front-ct/lib/hooks.ts` → `useBreakingArticles` | Fusion legacy articles |
-| `front-ct/components/Header.tsx` → `<BreakingNews />` | Point d'intégration |
-| `back-ct/.../breaking-news/schema.json` | Content-type existant — migration additive |
-| `custom-back-ct/.../breaking-news/*` | Base admin — redirects vers nouveau hub |
+| `next-journal-numerique/components/BreakingNews.tsx` | Ticker principal — évolution, pas remplacement |
+| `next-journal-numerique/lib/hooks.ts` → `useBreakingArticles` | Fusion legacy articles |
+| `next-journal-numerique/components/Header.tsx` → `<BreakingNews />` | Point d'intégration |
+| `strapi-journal-numerique/.../breaking-news/schema.json` | Content-type existant — migration additive |
+| `react-dashboard-journal-numerique/.../breaking-news/*` | Base admin — redirects vers nouveau hub |
 
 ---
 
@@ -1299,7 +1299,7 @@ Phase 12: 12.1 → 12.2 → 12.3        (E2E + deploy)
 > Exécute PROMPTs 5.1 à 5.4 selon CDC CT-DOC-BREAKING-001. Feature flag BREAKING_NEWS_V2_ENABLED.
 
 **Deploy :**
-> Exécute PROMPT 12.3. N'oublie pas nginx reload après nextjs-ct recreate.
+> Exécute PROMPT 12.3. N'oublie pas nginx reload après next-journal-numerique recreate.
 
 ---
 
@@ -1309,10 +1309,10 @@ Phase 12: 12.1 → 12.2 → 12.3        (E2E + deploy)
 |---|---|
 | Cahier des charges | `ct/documentation/cahier-charges-breaking-news.md` |
 | Plan test CT | `ct/documentation/plan-test-ct-complet.md` |
-| Mapping champs (à créer Phase 1) | `custom-back-ct/documentation/breaking-news-field-mapping.md` |
-| Spec formulaire (à créer Phase 1) | `custom-back-ct/documentation/breaking-news-form-spec.md` |
-| Rapport tests (à remplir Phase 12) | `custom-back-ct/documentation/breaking-news-test-report.md` |
-| Modèle prompts | `custom-back-ct/documentation/prompts-multimedia-refactor.md` |
+| Mapping champs (à créer Phase 1) | `react-dashboard-journal-numerique/documentation/breaking-news-field-mapping.md` |
+| Spec formulaire (à créer Phase 1) | `react-dashboard-journal-numerique/documentation/breaking-news-form-spec.md` |
+| Rapport tests (à remplir Phase 12) | `react-dashboard-journal-numerique/documentation/breaking-news-test-report.md` |
+| Modèle prompts | `react-dashboard-journal-numerique/documentation/prompts-multimedia-refactor.md` |
 
 ---
 

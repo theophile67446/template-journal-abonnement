@@ -2,7 +2,7 @@
  * Contenu statique — landing SOPECAM `/promote`.
  *
  * Sync manuelle catalogue produits :
- *   `back-abonnement/src/config/sopecam-product-catalog.ts`
+ *   `strapi-abonnement-numerique/src/config/sopecam-product-catalog.ts`
  *
  * Source métier verbatim : document « OFFRE TARIFAIRE SOPECAM NUMERIQUE »
  * (cf. `ct/documentation/prompts-landing-sopecam-abonnement.md` Annexe A)
@@ -225,7 +225,7 @@ export const SOPECAM_CONTACT = {
 } as const;
 
 /**
- * Miroir de `back-abonnement/src/config/sopecam-product-catalog.ts` — sync manuelle.
+ * Miroir de `strapi-abonnement-numerique/src/config/sopecam-product-catalog.ts` — sync manuelle.
  */
 export const SOPECAM_PRODUCTS: SopecamProduct[] = [
   {

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 
-const STRAPI       = process.env.STRAPI_URL       ?? "http://strapi-ct:1337";
+const STRAPI       = process.env.STRAPI_URL       ?? "http://strapi-journal-numerique:1337";
 const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN ?? "";
 
 function headers() {

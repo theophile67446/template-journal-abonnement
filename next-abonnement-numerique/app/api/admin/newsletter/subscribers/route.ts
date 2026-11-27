@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * GET /api/admin/newsletter/subscribers
- * Liste les abonnés newsletter depuis back-ct avec filtres et pagination.
+ * Liste les abonnés newsletter depuis strapi-journal-numerique avec filtres et pagination.
  */
 export async function GET(request: NextRequest) {
   const session = await getSessionFromRequest(request);
@@ -50,6 +50,6 @@ export async function GET(request: NextRequest) {
     });
   } catch (err: any) {
     console.error("[newsletter/subscribers GET]", err?.message);
-    return NextResponse.json({ error: "Impossible de contacter back-ct." }, { status: 502 });
+    return NextResponse.json({ error: "Impossible de contacter strapi-journal-numerique." }, { status: 502 });
   }
 }

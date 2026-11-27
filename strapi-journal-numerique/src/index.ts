@@ -8,7 +8,7 @@ import { runLifecycleTick } from "./api/sponsored-campaign/services/lifecycle-ru
 import { runBreakingLifecycleTick } from "./api/breaking-news/services/lifecycle-runner";
 import { runDailyRollup } from "./api/sponsored-analytics-daily/services/rollup";
 
-// Actions accessibles avec un API token authentifié (custom-back-ct)
+// Actions accessibles avec un API token authentifié (react-dashboard-journal-numerique)
 const AUTHENTICATED_ACTIONS = [
   "api::newsletter-setting.newsletter-setting.find",
   "api::newsletter-setting.newsletter-setting.update",
@@ -16,7 +16,7 @@ const AUTHENTICATED_ACTIONS = [
   "api::newsletter-campaign.newsletter-campaign.dispatch",
 ];
 
-// Actions that must be publicly accessible for the front-ct site
+// Actions that must be publicly accessible for the next-journal-numerique site
 const PUBLIC_ACTIONS = [
   "api::ad-reservation.ad-reservation.find",
   "api::ad-reservation.ad-reservation.findOne",
@@ -24,10 +24,10 @@ const PUBLIC_ACTIONS = [
   "api::advertiser.advertiser.findOne",
   "api::search.search.find",
   // Ad packages (used both directly as legacy campaigns and as the "ad_space" definition for reservations)
-  // Required so that front-ct can populate ad_space on reservations and read placementKey/format for matching in AdPlaceholder.
+  // Required so that next-journal-numerique can populate ad_space on reservations and read placementKey/format for matching in AdPlaceholder.
   "api::ad-package.ad-package.find",
   "api::ad-package.ad-package.findOne",
-  // Public comments for front-ct reader articles (listing + posting + simple vote updates)
+  // Public comments for next-journal-numerique reader articles (listing + posting + simple vote updates)
   "api::comment.comment.find",
   "api::comment.comment.findOne",
   "api::comment.comment.create",

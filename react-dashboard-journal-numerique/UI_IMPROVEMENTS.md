@@ -318,7 +318,7 @@ http://localhost:3001/admin/articles/[articleId]/modifier
 ## 📊 Fichiers modifiés
 
 ```
-custom-back-ct/
+react-dashboard-journal-numerique/
 ├── components/
 │   ├── SearchSelect.tsx          ✨ NEW
 │   ├── MediaPicker.tsx           (existant, utilisé)
@@ -404,5 +404,5 @@ Si problèmes :
 
 **Status** : ✅ **IMPLÉMENTÉ**  
 **Testing** : À faire localement  
-**Déploiement** : Custom-back-ct v2  
+**Déploiement** : Custom-strapi-journal-numerique v2  
 

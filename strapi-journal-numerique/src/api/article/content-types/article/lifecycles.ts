@@ -1,4 +1,4 @@
-const FRONT_CT_URL = process.env.FRONT_CT_URL ?? "https://www.cameroon-tribune.cm";
+const next-journal-numerique_URL = process.env.next-journal-numerique_URL ?? "https://www.cameroon-tribune.cm";
 
 function buildArticleEmail(title: string, articleUrl: string, unsubUrl: string): string {
   return `<!DOCTYPE html>
@@ -55,14 +55,14 @@ async function dispatchNewsletter(article: { title?: string; slug?: string }) {
 
     if (!subscribers.length) return;
 
-    const articleUrl = `${FRONT_CT_URL}/article/${slug}`;
+    const articleUrl = `${next-journal-numerique_URL}/article/${slug}`;
     const subject    = `[CT] ${title}`;
 
     await Promise.allSettled(
       subscribers.map(async (sub) => {
         const unsubUrl = sub.unsubscribeToken
-          ? `${FRONT_CT_URL}/api/newsletter/unsubscribe?token=${sub.unsubscribeToken}`
-          : `${FRONT_CT_URL}/newsletter`;
+          ? `${next-journal-numerique_URL}/api/newsletter/unsubscribe?token=${sub.unsubscribeToken}`
+          : `${next-journal-numerique_URL}/newsletter`;
         try {
           const html = buildArticleEmail(title, articleUrl, unsubUrl);
           await (strapi as any)

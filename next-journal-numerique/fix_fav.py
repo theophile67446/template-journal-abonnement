@@ -1,6 +1,6 @@
 import re
 
-with open('/opt/ct/front-ct-src/src-pages/Favorites.tsx', 'r', encoding='utf-8') as f:
+with open('/opt/ct/next-journal-numerique-src/src-pages/Favorites.tsx', 'r', encoding='utf-8') as f:
     content = f.read()
 
 # Add import
@@ -47,7 +47,7 @@ content = content.replace(
     '>{t("favorites.empty.desc")}<'
 )
 
-with open('/opt/ct/front-ct-src/src-pages/Favorites.tsx', 'w', encoding='utf-8') as f:
+with open('/opt/ct/next-journal-numerique-src/src-pages/Favorites.tsx', 'w', encoding='utf-8') as f:
     f.write(content)
 
 print('DONE')

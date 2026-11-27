@@ -206,7 +206,7 @@ Tous les formulaires multimédia adoptent le même layout que `ArticleForm.tsx` 
 | `episode` | `integer` | Formulaire Podcast | `category` = "Ep. 12" | Avant PROMPT 3.2 (optionnel) |
 | `streamStatus` | `enumeration` (`upcoming`, `live`, `ended`) | Formulaire Live | `isActive` simplifié | Avant PROMPT 3.5 (optionnel) |
 
-**Migration Strapi — procédure standard back-ct** :
+**Migration Strapi — procédure standard strapi-journal-numerique** :
 ```json
 // Ajouter dans schema.json → attributes :
 
@@ -226,7 +226,7 @@ Tous les formulaires multimédia adoptent le même layout que `ArticleForm.tsx` 
   "default": "upcoming"
 }
 ```
-Puis redémarrer Strapi (`npm run develop` ou `docker compose restart back-ct`).
+Puis redémarrer Strapi (`npm run develop` ou `docker compose restart strapi-journal-numerique`).
 
 ---
 

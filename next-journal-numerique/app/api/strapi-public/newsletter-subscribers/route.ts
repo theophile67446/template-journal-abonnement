@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const STRAPI       = process.env.STRAPI_URL       ?? "http://strapi-ct:1337";
+const STRAPI       = process.env.STRAPI_URL       ?? "http://strapi-journal-numerique:1337";
 const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN ?? "";
 
 export const dynamic = "force-dynamic";

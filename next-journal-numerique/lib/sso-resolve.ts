@@ -44,8 +44,8 @@ type CookieReader = {
 };
 
 /**
- * Résout l'authentification abonné pour front-ct.
- * Flux : cookie `ct-session` (JWT local) → entitlements back-ct → `ct_front_session` legacy.
+ * Résout l'authentification abonné pour next-journal-numerique.
+ * Flux : cookie `ct-session` (JWT local) → entitlements strapi-journal-numerique → `ct_front_session` legacy.
  * L'appel SSO bootstrap vers abonnement a été supprimé (séparation des responsabilités).
  */
 export async function resolveSsoAuth(
@@ -59,7 +59,7 @@ export async function resolveSsoAuth(
       jwtSession?.accountType === "subscriber" &&
       !jwtSession.mustChangePassword
     ) {
-      // Charger les entitlements depuis back-ct directement
+      // Charger les entitlements depuis strapi-journal-numerique directement
       const entitlements = await fetchSubscriberEntitlements(jwtSession.userId);
 
       return {

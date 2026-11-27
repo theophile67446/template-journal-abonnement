@@ -1,29 +1,29 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# SNIPPET — service custom-back-ct à insérer dans /opt/ct/docker-compose.yml
+# SNIPPET — service react-dashboard-journal-numerique à insérer dans /opt/ct/docker-compose.yml
 #
 # 1. Coller ce bloc dans la section "services:" du docker-compose VPS,
-#    après le service strapi-ct.
+#    après le service strapi-journal-numerique.
 #
 # 2. Dans le service "nginx", ajouter :
 #    - ports: "446:446"
-#    - depends_on: custom-back-ct
+#    - depends_on: react-dashboard-journal-numerique
 #
-# 3. S'assurer que CUSTOM_BACK_CT_SESSION_SECRET est défini dans /opt/ct/.env
+# 3. S'assurer que REACT_DASHBOARD_JOURNAL_NUMERIQUE_SESSION_SECRET est défini dans /opt/ct/.env
 # ─────────────────────────────────────────────────────────────────────────────
 
-  custom-back-ct:
-    image: ghcr.io/theophile67446/custom-back-ct:latest
+  react-dashboard-journal-numerique:
+    image: ghcr.io/theophile67446/react-dashboard-journal-numerique:latest
     restart: unless-stopped
     environment:
       NODE_ENV: production
       # URL interne Docker (serveur → serveur, jamais exposée)
-      STRAPI_URL: http://strapi-ct:1337
+      STRAPI_URL: http://strapi-journal-numerique:1337
       # URL publique (utilisée dans le navigateur)
       NEXT_PUBLIC_STRAPI_URL: https://srv1603650.hstgr.cloud:1338
       # Secret de session — défini dans /opt/ct/.env
-      SESSION_SECRET: ${CUSTOM_BACK_CT_SESSION_SECRET}
+      SESSION_SECRET: ${REACT_DASHBOARD_JOURNAL_NUMERIQUE_SESSION_SECRET}
     depends_on:
-      - strapi-ct
+      - strapi-journal-numerique
     networks:
-      - ct-net
+      - journal-numerique-net
     # Pas de "ports" exposés : nginx seul proxifie vers ce service

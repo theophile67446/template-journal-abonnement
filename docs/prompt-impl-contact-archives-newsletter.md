@@ -1,9 +1,9 @@
 # PROMPT D'IMPLÉMENTATION — Contact, Archives & Newsletter
-## Cameroon Tribune — custom-back-ct + front-ct + Strapi CT
+## Cameroon Tribune — react-dashboard-journal-numerique + next-journal-numerique + Strapi CT
 
 > **Version** : 1.0 — 21 juin 2026  
 > **Référence** : `cahier-des-charges-contact-archives-newsletter.md`  
-> **Périmètre** : Strapi CT (schémas) · custom-back-ct (admin) · front-ct (pages publiques)  
+> **Périmètre** : Strapi CT (schémas) · react-dashboard-journal-numerique (admin) · next-journal-numerique (pages publiques)  
 > **Exécution** : Ce prompt est découpé en 5 sous-prompts séquentiels (P1→P5). Chaque sous-prompt doit être complété et validé avant de passer au suivant.
 
 ---
@@ -16,18 +16,18 @@
 VPS : srv1603650.hstgr.cloud
 ├── Strapi CT          — port interne 1337, exposé nginx :1338
 │   └── Base MySQL     — strapi_ct (user: strapi_ct)
-├── custom-back-ct     — Next.js 14, port :446, image Docker custom-back-ct:latest
-│   └── Source build   /opt/ct-build/custom-back-ct-src/
-├── front-ct           — Next.js 14, port :3000 (nginx :444), image Docker nextjs-ct:latest
-│   └── Source build   /opt/ct/front-ct-src/
+├── react-dashboard-journal-numerique     — Next.js 14, port :446, image Docker react-dashboard-journal-numerique:latest
+│   └── Source build   /opt/ct-build/react-dashboard-journal-numerique-src/
+├── next-journal-numerique           — Next.js 14, port :3000 (nginx :444), image Docker next-journal-numerique:latest
+│   └── Source build   /opt/ct/next-journal-numerique-src/
 └── Docker Compose     /opt/ct/docker-compose.yml
 ```
 
 ### Règles absolues (NE PAS VIOLER)
 
-1. **Ne jamais redémarrer ou modifier les autres services Docker** (strapi, nextjs, ct-strapi-patnuc-1, etc.). Seuls `ct-strapi-ct-1`, `ct-nextjs-ct-1`, `ct-custom-back-ct-1` sont dans le périmètre.
-2. **Tout appel API admin passe par le proxy** `/api/strapi/[...path]/route.ts` du custom-back-ct — jamais d'appel Strapi direct depuis les pages admin.
-3. **Toutes les variables `NEXT_PUBLIC_*` doivent être passées en `--build-arg`** au `docker build` du front-ct — elles ne sont pas lues à l'exécution. Valeurs :
+1. **Ne jamais redémarrer ou modifier les autres services Docker** (strapi, nextjs, ct-strapi-patnuc-1, etc.). Seuls `ct-strapi-journal-numerique-1`, `ct-next-journal-numerique-1`, `ct-react-dashboard-journal-numerique-1` sont dans le périmètre.
+2. **Tout appel API admin passe par le proxy** `/api/strapi/[...path]/route.ts` du react-dashboard-journal-numerique — jamais d'appel Strapi direct depuis les pages admin.
+3. **Toutes les variables `NEXT_PUBLIC_*` doivent être passées en `--build-arg`** au `docker build` du next-journal-numerique — elles ne sont pas lues à l'exécution. Valeurs :
    - `NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338`
    - `NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337`
    - `NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud`
@@ -35,12 +35,12 @@ VPS : srv1603650.hstgr.cloud
    - `NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true`
    - `NEXT_PUBLIC_BREAKING_WEBSOCKET_ENABLED=false`
    - `NEXT_PUBLIC_BREAKING_LEGACY_ARTICLE_MERGE=false`
-4. **Le Dockerfile front-ct** est à `/opt/ct/front-ct-src/Dockerfile`. Il utilise un heredoc SSH — toujours écrire les `ENV VAR=$VAR` via `scp` ou `python3` côté serveur pour ne pas perdre les `$`.
-5. **Le Dockerfile custom-back-ct** est à `/opt/ct-build/custom-back-ct-src/Dockerfile`. Rebuild : `cd /opt/ct-build && docker build -f custom-back-ct-src/Dockerfile -t custom-back-ct:latest --no-cache ./custom-back-ct-src`.
+4. **Le Dockerfile next-journal-numerique** est à `/opt/ct/next-journal-numerique-src/Dockerfile`. Il utilise un heredoc SSH — toujours écrire les `ENV VAR=$VAR` via `scp` ou `python3` côté serveur pour ne pas perdre les `$`.
+5. **Le Dockerfile react-dashboard-journal-numerique** est à `/opt/ct-build/react-dashboard-journal-numerique-src/Dockerfile`. Rebuild : `cd /opt/ct-build && docker build -f react-dashboard-journal-numerique-src/Dockerfile -t react-dashboard-journal-numerique:latest --no-cache ./react-dashboard-journal-numerique-src`.
 
 ### Patterns de code existants à respecter
 
-**Proxy Strapi (custom-back-ct)** — `/api/strapi/[...path]/route.ts` :
+**Proxy Strapi (react-dashboard-journal-numerique)** — `/api/strapi/[...path]/route.ts` :
 ```ts
 // Toute requête admin vers Strapi passe par ce proxy
 // Il gère l'auth session et le wrapping { data: payload }
@@ -57,7 +57,7 @@ export default async function Page() {
 }
 ```
 
-**UID Strapi** — ajouter dans `/opt/ct-build/custom-back-ct-src/lib/strapi.ts` :
+**UID Strapi** — ajouter dans `/opt/ct-build/react-dashboard-journal-numerique-src/lib/strapi.ts` :
 ```ts
 export const UID = {
   // ... existants ...
@@ -72,7 +72,7 @@ export const UID = {
 };
 ```
 
-**Sidebar custom-back-ct** — `/opt/ct-build/custom-back-ct-src/components/AdminSidebar.tsx` :
+**Sidebar react-dashboard-journal-numerique** — `/opt/ct-build/react-dashboard-journal-numerique-src/components/AdminSidebar.tsx` :
 ```ts
 // Ajouter dans la section "Plateforme" existante :
 { href: "/admin/contact/messages",  label: "Messages reçus",     icon: MessageSquare },
@@ -97,7 +97,7 @@ export const UID = {
 
 ### P1.1 — Créer les fichiers de schéma
 
-Pour chaque content type, créer le dossier et les fichiers requis par Strapi v5 dans le conteneur `ct-strapi-ct-1` (dossier `/app/src/api/`).
+Pour chaque content type, créer le dossier et les fichiers requis par Strapi v5 dans le conteneur `ct-strapi-journal-numerique-1` (dossier `/app/src/api/`).
 
 **Structure à créer pour chaque content type** :
 ```
@@ -387,9 +387,9 @@ Après redémarrage, configurer via l'interface Strapi Admin ou via SQL les perm
 ### P1.4 — Redémarrer Strapi CT
 
 ```bash
-docker restart ct-strapi-ct-1
+docker restart ct-strapi-journal-numerique-1
 # Attendre 30s puis vérifier
-sleep 30 && docker logs ct-strapi-ct-1 --tail=10 2>&1 | grep -E 'Server|Error|warn'
+sleep 30 && docker logs ct-strapi-journal-numerique-1 --tail=10 2>&1 | grep -E 'Server|Error|warn'
 ```
 
 **Validation P1.4** :
@@ -442,21 +442,21 @@ VALUES
 
 - [ ] Les 8 nouvelles tables existent dans MySQL (`SHOW TABLES LIKE ...`)
 - [ ] Strapi CT a redémarré sans erreur
-- [ ] `GET http://strapi-ct:1337/api/contact-services` répond 200
-- [ ] `GET http://strapi-ct:1337/api/faqs` répond 200 avec les 8 entrées
-- [ ] `GET http://strapi-ct:1337/api/newsletter-topics` répond 200 avec les 7 thématiques
+- [ ] `GET http://strapi-journal-numerique:1337/api/contact-services` répond 200
+- [ ] `GET http://strapi-journal-numerique:1337/api/faqs` répond 200 avec les 8 entrées
+- [ ] `GET http://strapi-journal-numerique:1337/api/newsletter-topics` répond 200 avec les 7 thématiques
 - [ ] Les 5 services de contact sont présents en base
 
 ---
 
-## SOUS-PROMPT P2 — Administration Contact (custom-back-ct)
+## SOUS-PROMPT P2 — Administration Contact (react-dashboard-journal-numerique)
 
-**Objectif** : Créer les 3 pages d'administration du module Contact dans custom-back-ct.
+**Objectif** : Créer les 3 pages d'administration du module Contact dans react-dashboard-journal-numerique.
 
 ### P2.1 — Structure des fichiers à créer
 
 ```
-/opt/ct-build/custom-back-ct-src/app/admin/contact/
+/opt/ct-build/react-dashboard-journal-numerique-src/app/admin/contact/
 ├── messages/
 │   ├── page.tsx               (Server Component — liste des messages)
 │   └── MessagesClient.tsx     (Client Component — tableau interactif)
@@ -561,7 +561,7 @@ const SUBJECT_LABELS: Record<string, string> = {
 
 ### P2.5 — Mise à jour AdminSidebar
 
-Dans `/opt/ct-build/custom-back-ct-src/components/AdminSidebar.tsx`, ajouter dans la section `"Plateforme"` :
+Dans `/opt/ct-build/react-dashboard-journal-numerique-src/components/AdminSidebar.tsx`, ajouter dans la section `"Plateforme"` :
 
 ```ts
 { href: "/admin/contact/messages", label: "Messages contact", icon: MessageSquare },
@@ -571,11 +571,11 @@ Dans `/opt/ct-build/custom-back-ct-src/components/AdminSidebar.tsx`, ajouter dan
 
 Imports à ajouter : `MessageSquare, Phone, HelpCircle` depuis lucide-react.
 
-### P2.6 — Rebuild et déploiement custom-back-ct
+### P2.6 — Rebuild et déploiement react-dashboard-journal-numerique
 
 ```bash
-cd /opt/ct-build && docker build -f custom-back-ct-src/Dockerfile -t custom-back-ct:latest --no-cache ./custom-back-ct-src 2>&1 | tail -5
-cd /opt/ct && docker compose up -d custom-back-ct --force-recreate 2>&1 | tail -3
+cd /opt/ct-build && docker build -f react-dashboard-journal-numerique-src/Dockerfile -t react-dashboard-journal-numerique:latest --no-cache ./react-dashboard-journal-numerique-src 2>&1 | tail -5
+cd /opt/ct && docker compose up -d react-dashboard-journal-numerique --force-recreate 2>&1 | tail -3
 ```
 
 ### Checklist validation P2
@@ -590,14 +590,14 @@ cd /opt/ct && docker compose up -d custom-back-ct --force-recreate 2>&1 | tail -
 
 ---
 
-## SOUS-PROMPT P3 — Administration Archives (custom-back-ct)
+## SOUS-PROMPT P3 — Administration Archives (react-dashboard-journal-numerique)
 
 **Objectif** : Créer les pages d'administration du module Archives.
 
 ### P3.1 — Structure des fichiers à créer
 
 ```
-/opt/ct-build/custom-back-ct-src/app/admin/archives/
+/opt/ct-build/react-dashboard-journal-numerique-src/app/admin/archives/
 ├── page.tsx                    (Redirect vers /admin/archives/collections)
 ├── collections/
 │   ├── page.tsx                (Server Component — liste des collections)
@@ -667,7 +667,7 @@ export default async function CollectionsPage() {
 
 **`CollectionForm.tsx`** — Formulaire création/modification :
 - Champs : Titre (requis), Description (requis), Période, Catégorie (select requis), Nombre de documents (label)
-- Image de couverture : utiliser le composant `GalleryButton` existant (déjà dans custom-back-ct)
+- Image de couverture : utiliser le composant `GalleryButton` existant (déjà dans react-dashboard-journal-numerique)
 - Mise en avant (toggle), Publié (toggle), Ordre d'affichage
 
 **Catégories archives** :
@@ -703,7 +703,7 @@ Dans `AdminSidebar.tsx`, section `"Kiosque & Multimédia"`, ajouter :
 
 Import : `Archive` depuis lucide-react.
 
-### P3.5 — Rebuild custom-back-ct (voir P2.6)
+### P3.5 — Rebuild react-dashboard-journal-numerique (voir P2.6)
 
 ### Checklist validation P3
 
@@ -716,14 +716,14 @@ Import : `Archive` depuis lucide-react.
 
 ---
 
-## SOUS-PROMPT P4 — Administration Newsletter complète (custom-back-ct)
+## SOUS-PROMPT P4 — Administration Newsletter complète (react-dashboard-journal-numerique)
 
 **Objectif** : Créer le dashboard, la gestion des abonnés améliorée, les thématiques, les campagnes, les modèles et les paramètres SMTP.
 
 ### P4.1 — Structure des fichiers à créer
 
 ```
-/opt/ct-build/custom-back-ct-src/app/admin/newsletter/
+/opt/ct-build/react-dashboard-journal-numerique-src/app/admin/newsletter/
 ├── page.tsx                         (REMPLACER l'existant — Dashboard)
 ├── NewsletterDashboard.tsx          (Client — KPIs + stats)
 ├── abonnes/
@@ -948,20 +948,20 @@ Dans `AdminSidebar.tsx`, **remplacer** l'entrée newsletter existante par le gro
 
 ---
 
-## SOUS-PROMPT P5 — Front-ct : pages dynamiques + routes API
+## SOUS-PROMPT P5 — next-journal-numerique : pages dynamiques + routes API
 
 **Objectif** : Rendre `/contact`, `/archives` et `/newsletter` entièrement dynamiques en remplaçant les données hardcodées par des appels API Strapi.
 
-### P5.1 — Routes API à créer dans front-ct
+### P5.1 — Routes API à créer dans next-journal-numerique
 
-**Fichiers à créer dans `/opt/ct/front-ct-src/app/api/`** :
+**Fichiers à créer dans `/opt/ct/next-journal-numerique-src/app/api/`** :
 
 #### `/api/contact/send/route.ts`
 
 ```ts
 import { NextRequest, NextResponse } from "next/server";
 
-const STRAPI = process.env.STRAPI_URL ?? "http://strapi-ct:1337"; // serveur interne
+const STRAPI = process.env.STRAPI_URL ?? "http://strapi-journal-numerique:1337"; // serveur interne
 const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN ?? "";
 const NOTIF_EMAIL = process.env.CONTACT_NOTIF_EMAIL ?? "redaction@cameroon-tribune.cm";
 
@@ -1039,7 +1039,7 @@ export async function POST(req: NextRequest) {
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 
-const STRAPI = process.env.STRAPI_URL ?? "http://strapi-ct:1337";
+const STRAPI = process.env.STRAPI_URL ?? "http://strapi-journal-numerique:1337";
 const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN ?? "";
 const CT_URL = process.env.CT_URL ?? "https://srv1603650.hstgr.cloud:444";
 
@@ -1095,7 +1095,7 @@ export async function POST(req: NextRequest) {
 ```ts
 import { NextRequest, NextResponse } from "next/server";
 
-const STRAPI = process.env.STRAPI_URL ?? "http://strapi-ct:1337";
+const STRAPI = process.env.STRAPI_URL ?? "http://strapi-journal-numerique:1337";
 const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN ?? "";
 const CT_URL = process.env.CT_URL ?? "https://srv1603650.hstgr.cloud:444";
 
@@ -1127,7 +1127,7 @@ export async function GET(req: NextRequest) {
 ```ts
 import { NextRequest, NextResponse } from "next/server";
 
-const STRAPI = process.env.STRAPI_URL ?? "http://strapi-ct:1337";
+const STRAPI = process.env.STRAPI_URL ?? "http://strapi-journal-numerique:1337";
 const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN ?? "";
 const CT_URL = process.env.CT_URL ?? "https://srv1603650.hstgr.cloud:444";
 
@@ -1159,7 +1159,7 @@ export async function GET(req: NextRequest) {
 ```ts
 import { NextRequest, NextResponse } from "next/server";
 
-const STRAPI = process.env.STRAPI_URL ?? "http://strapi-ct:1337";
+const STRAPI = process.env.STRAPI_URL ?? "http://strapi-journal-numerique:1337";
 const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN ?? "";
 
 export async function GET(req: NextRequest) {
@@ -1188,7 +1188,7 @@ export async function GET(req: NextRequest) {
 
 ### P5.2 — Mise à jour Contact.tsx
 
-Dans `/opt/ct/front-ct-src/src-pages/Contact.tsx` :
+Dans `/opt/ct/next-journal-numerique-src/src-pages/Contact.tsx` :
 
 **Remplacer les constantes hardcodées** par des hooks dynamiques :
 
@@ -1244,7 +1244,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 ### P5.3 — Mise à jour Archives.tsx
 
-Dans `/opt/ct/front-ct-src/src-pages/Archives.tsx` :
+Dans `/opt/ct/next-journal-numerique-src/src-pages/Archives.tsx` :
 
 **Ajouter hooks** :
 ```ts
@@ -1278,7 +1278,7 @@ export function useArchiveItems() {
 
 **Image collection** : `${NEXT_PUBLIC_STRAPI_URL}${item.coverImage?.url}` si relative, sinon `item.coverImage?.url` directement.
 
-**Créer la page détail** `/opt/ct/front-ct-src/app/archives/[slug]/page.tsx` :
+**Créer la page détail** `/opt/ct/next-journal-numerique-src/app/archives/[slug]/page.tsx` :
 ```tsx
 export const dynamic = "force-dynamic";
 import Component from "@/src-pages/ArchiveDetail";
@@ -1292,7 +1292,7 @@ Et `src-pages/ArchiveDetail.tsx` : fetche la collection par slug + ses items.
 
 ### P5.4 — Mise à jour Newsletter.tsx
 
-Dans `/opt/ct/front-ct-src/src-pages/Newsletter.tsx` :
+Dans `/opt/ct/next-journal-numerique-src/src-pages/Newsletter.tsx` :
 
 **Remplacer `TOPICS`** :
 ```ts
@@ -1356,12 +1356,12 @@ const { data: stats } = useResource(async () => {
 // Remplacer "48 000+" par stats.activeCount.toLocaleString("fr-FR") + " abonnés"
 ```
 
-### P5.5 — Rebuild et déploiement front-ct
+### P5.5 — Rebuild et déploiement next-journal-numerique
 
 ```bash
 ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker build \
-  -f /opt/ct/front-ct-src/Dockerfile \
-  -t nextjs-ct:latest \
+  -f /opt/ct/next-journal-numerique-src/Dockerfile \
+  -t next-journal-numerique:latest \
   --no-cache \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
@@ -1370,9 +1370,9 @@ ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker build \
   --build-arg NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true \
   --build-arg NEXT_PUBLIC_BREAKING_WEBSOCKET_ENABLED=false \
   --build-arg NEXT_PUBLIC_BREAKING_LEGACY_ARTICLE_MERGE=false \
-  /opt/ct/front-ct-src 2>&1 | tail -6"
+  /opt/ct/next-journal-numerique-src 2>&1 | tail -6"
 
-ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker compose up -d nextjs-ct --force-recreate 2>&1 | tail -3"
+ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker compose up -d next-journal-numerique --force-recreate 2>&1 | tail -3"
 ```
 
 ### Checklist validation P5
@@ -1396,8 +1396,8 @@ ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker compose up -d nextjs-ct --
 ### Infrastructure
 - [ ] Les 8 nouvelles tables existent dans MySQL
 - [ ] Strapi CT redémarre sans erreur après ajout des schémas
-- [ ] custom-back-ct rebuild et redémarre sans erreur
-- [ ] front-ct rebuild avec tous les `--build-arg` et redémarre sans erreur
+- [ ] react-dashboard-journal-numerique rebuild et redémarre sans erreur
+- [ ] next-journal-numerique rebuild avec tous les `--build-arg` et redémarre sans erreur
 - [ ] Aucun autre service Docker n'a été touché
 
 ### Fonctionnalité Contact
@@ -1431,16 +1431,16 @@ ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker compose up -d nextjs-ct --
 
 ## NOTES DE DÉPLOIEMENT CRITIQUES
 
-### Variables d'environnement front-ct à ajouter dans docker-compose.yml
+### Variables d'environnement next-journal-numerique à ajouter dans docker-compose.yml
 
 ```yaml
-# Ajouter dans le service nextjs-ct sous environment: :
-STRAPI_API_TOKEN: ${CT_STRAPI_API_TOKEN}      # Déjà présent
+# Ajouter dans le service next-journal-numerique sous environment: :
+STRAPI_API_TOKEN: ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}      # Déjà présent
 CT_URL: ${CT_URL}                              # Déjà présent
 CONTACT_NOTIF_EMAIL: "redaction@cameroon-tribune.cm"  # À ajouter
 ```
 
-### Variables ARG à ajouter dans le Dockerfile front-ct
+### Variables ARG à ajouter dans le Dockerfile next-journal-numerique
 
 ```dockerfile
 # Ces ARG sont déjà dans le Dockerfile — aucun ajout nécessaire
@@ -1450,15 +1450,15 @@ CONTACT_NOTIF_EMAIL: "redaction@cameroon-tribune.cm"  # À ajouter
 
 ### Token API Strapi
 
-Les routes API front-ct (`/api/contact/send`, `/api/newsletter/subscribe`, etc.) utilisent `process.env.STRAPI_API_TOKEN` pour écrire dans Strapi. Ce token est déjà configuré dans docker-compose sous `CT_STRAPI_API_TOKEN`. Vérifier qu'il a les permissions d'écriture sur les nouveaux content types.
+Les routes API next-journal-numerique (`/api/contact/send`, `/api/newsletter/subscribe`, etc.) utilisent `process.env.STRAPI_API_TOKEN` pour écrire dans Strapi. Ce token est déjà configuré dans docker-compose sous `STRAPI_JOURNAL_NUMERIQUE_API_TOKEN`. Vérifier qu'il a les permissions d'écriture sur les nouveaux content types.
 
 ### Permissions Strapi — Vérification
 
 ```bash
 # Vérifier que le token API a accès en création sur contact-messages :
-docker exec ct-nextjs-ct-1 wget -qO- \
-  'http://strapi-ct:1337/api/contact-messages?pagination[limit]=1' \
-  --header="Authorization: Bearer ${CT_STRAPI_API_TOKEN}" 2>/dev/null | head -c 100
+docker exec ct-next-journal-numerique-1 wget -qO- \
+  'http://strapi-journal-numerique:1337/api/contact-messages?pagination[limit]=1' \
+  --header="Authorization: Bearer ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}" 2>/dev/null | head -c 100
 # Doit retourner du JSON, pas une erreur 403
 ```
 

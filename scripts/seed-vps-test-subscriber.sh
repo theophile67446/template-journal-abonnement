@@ -4,7 +4,7 @@ set -euo pipefail
 
 ENV_FILE="/opt/ct/.env"
 TOKEN="$(grep '^STRAPI_API_TOKEN=' "$ENV_FILE" | cut -d= -f2- | tr -d '\r')"
-STRAPI="http://strapi:1337"
+STRAPI="http://strapi-abonnement-numerique:1337"
 EMAIL="jp.kamga@gmail.com"
 
 if [ -z "$TOKEN" ]; then

@@ -1,5 +1,5 @@
 /**
- * Tracking analytics publicités (réservations) — front-ct
+ * Tracking analytics publicités (réservations) — next-journal-numerique
  */
 
 const COLLECT_ENDPOINT = `${(

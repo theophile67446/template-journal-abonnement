@@ -111,7 +111,7 @@ const articles = await strapi.entityService.findMany("api::article.article", {
 
 ### En local
 ```bash
-cd back-ct
+cd strapi-journal-numerique
 npm run develop
 # Attendre le démarrage (~30 sec)
 curl "http://localhost:1337/api/search?q=test&limit=10"
@@ -119,9 +119,9 @@ curl "http://localhost:1337/api/search?q=test&limit=10"
 
 ### En production
 ```bash
-cd /tmp/back-ct && git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps strapi-ct
+cd /tmp/strapi-journal-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps strapi-journal-numerique
 curl "https://srv1603650.hstgr.cloud:1338/api/search?q=test"
 ```
 

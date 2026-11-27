@@ -169,7 +169,7 @@ export async function registerForPushNotifications(args: {
                 token,
                 platform,
                 subscriberId: args.subscriberId,
-                userAgent: args.userAgent ?? `mobile-ab-ct/${Platform.OS}`,
+                userAgent: args.userAgent ?? `expo-abonnement-numerique/${Platform.OS}`,
             }),
         });
         if (!res.ok) {

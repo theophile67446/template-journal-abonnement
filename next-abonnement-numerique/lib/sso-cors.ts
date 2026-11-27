@@ -8,7 +8,7 @@ const DEFAULT_ORIGINS = [
   "https://cameroon-tribune.cm",
 ];
 
-/** Origines front-ct autorisées pour CORS credentials sur les routes SSO. */
+/** Origines next-journal-numerique autorisées pour CORS credentials sur les routes SSO. */
 export function getSsoCorsOrigins(): string[] {
   const fromCsv =
     process.env.SSO_CORS_ORIGINS?.split(",")

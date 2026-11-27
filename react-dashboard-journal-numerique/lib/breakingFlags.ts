@@ -1,5 +1,5 @@
 /**
- * CT-DOC-BREAKING-001 — Breaking news (custom-back-ct)
+ * CT-DOC-BREAKING-001 — Breaking news (react-dashboard-journal-numerique)
  * Formulaire v2 toujours actif — pas de feature flag.
  */
 

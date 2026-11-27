@@ -5,11 +5,11 @@
 ✅ **Implémentation complète** de l'API de recherche consolidée pour articles, emplois, personnalités et éditions.
 
 **Fichiers créés :**
-- `back-ct/src/api/search/routes/search.ts`
-- `back-ct/src/api/search/controllers/search.ts`
-- `back-ct/src/api/search/SEARCH_API.md`
-- `front-ct/lib/hooks.ts` (ajout du hook `useConsolidatedSearch`)
-- `front-ct/documentation/SEARCH_API_INTEGRATION.md`
+- `strapi-journal-numerique/src/api/search/routes/search.ts`
+- `strapi-journal-numerique/src/api/search/controllers/search.ts`
+- `strapi-journal-numerique/src/api/search/SEARCH_API.md`
+- `next-journal-numerique/lib/hooks.ts` (ajout du hook `useConsolidatedSearch`)
+- `next-journal-numerique/documentation/SEARCH_API_INTEGRATION.md`
 - `SEARCH_IMPLEMENTATION.md` (documentation complète)
 - `SEARCH_API_TEST_GUIDE.md` (ce fichier)
 
@@ -19,16 +19,16 @@
 
 ### Prérequis
 
-1. **Back-ct (Strapi) doit tourner** sur `http://localhost:1337`
+1. **strapi-journal-numerique (Strapi) doit tourner** sur `http://localhost:1337`
    ```bash
-   cd ct/back-ct
+   cd ct/strapi-journal-numerique
    npm install
    npm run develop
    ```
 
-2. **Front-ct (Next.js) doit tourner** sur `http://localhost:3000`
+2. **next-journal-numerique (Next.js) doit tourner** sur `http://localhost:3000`
    ```bash
-   cd ct/front-ct
+   cd ct/next-journal-numerique
    npm install
    npm run dev
    ```
@@ -280,7 +280,7 @@ curl "http://localhost:1337/api/search?q=test&limit=500" | jq '.articles | lengt
 **Cause** : Strapi n'a pas rechargé la route  
 **Solution** : 
 ```bash
-cd ct/back-ct
+cd ct/strapi-journal-numerique
 npm run develop  # Redémarrer en mode dev (hot-reload)
 ```
 
@@ -290,7 +290,7 @@ npm run develop  # Redémarrer en mode dev (hot-reload)
 **Solution** :
 ```bash
 # Vérifier que les fichiers existent
-ls -la ct/back-ct/src/api/search/
+ls -la ct/strapi-journal-numerique/src/api/search/
 # Doit contenir : routes/, controllers/, SEARCH_API.md
 
 # Rebuild si nécessaire
@@ -333,9 +333,9 @@ time curl "http://localhost:1337/api/search?q=test&limit=50" > /dev/null
 ## Documentation
 
 - 📖 **Implémentation** : `SEARCH_IMPLEMENTATION.md`
-- 📖 **Backend** : `back-ct/src/api/search/SEARCH_API.md`
-- 📖 **Frontend** : `front-ct/documentation/SEARCH_API_INTEGRATION.md`
-- 📖 **Modules** : `front-ct/documentation/MODULES.md` (section 14)
+- 📖 **Backend** : `strapi-journal-numerique/src/api/search/SEARCH_API.md`
+- 📖 **Frontend** : `next-journal-numerique/documentation/SEARCH_API_INTEGRATION.md`
+- 📖 **Modules** : `next-journal-numerique/documentation/MODULES.md` (section 14)
 
 ---
 

@@ -1,8 +1,8 @@
 # Cahier des charges — Internationalisation (i18n) FR/EN
-## Cameroon Tribune — front-ct
+## Cameroon Tribune — next-journal-numerique
 
 > **Version** : 1.0 — 22 juin 2026  
-> **Périmètre** : front-ct (Next.js 14 App Router) — interface publique uniquement  
+> **Périmètre** : next-journal-numerique (Next.js 14 App Router) — interface publique uniquement  
 > **Langues cibles** : Français (`fr`) — langue par défaut · Anglais (`en`)  
 > **Objectif** : Rendre toute l'interface du site Cameroon Tribune disponible en anglais, avec un switch de langue fonctionnel dans le header, sans casser l'existant.
 
@@ -111,7 +111,7 @@ Les contenus éditoriaux (articles, kiosque, etc.) sont en **français uniquemen
 ### 3.1 Structure des fichiers
 
 ```
-front-ct/
+next-journal-numerique/
 ├── messages/
 │   ├── fr.json          ← Français (référence)
 │   └── en.json          ← Anglais
@@ -1372,7 +1372,7 @@ function formatHHMM(date: string, locale: Locale) {
 - [ ] Test de persistance du cookie de locale (navigation, rechargement)
 - [ ] Test de détection automatique de la langue du navigateur
 - [ ] Test du fallback (clé manquante → clé FR affichée)
-- [ ] Rebuild front-ct et déploiement en production
+- [ ] Rebuild next-journal-numerique et déploiement en production
 
 **Durée totale estimée : 14 jours**
 

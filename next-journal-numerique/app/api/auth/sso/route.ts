@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 const NO_STORE = { "Cache-Control": "no-store" };
 
 /**
- * Résolution SSO abonné pour front-ct.
+ * Résolution SSO abonné pour next-journal-numerique.
  *
  * Tests manuels (PROMPT 1.2) :
  * 1. Connecté sur abonnement (cookie `ct-session` partagé ou posé sur CT) :

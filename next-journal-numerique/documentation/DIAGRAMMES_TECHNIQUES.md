@@ -13,7 +13,7 @@
 
 1. [Infrastructure de production](#1-infrastructure-de-production)
 2. [Réseau Docker et services](#2-réseau-docker-et-services)
-3. [Architecture applicative front-ct](#3-architecture-applicative-front-ct)
+3. [Architecture applicative next-journal-numerique](#3-architecture-applicative-next-journal-numerique)
 4. [Architecture applicative abonnement](#4-architecture-applicative-abonnement)
 5. [Architecture application mobile](#5-architecture-application-mobile)
 6. [Flux d'authentification abonné](#6-flux-dauthentification-abonné)
@@ -47,14 +47,14 @@
                     │                                                  │
                     │  :80   ──────────────────► redirect HTTPS       │
                     │  :443  ──────────────────► nextjs:3000           │
-                    │  :444  ──────────────────► nextjs-ct:3000        │
+                    │  :444  ──────────────────► next-journal-numerique:3000        │
                     │  :1337 ──────────────────► strapi:1337           │
-                    │  :1338 ──────────────────► strapi-ct:1337        │
+                    │  :1338 ──────────────────► strapi-journal-numerique:1337        │
                     └────┬─────────┬─────────────┬──────────────┬─────┘
                          │         │             │              │
               ┌──────────▼──┐ ┌────▼──────┐ ┌───▼────────┐ ┌──▼───────────┐
-              │  nextjs-ct  │ │ strapi-ct │ │   nextjs   │ │   strapi     │
-              │ (éditorial) │ │ (back-ct) │ │(abonnement)│ │(back-abonnt) │
+              │  next-journal-numerique  │ │ strapi-journal-numerique │ │   nextjs   │ │   strapi     │
+              │ (éditorial) │ │ (strapi-journal-numerique) │ │(abonnement)│ │(back-abonnt) │
               │  Next.js 16 │ │ Strapi v5 │ │ Next.js 16 │ │  Strapi v5   │
               │  :3000      │ │  :1337    │ │  :3000     │ │  :1337       │
               └──────────┬──┘ └────┬──────┘ └────────────┘ └──────┬───────┘
@@ -85,10 +85,10 @@
 
 ```
 ╔═══════════════════════════════════════════════════════════════════╗
-║               RÉSEAU DOCKER  ct-net  (bridge interne)             ║
+║               RÉSEAU DOCKER  journal-numerique-net  (bridge interne)             ║
 ║                                                                   ║
 ║  ┌───────────────┐   ┌───────────────┐   ┌───────────────────┐  ║
-║  │   nginx       │   │  nextjs-ct    │   │   nextjs          │  ║
+║  │   nginx       │   │  next-journal-numerique    │   │   nextjs          │  ║
 ║  │  nginx:alpine │   │  ghcr.io/...  │   │  ghcr.io/...      │  ║
 ║  │               │   │  :3000        │   │  :3000            │  ║
 ║  │  Expose :     │   │  restart:     │   │  restart:         │  ║
@@ -98,7 +98,7 @@
 ║  └───────┬───────┘           │ API fetch             │ API fetch  ║
 ║          │                   ▼                       ▼           ║
 ║          │  ┌───────────────────┐   ┌───────────────────────┐   ║
-║          │  │    strapi-ct      │   │      strapi           │   ║
+║          │  │    strapi-journal-numerique      │   │      strapi           │   ║
 ║          │  │    ghcr.io/...    │   │      ghcr.io/...      │   ║
 ║          │  │    :1337          │   │      :1337            │   ║
 ║          │  │    restart:       │   │  Middlewares :        │   ║
@@ -115,7 +115,7 @@
 ║          │  └───────────────┘   └─────────────────────────────┘  ║
 ║                                                                   ║
 ║  Volumes nommés persistants :                                     ║
-║  ▸ mysql_data          ▸ strapi_ct_uploads                       ║
+║  ▸ mysql_data          ▸ strapi_journal_numerique_uploads                       ║
 ║  ▸ postgres_data       ▸ strapi_uploads                          ║
 ║                                                                   ║
 ║  Montages hôte → container :                                      ║
@@ -126,10 +126,10 @@
 
 ---
 
-## 3. ARCHITECTURE APPLICATIVE FRONT-CT
+## 3. ARCHITECTURE APPLICATIVE next-journal-numerique
 
 ```
-front-ct/
+next-journal-numerique/
 │
 ├── app/                          Next.js App Router (Server Components par défaut)
 │   ├── layout.tsx                RootLayout → Header + Footer + Providers
@@ -177,9 +177,9 @@ front-ct/
      │  FLUX DE DONNÉES (Server Component → Client)    │
      │                                                 │
      │  Server Component (app/)                        │
-     │      │ fetch() avec CT_STRAPI_API_TOKEN (serveur)│
+     │      │ fetch() avec STRAPI_JOURNAL_NUMERIQUE_API_TOKEN (serveur)│
      │      ▼                                          │
-     │  back-ct Strapi API                             │
+     │  strapi-journal-numerique Strapi API                             │
      │      │ JSON {data: [...], meta: {pagination}}   │
      │      ▼                                          │
      │  Props → Client Component (src-pages/)          │
@@ -239,7 +239,7 @@ abonnement/
      │    │ getSession() → décoder JWT → { id, email, type, ... }│
      │    │ headers: X-Account-Id, X-Account-Type                │
      │    ▼                                                       │
-     │  back-abonnement Strapi                                   │
+     │  strapi-abonnement-numerique Strapi                                   │
      │    │ global::auth-check valide l'identité                 │
      │    │ global::rate-limit (10 req/15min/IP)                 │
      │    ▼                                                       │
@@ -252,7 +252,7 @@ abonnement/
 ## 5. ARCHITECTURE APPLICATION MOBILE
 
 ```
-mobile-ab-ct/
+expo-abonnement-numerique/
 │
 ├── app/                          Expo Router (file-based routing)
 │   ├── _layout.tsx               Root layout + app-context provider
@@ -312,7 +312,7 @@ mobile-ab-ct/
 
 ```
 ┌────────────┐     ┌──────────────────────────┐     ┌────────────────────┐
-│  Client    │     │  Next.js (app/api/auth)   │     │  back-abonnement   │
+│  Client    │     │  Next.js (app/api/auth)   │     │  strapi-abonnement-numerique   │
 │ (Browser / │     │                          │     │  (Strapi + PG)     │
 │  Mobile)   │     │                          │     │                    │
 └─────┬──────┘     └──────────────┬───────────┘     └─────────┬──────────┘
@@ -373,7 +373,7 @@ mobile-ab-ct/
 
 ```
 ┌──────────────┐     ┌───────────────────────┐     ┌─────────────────────┐
-│    Admin     │     │  Next.js /connexion   │     │  back-abonnement    │
+│    Admin     │     │  Next.js /connexion   │     │  strapi-abonnement-numerique    │
 └──────┬───────┘     └──────────┬────────────┘     └──────────┬──────────┘
        │                        │                             │
        │  Saisit email + mdp    │                             │
@@ -416,11 +416,11 @@ mobile-ab-ct/
                  ADMIN                              ABONNÉ
                    │                                  │
     Crée reset dans Strapi admin              Reçoit e-mail / code
-    (back-abonnement)                               │
+    (strapi-abonnement-numerique)                               │
            │                                         │
            ▼                                         │
   ┌────────────────────────────────────────────────────────────────┐
-  │              back-abonnement (password-reset service)          │
+  │              strapi-abonnement-numerique (password-reset service)          │
   │                                                                │
   │  createEmailReset(subscriberId)     createCodeReset(subscriberId)
   │  ─────────────────────────────     ─────────────────────────── │
@@ -580,7 +580,7 @@ mobile-ab-ct/
                                └──────► MàJ expiry + accountStatus="actif"
 
   ┌──────────────────────────────────────────────────────────────┐
-  │  TÂCHES CRON (back-abonnement/config/cron-tasks.ts)          │
+  │  TÂCHES CRON (strapi-abonnement-numerique/config/cron-tasks.ts)          │
   │                                                              │
   │  ┌─ 0 * * * *  (toutes les heures) ──────────────────────┐  │
   │  │  Expire les password_resets et renewal_intents périmés │  │
@@ -605,11 +605,11 @@ mobile-ab-ct/
 ## 11. WORKFLOW DE PUBLICATION ÉDITORIALE
 
 ```
-  Journaliste / Rédacteur                    Strapi back-ct
+  Journaliste / Rédacteur                    Strapi strapi-journal-numerique
   ──────────────────────────────────────────────────────────
 
   1. RÉDACTION
-     Ouvre back-ct admin (:1338/admin)
+     Ouvre strapi-journal-numerique admin (:1338/admin)
           │
           ▼
      Content Manager → Articles → + Create
@@ -682,7 +682,7 @@ mobile-ab-ct/
           │                                                     │
           ▼                                                     ▼
   ┌───────────────────┐                             ┌──────────────────────┐
-  │  back-ct (:1337)  │                             │ back-abonnement(:1337)│
+  │  strapi-journal-numerique (:1337)  │                             │ strapi-abonnement-numerique(:1337)│
   │  API publique     │                             │  API authentifiée    │
   │                   │                             │                      │
   │  Strapi v5        │                             │  Strapi v5           │
@@ -691,7 +691,7 @@ mobile-ab-ct/
            │                                                   │
            ▼                                                   ▼
   ┌─────────────────────────────────────────────────────────────────┐
-  │  MIDDLEWARE STACK back-abonnement (config/middlewares.ts)        │
+  │  MIDDLEWARE STACK strapi-abonnement-numerique (config/middlewares.ts)        │
   │                                                                 │
   │  1. strapi::logger          → logge chaque requête              │
   │  2. strapi::errors          → formate les erreurs               │
@@ -724,7 +724,7 @@ mobile-ab-ct/
 ## 13. MODÈLE DE DONNÉES — NOYAU ÉDITORIAL
 
 ```
-  back-ct (MySQL 8.0)
+  strapi-journal-numerique (MySQL 8.0)
 
   ┌─────────────────────┐         ┌───────────────────────┐
   │       ARTICLE       │         │       RUBRIC          │
@@ -792,7 +792,7 @@ mobile-ab-ct/
 ## 14. MODÈLE DE DONNÉES — SYSTÈME D'ABONNEMENT
 
 ```
-  back-abonnement (PostgreSQL 16)
+  strapi-abonnement-numerique (PostgreSQL 16)
 
   ┌───────────────────────────────────────────────────────────────┐
   │                        SUBSCRIBER                             │
@@ -869,7 +869,7 @@ mobile-ab-ct/
 ```
   ┌─────────────────────────────────────────────────────────────┐
   │              CRON : */15 * * * * (toutes les 15 min)        │
-  │              back-abonnement/config/cron-tasks.ts           │
+  │              strapi-abonnement-numerique/config/cron-tasks.ts           │
   └───────────────────────────────┬─────────────────────────────┘
                                   │
                                   ▼
@@ -969,10 +969,10 @@ mobile-ab-ct/
 
   ÉTAT DES REGISTRES D'IMAGES (GHCR)
   ──────────────────────────────────
-  front-ct    : ghcr.io/theophile67446/front-blog-ct:latest
-  back-ct     : ghcr.io/theophile67446/back-blog-ct:latest
-  abonnement  : ghcr.io/theophile67446/abonnement-cameroun-tribune:latest
-  back-abonnt : ghcr.io/theophile67446/back-abonnement-ct:latest
+  next-journal-numerique    : ghcr.io/theophile67446/next-journal-numerique:latest
+  strapi-journal-numerique     : ghcr.io/theophile67446/strapi-journal-numerique:latest
+  abonnement  : ghcr.io/theophile67446/next-abonnement-numerique:latest
+  back-abonnt : ghcr.io/theophile67446/strapi-abonnement-numerique:latest
 ```
 
 ---

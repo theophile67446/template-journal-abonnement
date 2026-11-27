@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const STRAPI      = process.env.STRAPI_URL       ?? "http://strapi-ct:1337";
+const STRAPI      = process.env.STRAPI_URL       ?? "http://strapi-journal-numerique:1337";
 const STRAPI_TOKEN= process.env.STRAPI_API_TOKEN  ?? "";
 const CT_URL      = process.env.CT_URL            ?? "https://srv1603650.hstgr.cloud:444";
 

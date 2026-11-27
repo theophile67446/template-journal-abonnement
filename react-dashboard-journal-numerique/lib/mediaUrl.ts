@@ -18,7 +18,7 @@ export function normalizeStrapiUrl(
   if (
     url.startsWith("http://localhost:1337") ||
     url.startsWith("http://127.0.0.1:1337") ||
-    url.startsWith("http://strapi-ct:1337")
+    url.startsWith("http://strapi-journal-numerique:1337")
   ) {
     const path = url.replace(/^https?:\/\/[^/]+/, "");
     return `${publicUrl}${path}`;

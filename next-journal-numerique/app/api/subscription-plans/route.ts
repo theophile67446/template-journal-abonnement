@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 const STRAPI_URL = (
-  process.env.STRAPI_CT_URL ?? process.env.CT_BACK_URL ?? "http://strapi-ct:1337"
+  process.env.STRAPI_CT_URL ?? process.env.STRAPI_JOURNAL_NUMERIQUE_URL ?? "http://strapi-journal-numerique:1337"
 ).replace(/\/$/, "");
 
 export async function GET() {

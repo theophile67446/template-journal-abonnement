@@ -6,14 +6,14 @@
 | **Version testée** | 1.1.0 |
 | **Date** | 2026-06-11 |
 | **Statut** | 🧪 Recette M12 prête — implémentation complète, exécution manuelle requise |
-| **Périmètre** | Phases 1 à 11 — back-ct · custom-back-ct · front-ct |
+| **Périmètre** | Phases 1 à 11 — strapi-journal-numerique · react-dashboard-journal-numerique · next-journal-numerique |
 | **Prérequis** | `SPONSORED_ARTICLES_ENABLED=true` · `NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true` |
 
 ### Implémentation (2026-05-27)
 
 | Priorité | Livrable | Statut code |
 |----------|----------|-------------|
-| Tests unitaires lifecycle-rules | `npm run test:lifecycle-rules` (back-ct) | ✅ |
+| Tests unitaires lifecycle-rules | `npm run test:lifecycle-rules` (strapi-journal-numerique) | ✅ |
 | validateCampaignPayload | beforeCreate/beforeUpdate Strapi | ✅ |
 | Annulation complète | `POST .../cancel` + revert article + log | ✅ |
 | Badge strict front | `shouldShowSponsoredBadge` (v2 vs legacy) | ✅ |
@@ -32,16 +32,16 @@
 ### Configuration `.env` requise
 
 ```bash
-# back-ct
+# strapi-journal-numerique
 SPONSORED_ARTICLES_ENABLED=true
 NEXT_PUBLIC_FRONT_URL=http://localhost:3000
 SPONSORED_EXPORT_MAX_ROWS=10000
 
-# custom-back-ct
+# react-dashboard-journal-numerique
 NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true
 STRAPI_URL=http://localhost:1337
 
-# front-ct
+# next-journal-numerique
 NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true
 ```
 
@@ -81,7 +81,7 @@ NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true
 |---|-------|-----------------|----------|--------|
 | 1 | Créer campagne : annonceur=D-01, adPackage=D-02 (`EVER-3J`), article=D-06, `startAt=maintenant` | Campagne créée, statut=`active`, `boostEndsAt=now+3j`, `isPermanentBadge=true` | 🔲 | |
 | 2 | Vérifier article D-06 via GET Strapi | `isFeatured=true`, `featuredUntil=boostEndsAt`, `sponsoredBadgeActive=true`, `isPermanentBadge=true` | 🔲 | |
-| 3 | Ouvrir homepage `front-ct` | Article D-06 en position mise en avant, badge "Sponsorisé" visible | 🔲 | |
+| 3 | Ouvrir homepage `next-journal-numerique` | Article D-06 en position mise en avant, badge "Sponsorisé" visible | 🔲 | |
 | 4 | Ouvrir page article D-06 | Badge "Sponsorisé" taille `md` visible | 🔲 | |
 | 5 | Inspecter Network (DevTools) | Aucun appel analytics au chargement (pas encore d'outbound click) | 🔲 | |
 
@@ -199,7 +199,7 @@ NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true
 
 | # | Étape | Résultat attendu | Résultat | Erreur |
 |---|-------|-----------------|----------|--------|
-| 1 | Recherche front-ct par titre de l'article archivé | Article n'apparaît pas dans les résultats | 🔲 | |
+| 1 | Recherche next-journal-numerique par titre de l'article archivé | Article n'apparaît pas dans les résultats | 🔲 | |
 | 2 | Vérifier que `GET /api/articles?filters[isArchived][$eq]=false` exclut l'article | Article absent de la réponse API | 🔲 | |
 | 3 | Admin dashboard → liste campagnes | Campagne visible avec statut `completed` et badge "Auto archivé" | 🔲 | |
 
@@ -248,8 +248,8 @@ NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true
 | # | Comportement attendu | Documentation |
 |---|----------------------|---------------|
 | 1 | Google peut avoir une version en cache de la page avant dépublication | Durée de vie cache Google ~1-7 jours — hors contrôle applicatif |
-| 2 | Un `<meta name="robots" content="noindex">` peut être ajouté en draft si supporté par `front-ct` | Recommandation : ajouter en phase 2 |
-| 3 | Le sitemap XML doit exclure les articles dépubliés | Vérifier que `front-ct` génère le sitemap avec `?publicationState=live` uniquement |
+| 2 | Un `<meta name="robots" content="noindex">` peut être ajouté en draft si supporté par `next-journal-numerique` | Recommandation : ajouter en phase 2 |
+| 3 | Le sitemap XML doit exclure les articles dépubliés | Vérifier que `next-journal-numerique` génère le sitemap avec `?publicationState=live` uniquement |
 
 **Note** : ce test ne peut être automatisé en local — documenter le comportement observé en production.
 
@@ -533,9 +533,9 @@ xxd ct/documentation/test-export.csv | head -1
 
 | # | Étape | Résultat attendu | Résultat | Erreur |
 |---|-------|-----------------|----------|--------|
-| 1 | Passer `SPONSORED_ARTICLES_ENABLED=false` (back-ct) et redémarrer | — | 🔲 | |
+| 1 | Passer `SPONSORED_ARTICLES_ENABLED=false` (strapi-journal-numerique) et redémarrer | — | 🔲 | |
 | 2 | `POST /api/sponsored-campaigns` | HTTP 403 ou comportement contrôlé par flag | 🔲 | |
-| 3 | Passer `NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=false` (custom-back-ct) | Menu "Articles Sponsorisés" absent de la sidebar | 🔲 | |
+| 3 | Passer `NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=false` (react-dashboard-journal-numerique) | Menu "Articles Sponsorisés" absent de la sidebar | 🔲 | |
 | 4 | Naviguer directement vers `/admin/articles-sponsorises` | Redirection vers `/admin` | 🔲 | |
 | 5 | Ouvrir ArticleForm pour un article lié à une campagne | Metabox "Sponsoring" absente, switch "Sponsorisé" présent (mode legacy) | 🔲 | |
 
@@ -602,14 +602,14 @@ done
 
 ## Section 11 — Validation build & intégration
 
-### SP-BUILD-01 — `npm run build` (custom-back-ct) sans erreur
+### SP-BUILD-01 — `npm run build` (react-dashboard-journal-numerique) sans erreur
 
 | # | Étape | Résultat attendu | Résultat | Erreur |
 |---|-------|-----------------|----------|--------|
-| 1 | `cd ct/custom-back-ct && npm run build` | Build réussi, 0 erreur TypeScript | 🔲 | |
+| 1 | `cd ct/react-dashboard-journal-numerique && npm run build` | Build réussi, 0 erreur TypeScript | 🔲 | |
 | 2 | Vérifier warnings TypeScript | 0 erreur de type (warnings tolérés si non bloquants) | 🔲 | |
-| 3 | `npm run build` (front-ct) | Build réussi | 🔲 | |
-| 4 | `npm run build` (back-ct) via TypeScript check | `tsc --noEmit` sans erreur | 🔲 | |
+| 3 | `npm run build` (next-journal-numerique) | Build réussi | 🔲 | |
+| 4 | `npm run build` (strapi-journal-numerique) via TypeScript check | `tsc --noEmit` sans erreur | 🔲 | |
 
 **Statut SP-BUILD-01** : 🔲
 
@@ -647,7 +647,7 @@ done
 | Rôle `redacteur` : lecture seule, écriture 403 (SP-SEC-02) | 🔲 |
 | Accès sans token : 401 (SP-SEC-03) | 🔲 |
 | Feature flag OFF : redirection + sidebar masquée (SP-SEC-05) | 🔲 |
-| `npm run build` (custom-back-ct) passe sans erreur (SP-BUILD-01) | 🔲 |
+| `npm run build` (react-dashboard-journal-numerique) passe sans erreur (SP-BUILD-01) | 🔲 |
 | Navigation admin E2E : toutes les pages répondent (SP-BUILD-02) | 🔲 |
 | TTFB < 2s avec 100 campagnes (SP-NF-01) | 🔲 |
 | Rollup 100k events < 10 min (SP-NF-02) | 🔲 |

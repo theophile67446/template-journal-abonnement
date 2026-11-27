@@ -8,8 +8,8 @@ TS=$(date +%Y%m%d%H%M%S)
 echo "=== Backup ==="
 cp "$P" "$P.bak-ctnextjs-$TS" && echo "backup: $P.bak-ctnextjs-$TS"
 
-OLD='rule: "Host(`abonnement-cameroun-tribune.vercel.app`) || Host(`ct.abonnement-cameroun-tribune.vercel.app`)"'
-NEW='rule: "Host(`srv1603650.hstgr.cloud`) || Host(`abonnement-cameroun-tribune.vercel.app`) || Host(`ct.abonnement-cameroun-tribune.vercel.app`)"'
+OLD='rule: "Host(`next-abonnement-numerique.vercel.app`) || Host(`ct.next-abonnement-numerique.vercel.app`)"'
+NEW='rule: "Host(`srv1603650.hstgr.cloud`) || Host(`next-abonnement-numerique.vercel.app`) || Host(`ct.next-abonnement-numerique.vercel.app`)"'
 
 if command -v python3 >/dev/null 2>&1; then
   python3 - "$P" "$OLD" "$NEW" <<'PYEOF'

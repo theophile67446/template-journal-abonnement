@@ -4,7 +4,7 @@
 ## PROJET
 Application Next.js — portail abonné de Cameroon Tribune (SOPECAM).
 Authentification abonnés et admins, lecture d'articles et d'éditions PDF, gestion d'abonnements.
-Données via back-abonnement (Strapi v5, PostgreSQL, port :1337) et back-ct (Strapi v5, MySQL, port :1338).
+Données via strapi-abonnement-numerique (Strapi v5, PostgreSQL, port :1337) et strapi-journal-numerique (Strapi v5, MySQL, port :1338).
 
 ## STACK
 - Next.js (App Router) — Server Components, route handlers
@@ -49,8 +49,8 @@ components/
   pages/ user/ admin/
 lib/
   session.ts            → JWT HS256 + cookie ct-session (jose)
-  api.ts                → fetch vers back-abonnement
-  data.ts               → fetch vers back-ct (articles)
+  api.ts                → fetch vers strapi-abonnement-numerique
+  data.ts               → fetch vers strapi-journal-numerique (articles)
   session.ts → getSession(), createSession(), verifySession()
 ```
 
@@ -85,13 +85,13 @@ export async function getSession(): Promise<SessionPayload | null> {
 }
 ```
 
-### Headers vers back-abonnement
+### Headers vers strapi-abonnement-numerique
 ```typescript
 // Route handlers — propager l'identité abonné
 const session = await getSession();
-const res = await fetch(`${process.env.BACK_ABONNEMENT_URL}/api/...`, {
+const res = await fetch(`${process.env.STRAPI_ABONNEMENT_NUMERIQUE_URL}/api/...`, {
   headers: {
-    Authorization: `Bearer ${process.env.BACK_ABONNEMENT_API_TOKEN}`,
+    Authorization: `Bearer ${process.env.STRAPI_ABONNEMENT_NUMERIQUE_API_TOKEN}`,
     "X-Account-Id": session.userId,
     "X-Account-Type": session.accountType,
     "Content-Type": "application/json",
@@ -99,13 +99,13 @@ const res = await fetch(`${process.env.BACK_ABONNEMENT_URL}/api/...`, {
 });
 ```
 
-### Fetch back-ct (articles publics)
+### Fetch strapi-journal-numerique (articles publics)
 ```typescript
 // Server Component — lecture éditoriale
 const res = await fetch(
   `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/articles?populate[0]=author&populate[1]=rubric`,
   {
-    headers: { Authorization: `Bearer ${process.env.CT_STRAPI_API_TOKEN}` },
+    headers: { Authorization: `Bearer ${process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}` },
     next: { revalidate: 3600 },
   }
 );
@@ -115,7 +115,7 @@ const { data } = await res.json();
 
 ### Next.js App Router
 - Server Components PAR DÉFAUT — "use client" uniquement si hooks/état/effets
-- Route handlers dans `app/api/` — gèrent les appels vers back-abonnement
+- Route handlers dans `app/api/` — gèrent les appels vers strapi-abonnement-numerique
 - `generateMetadata()` pour SEO dynamique
 - `notFound()` si ressource introuvable
 - Middleware dans `middleware.ts` — protection des routes authentifiées
@@ -127,7 +127,7 @@ const { data } = await res.json();
 ## FLUX CRITIQUES
 
 ### Connexion abonné
-1. POST `/api/auth` → back-abonnement `/api/auth/login`
+1. POST `/api/auth` → strapi-abonnement-numerique `/api/auth/login`
 2. Réponse : `{ token, subscriber }` → créer session JWT → set cookie `ct-session`
 3. Si `mustChangePassword` → redirect `/changer-mot-de-passe`
 4. Sinon → redirect `/espace-abonne`
@@ -148,7 +148,7 @@ export default async function UserLayout({ children }) {
 
 ### Changement de mot de passe forcé
 ```typescript
-// page changer-mot-de-passe — appel back-abonnement
+// page changer-mot-de-passe — appel strapi-abonnement-numerique
 const res = await fetch(`${BACK_URL}/api/auth/change-password`, {
   method: "POST",
   headers: {
@@ -163,10 +163,10 @@ const res = await fetch(`${BACK_URL}/api/auth/change-password`, {
 
 ## VARIABLES D'ENVIRONNEMENT
 - `SESSION_SECRET` — clé JWT, serveur uniquement
-- `BACK_ABONNEMENT_URL` — URL back-abonnement (ex: https://srv1603650.hstgr.cloud:1337)
-- `BACK_ABONNEMENT_API_TOKEN` — token Strapi back-abonnement, serveur uniquement
-- `NEXT_PUBLIC_STRAPI_URL` — URL back-ct (public, lecture éditoriale)
-- `CT_STRAPI_API_TOKEN` — token Strapi back-ct, serveur uniquement
+- `STRAPI_ABONNEMENT_NUMERIQUE_URL` — URL strapi-abonnement-numerique (ex: https://srv1603650.hstgr.cloud:1337)
+- `STRAPI_ABONNEMENT_NUMERIQUE_API_TOKEN` — token Strapi strapi-abonnement-numerique, serveur uniquement
+- `NEXT_PUBLIC_STRAPI_URL` — URL strapi-journal-numerique (public, lecture éditoriale)
+- `STRAPI_JOURNAL_NUMERIQUE_API_TOKEN` — token Strapi strapi-journal-numerique, serveur uniquement
 
 ## IDENTITÉ VISUELLE
 Couleurs :
@@ -179,8 +179,8 @@ Couleurs :
 
 ## RÈGLES CRITIQUES — NE JAMAIS FAIRE
 - ❌ Stocker le JWT dans localStorage — cookie httpOnly uniquement
-- ❌ Appeler back-abonnement depuis le client — toujours via route handlers Next.js
-- ❌ Exposer `SESSION_SECRET` ou `BACK_ABONNEMENT_API_TOKEN` côté client (NEXT_PUBLIC_*)
+- ❌ Appeler strapi-abonnement-numerique depuis le client — toujours via route handlers Next.js
+- ❌ Exposer `SESSION_SECRET` ou `STRAPI_ABONNEMENT_NUMERIQUE_API_TOKEN` côté client (NEXT_PUBLIC_*)
 - ❌ Ignorer `mustChangePassword` — toujours vérifier et rediriger
 - ❌ Utiliser `id` integer depuis Strapi — toujours `documentId`
 - ❌ fetch() sans cache stratégie
@@ -188,7 +188,7 @@ Couleurs :
 - ❌ `populate: "*"` — toujours populate sélectif
 
 ## RELATIONS INTER-PROJETS
-- back-abonnement (../back-abonnement) : données abonnés, auth, port :1337
-- back-ct (../ct/back-ct) : données éditoriales, port :1338
-- mobile-ab-ct (../mobile-ab-ct) : même back-abonnement, API mobile
-- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx → :443
+- strapi-abonnement-numerique (../strapi-abonnement-numerique) : données abonnés, auth, port :1337
+- strapi-journal-numerique (../ct/strapi-journal-numerique) : données éditoriales, port :1338
+- expo-abonnement-numerique (../expo-abonnement-numerique) : même strapi-abonnement-numerique, API mobile
+- VPS : srv1603650.hstgr.cloud, Docker journal-numerique-net, Nginx → :443

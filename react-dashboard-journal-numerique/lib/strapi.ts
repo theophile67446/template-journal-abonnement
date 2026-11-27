@@ -259,7 +259,7 @@ export async function uploadMedia(token: string, formData: FormData) {
   return res.json() as Promise<{ id: number; url: string; name: string }[]>;
 }
 
-// ─── UIDs des content-types back-ct ──────────────────────────────────────────
+// ─── UIDs des content-types strapi-journal-numerique ──────────────────────────────────────────
 
 export const UID = {
   article:              "api::article.article",

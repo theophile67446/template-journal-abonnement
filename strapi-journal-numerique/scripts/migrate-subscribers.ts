@@ -1,16 +1,16 @@
 #!/usr/bin/env ts-node
 /**
- * Script de migration : copie les subscribers de back-abonnement → back-ct.
+ * Script de migration : copie les subscribers de strapi-abonnement-numerique → strapi-journal-numerique.
  *
  * Usage:
  *   DRY_RUN=true ts-node migrate-subscribers.ts
  *   ts-node migrate-subscribers.ts
  *
  * Variables d'env requises (ou dans .env.migration):
- *   ABONNEMENT_URL       = URL interne Strapi back-abonnement  (ex: http://strapi:1337)
- *   ABONNEMENT_TOKEN     = API token back-abonnement
- *   CT_URL               = URL interne Strapi back-ct           (ex: http://strapi-ct:1337)
- *   CT_TOKEN             = API token back-ct
+ *   ABONNEMENT_URL       = URL interne Strapi strapi-abonnement-numerique  (ex: http://strapi-abonnement-numerique:1337)
+ *   ABONNEMENT_TOKEN     = API token strapi-abonnement-numerique
+ *   CT_URL               = URL interne Strapi strapi-journal-numerique           (ex: http://strapi-journal-numerique:1337)
+ *   CT_TOKEN             = API token strapi-journal-numerique
  */
 
 import * as fs from 'fs';
@@ -97,7 +97,7 @@ async function fetchAllSubscribers(): Promise<AbonnementSubscriber[]> {
     process.stdout.write(`\r[migration] Récupérés: ${all.length}/${meta.total}...`);
   }
 
-  console.log(`\n[migration] ${all.length} subscribers trouvés dans back-abonnement.`);
+  console.log(`\n[migration] ${all.length} subscribers trouvés dans strapi-abonnement-numerique.`);
   return all;
 }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Diagnostic 2 : trouver source admin-ct, repos /tmp, auth ghcr
+# Diagnostic 2 : trouver source admin-journal-numerique, repos /tmp, auth ghcr
 set -u
 
 echo "===== /tmp repos CT ====="

@@ -7,7 +7,7 @@ Flux recommandé :
 
 ```powershell
 # Frontend
-cd c:\Users\MN COMPUTERS\Documents\abonnement-cameroun-tribune
+cd c:\Users\MN COMPUTERS\Documents\next-abonnement-numerique
 git add .
 git commit -m "votre message"
 git push origin main
@@ -23,8 +23,8 @@ Dépôts :
 
 | Projet | Remote |
 |--------|--------|
-| Front | `theophile67446/abonnement-cameroun-tribune` |
-| Back | `theophile67446/back-abonnement-ct` |
+| Front | `theophile67446/next-abonnement-numerique` |
+| Back | `theophile67446/strapi-abonnement-numerique` |
 
 ## 2. Déployer sur le VPS (une commande)
 

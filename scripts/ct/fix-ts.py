@@ -3,11 +3,11 @@ import os, glob
 pattern = "src/api/*/controllers/*.ts src/api/*/services/*.ts src/api/*/routes/*.ts src/api/*/content-types/*/lifecycles.ts"
 files = []
 for p in pattern.split():
-    files.extend(glob.glob(p, root_dir="/opt/ct/back-ct-build"))
+    files.extend(glob.glob(p, root_dir="/opt/ct/strapi-journal-numerique-build"))
 if not files:
     files = ["src/api/faq/routes/faq.ts"]
 for f in files:
-    fp = os.path.join("/opt/ct/back-ct-build", f)
+    fp = os.path.join("/opt/ct/strapi-journal-numerique-build", f)
     try:
         with open(fp, "r") as fh:
             content = fh.read()

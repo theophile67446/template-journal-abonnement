@@ -31,7 +31,7 @@ Faire de Cameroon Tribune la **référence numérique de l'information camerouna
 
 ## 1.4 Périmètre du document
 
-Ce document couvre exclusivement la **plateforme éditoriale numérique CT** (front-ct + back-ct), distincte de la plateforme d'abonnement e-commerce (projet « abonnement »). Il décrit les fonctionnalités du point de vue de l'utilisateur final et du promoteur, sans entrer dans les spécifications techniques d'implémentation.
+Ce document couvre exclusivement la **plateforme éditoriale numérique CT** (next-journal-numerique + strapi-journal-numerique), distincte de la plateforme d'abonnement e-commerce (projet « abonnement »). Il décrit les fonctionnalités du point de vue de l'utilisateur final et du promoteur, sans entrer dans les spécifications techniques d'implémentation.
 
 ---
 

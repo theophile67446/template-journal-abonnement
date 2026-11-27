@@ -1,7 +1,7 @@
 # Audit sécurité SSO & returnUrl — PROMPT 8.2
 
 **Date** : 2026-06-09  
-**Périmètre** : `abonnement/lib/returnUrl.ts`, `ct/front-ct/lib/returnUrl.ts`, cookies session, routes auth, variables VPS.
+**Périmètre** : `abonnement/lib/returnUrl.ts`, `ct/next-journal-numerique/lib/returnUrl.ts`, cookies session, routes auth, variables VPS.
 
 ---
 
@@ -11,7 +11,7 @@
 |---------|----------|--------|
 | Open redirect `evil.com` via `returnUrl` | P0 | **Mitigé** — whitelist d’origines |
 | Cookie `ct-session` sans flags prod | P0 | **OK** — `httpOnly`, `secure` (prod), `sameSite: lax` |
-| `SESSION_SECRET` absent / fallback dev en prod | P0 | **Corrigé VPS** — secret partagé injecté dans `nextjs` + `nextjs-ct` |
+| `SESSION_SECRET` absent / fallback dev en prod | P0 | **Corrigé VPS** — secret partagé injecté dans `nextjs` + `next-journal-numerique` |
 | `STRAPI_API_TOKEN` absent sur conteneur abonnement | P1 | **Corrigé VPS** — passé à `nextjs` dans `docker-compose.yml` |
 | SSO bootstrap sans entitlements (API Strapi `/subscriptions` bloquée) | P1 | **Corrigé** — `strapiGet` avec `X-Account-Id` + `/subscribers/me/entitlements` |
 | Nginx upstream DNS périmé après recreate Docker | P1 | **Documenté** — `docker compose restart nginx` obligatoire |
@@ -36,7 +36,7 @@ Les deux apps valident `returnUrl` avant redirection post-login :
 ### Tests (logique, sans navigateur)
 
 ```bash
-# Depuis ct/front-ct (adapter le chemin si besoin)
+# Depuis ct/next-journal-numerique (adapter le chemin si besoin)
 node -e "
 process.env.NEXT_PUBLIC_CT_URL='https://srv1603650.hstgr.cloud:444';
 const { validateReturnUrl } = require('./lib/returnUrl.ts');
@@ -58,7 +58,7 @@ Vérification manuelle alignée sur le code :
 
 ## 2. Cookies session
 
-Fichier : `abonnement/lib/session.ts` (miroir `ct/front-ct/lib/ct-session.ts`).
+Fichier : `abonnement/lib/session.ts` (miroir `ct/next-journal-numerique/lib/ct-session.ts`).
 
 | Flag | Dev | Prod (`NODE_ENV=production`) |
 |------|-----|------------------------------|
@@ -74,7 +74,7 @@ Fichier : `abonnement/lib/session.ts` (miroir `ct/front-ct/lib/ct-session.ts`).
 ## 3. `SESSION_SECRET`
 
 - **Obligatoire en prod** : documenté dans `ct/DEPLOY.md` § Synchronisation CT ↔ Abonnement.
-- **VPS 2026-06-09** : `SESSION_SECRET` et `SSO_SHARED_SECRET` générés (≥ 32 car.) dans `/opt/ct/.env`, injectés dans `docker-compose.yml` pour `nextjs` et `nextjs-ct`.
+- **VPS 2026-06-09** : `SESSION_SECRET` et `SSO_SHARED_SECRET` générés (≥ 32 car.) dans `/opt/ct/.env`, injectés dans `docker-compose.yml` pour `nextjs` et `next-journal-numerique`.
 - Script de mise à jour : `scripts/update-vps-sso-env.ps1` (upload + exécution SSH).
 
 **Validation PROMPT 8.2** : [x] `SESSION_SECRET` documenté comme obligatoire
@@ -90,7 +90,7 @@ Fichier : `abonnement/lib/session.ts` (miroir `ct/front-ct/lib/ct-session.ts`).
 
 ## 5. SSO server-to-server
 
-- `SSO_SHARED_SECRET` partagé front-ct ↔ abonnement pour bootstrap (`lib/sso-resolve.ts`).
+- `SSO_SHARED_SECRET` partagé next-journal-numerique ↔ abonnement pour bootstrap (`lib/sso-resolve.ts`).
 - `SSO_CORS_ORIGINS` / `NEXT_PUBLIC_CT_URL` limitent les origines CORS sur `/api/auth/sso-bootstrap`.
 
 ---
@@ -100,14 +100,14 @@ Fichier : `abonnement/lib/session.ts` (miroir `ct/front-ct/lib/ct-session.ts`).
 1. Rate limit sur `/api/auth/login` (IP + email) — ex. middleware ou nginx `limit_req`.
 2. Procédure de rotation `SESSION_SECRET` planifiée (invalidation sessions existantes).
 3. `COOKIE_DOMAIN=.cameroon-tribune.cm` uniquement en prod finale (sous-domaines communs).
-4. Rebuild image `front-blog-ct` sur VPS pour inclure redirect `/subscription` (image GHCR actuelle antérieure au PROMPT 6.3).
+4. Rebuild image `next-journal-numerique` sur VPS pour inclure redirect `/subscription` (image GHCR actuelle antérieure au PROMPT 6.3).
 
 ---
 
 ## Références
 
 - `abonnement/lib/returnUrl.ts`
-- `ct/front-ct/lib/returnUrl.ts`
+- `ct/next-journal-numerique/lib/returnUrl.ts`
 - `abonnement/lib/session.ts`
 - `abonnement/proxy.ts`
 - `docker-compose.vps.yml`

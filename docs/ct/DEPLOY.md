@@ -1,105 +1,105 @@
-# Déploiement VPS — back-ct & front-ct
+# Déploiement VPS — strapi-journal-numerique & next-journal-numerique
 cd /opt/ct && docker compose restart nginx
 
 Serveur : `srv1603650.hstgr.cloud`  
 Répertoire docker : `/opt/ct`  
-Repos : `/tmp/back-ct` et `/tmp/front-ct`
+Repos : `/tmp/strapi-journal-numerique` et `/tmp/next-journal-numerique`
 
 ---
 
-## Mettre à jour back-ct (Strapi)
+## Mettre à jour strapi-journal-numerique (Strapi)
 
 ```bash
-cd /tmp/back-ct
+cd /tmp/strapi-journal-numerique
 git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
 cd /opt/ct
-docker compose up -d --no-deps strapi-ct
+docker compose up -d --no-deps strapi-journal-numerique
 docker image prune -f
 ```
 
 ---
 
-## Mettre à jour front-ct (Next.js)
+## Mettre à jour next-journal-numerique (Next.js)
 
 ```bash
-cd /tmp/front-ct
+cd /tmp/next-journal-numerique
 git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 cd /opt/ct
-docker compose up -d --no-deps nextjs-ct
+docker compose up -d --no-deps next-journal-numerique
 docker image prune -f
 ```
 
 ---
 
-## Mettre à jour back-ct & front-ct en même temps
+## Mettre à jour strapi-journal-numerique & next-journal-numerique en même temps
 
 ```bash
-cd /tmp/back-ct && git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
+cd /tmp/strapi-journal-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
 
-cd /tmp/front-ct && git pull
+cd /tmp/next-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 
 cd /opt/ct
-docker compose up -d --no-deps strapi-ct nextjs-ct
+docker compose up -d --no-deps strapi-journal-numerique next-journal-numerique
 docker image prune -f
 ```
 
 ---
 
-## Déployer admin-ct (interface éditoriale custom)
+## Déployer admin-journal-numerique (interface éditoriale custom)
 
-Service Docker : `admin-ct`  
-Repo VPS : `/tmp/admin-ct`  
+Service Docker : `admin-journal-numerique`  
+Repo VPS : `/tmp/admin-journal-numerique`  
 URL : `https://srv1603650.hstgr.cloud:445`
 
-> Repo **privé** — PAT GitHub requis (même token que back-abonnement).
+> Repo **privé** — PAT GitHub requis (même token que strapi-abonnement-numerique).
 
 ### Première fois
 
 ```bash
-[ -d /tmp/admin-ct ] || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/admin-ct.git /tmp/admin-ct
+[ -d /tmp/admin-journal-numerique ] || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/admin-journal-numerique.git /tmp/admin-journal-numerique
 ```
 
 ### Mettre à jour
 
 ```bash
-cd /tmp/admin-ct && git pull
+cd /tmp/admin-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/admin-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps --force-recreate admin-ct
+  -t ghcr.io/theophile67446/admin-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps --force-recreate admin-journal-numerique
 docker image prune -f
 ```
 
 ### Variable d'environnement requise dans `/opt/ct/.env`
 
 ```bash
-ADMIN_CT_SESSION_SECRET=changeme-min-32-chars-random-secret!!
+ADMIN_JOURNAL_NUMERIQUE_SESSION_SECRET=changeme-min-32-chars-random-secret!!
 ```
 
 ---
 
-## Déployer custom-back-ct (nouvelle interface éditoriale custom pour CT)
+## Déployer react-dashboard-journal-numerique (nouvelle interface éditoriale custom pour CT)
 
-**Service Docker** : `custom-back-ct`  
-**Repo VPS** : `/tmp/custom-back-ct`  
+**Service Docker** : `react-dashboard-journal-numerique`  
+**Repo VPS** : `/tmp/react-dashboard-journal-numerique`  
 **URL publique** : `https://srv1603650.hstgr.cloud:446`  
 **Port interne** : 3000 (container)
 
 > ⚠️ **RÈGLE ABSOLUE — NE JAMAIS OMETTRE `--no-cache`**
 >
-> Tout rebuild de `custom-back-ct` **doit** utiliser `--no-cache`.  
+> Tout rebuild de `react-dashboard-journal-numerique` **doit** utiliser `--no-cache`.  
 > Sans ce flag, Docker réutilise des layers anciens qui ne contiennent pas les dernières
 > modifications de `ArticleForm.tsx` et d'autres composants partagés compilés tôt dans
 > le build (chunks `6415.js`, `5569.js`…). Résultat : des fonctionnalités comme
@@ -108,22 +108,22 @@ ADMIN_CT_SESSION_SECRET=changeme-min-32-chars-random-secret!!
 >
 > **Commande correcte :**
 > ```bash
-> docker build --no-cache -f custom-back-ct-src/Dockerfile -t custom-back-ct:latest ./custom-back-ct-src
+> docker build --no-cache -f react-dashboard-journal-numerique-src/Dockerfile -t react-dashboard-journal-numerique:latest ./react-dashboard-journal-numerique-src
 > ```
 > **Commande à ne JAMAIS utiliser :**
 > ```bash
-> docker build -f custom-back-ct-src/Dockerfile ...   # ← manque --no-cache → BUG GARANTI
+> docker build -f react-dashboard-journal-numerique-src/Dockerfile ...   # ← manque --no-cache → BUG GARANTI
 > ```
 
-> Le code source se trouve dans ce workspace : `ct/custom-back-ct/`.  
-> Pour cohérence avec `admin-ct`, poussez ce dossier dans un dépôt Git dédié (privé ou public) : `github.com/theophile67446/custom-back-ct`.
+> Le code source se trouve dans ce workspace : `ct/react-dashboard-journal-numerique/`.  
+> Pour cohérence avec `admin-journal-numerique`, poussez ce dossier dans un dépôt Git dédié (privé ou public) : `github.com/theophile67446/react-dashboard-journal-numerique`.
 
 ### ✅ Fonctionne en LOCAL + PRODUCTION (config unique)
 
 **En local (développement) :**
 
 ```bash
-cd ct/custom-back-ct
+cd ct/react-dashboard-journal-numerique
 
 # 1. Préparer l'env (une seule fois)
 cp .env.example .env.local
@@ -138,7 +138,7 @@ npm run dev
 # → Ouvre http://localhost:3001
 ```
 
-**Prérequis local :** Un Strapi CT (back-ct) doit tourner sur `localhost:1337` (ex: `cd ct/back-ct && npm run develop`).
+**Prérequis local :** Un Strapi CT (strapi-journal-numerique) doit tourner sur `localhost:1337` (ex: `cd ct/strapi-journal-numerique && npm run develop`).
 
 Les valeurs par défaut dans le code pointent maintenant toutes sur `localhost:1337` → zéro config si Strapi local écoute sur 1337.
 
@@ -148,26 +148,26 @@ Les valeurs par défaut dans le code pointent maintenant toutes sur `localhost:1
 
 ```bash
 # Remplacer GH_TOKEN par ton PAT GitHub (scope: repo)
-[ -d /tmp/custom-back-ct ] || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/custom-back-ct.git /tmp/custom-back-ct
+[ -d /tmp/react-dashboard-journal-numerique ] || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/react-dashboard-journal-numerique.git /tmp/react-dashboard-journal-numerique
 ```
 
 ### Mettre à jour / redéployer (manuel, fallback)
 
 ```bash
-cd /opt/ct-build/custom-back-ct-src  # ou /tmp/custom-back-ct selon le contexte
+cd /opt/ct-build/react-dashboard-journal-numerique-src  # ou /tmp/react-dashboard-journal-numerique selon le contexte
 
 # ⚠️ --no-cache OBLIGATOIRE — voir règle absolue ci-dessus
 docker build \
   --no-cache \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t custom-back-ct:latest .
+  -t react-dashboard-journal-numerique:latest .
 
 cd /opt/ct
-docker compose up -d custom-back-ct --force-recreate
+docker compose up -d react-dashboard-journal-numerique --force-recreate
 docker image prune -f
 ```
 
-> **Recommandé** : Utilise le workflow GitHub Actions (`.github/workflows/deploy.yml` dans le repo custom-back-ct).
+> **Recommandé** : Utilise le workflow GitHub Actions (`.github/workflows/deploy.yml` dans le repo react-dashboard-journal-numerique).
 > Push sur `main` → build + push GHCR auto → VPS pull + restart via SSH.
 > Le workflow utilise le secret `NEXT_PUBLIC_STRAPI_CT_URL` pour le build-arg.
 
@@ -176,7 +176,7 @@ Le manuel clone/build sur VPS reste utile pour tests ou si CI indisponible.
 ### Variables d'environnement requises dans `/opt/ct/.env`
 
 ```bash
-CUSTOM_BACK_CT_SESSION_SECRET=un-secret-aleatoire-d-au-moins-32-caracteres!!
+REACT_DASHBOARD_JOURNAL_NUMERIQUE_SESSION_SECRET=un-secret-aleatoire-d-au-moins-32-caracteres!!
 ```
 
 ### 1ère fois : mettre à jour la config VPS (docker-compose + nginx)
@@ -188,11 +188,11 @@ Les fichiers de référence sont dans ce repo :
 
 Sur le VPS (`/opt/ct`) :
 
-1. Ajouter le service `custom-back-ct` dans `docker-compose.yml` (copier depuis `docker-compose.vps.yml` du repo)
+1. Ajouter le service `react-dashboard-journal-numerique` dans `docker-compose.yml` (copier depuis `docker-compose.vps.yml` du repo)
 2. Ajouter le bloc serveur port **446** dans `nginx.conf`
 3. Ajouter `446:446` dans les ports du service nginx
-4. Ajouter `custom-back-ct` dans `depends_on` de nginx
-5. Ajouter la variable `CUSTOM_BACK_CT_SESSION_SECRET` dans `.env`
+4. Ajouter `react-dashboard-journal-numerique` dans `depends_on` de nginx
+5. Ajouter la variable `REACT_DASHBOARD_JOURNAL_NUMERIQUE_SESSION_SECRET` dans `.env`
 6. Recharger :
 
 ```bash
@@ -205,7 +205,7 @@ docker compose restart nginx
 
 ```bash
 # Logs
-docker compose -f /opt/ct/docker-compose.yml logs --tail=50 custom-back-ct
+docker compose -f /opt/ct/docker-compose.yml logs --tail=50 react-dashboard-journal-numerique
 
 # Test direct (depuis VPS)
 curl -I http://localhost:3000   # devrait répondre depuis le container (via docker network)
@@ -218,21 +218,21 @@ curl -I -k https://srv1603650.hstgr.cloud:446
 
 ## Landing Promote `/promote`
 
-> **Périmètre** : `nextjs-ct` (front-ct) + `strapi` (back-abonnement).  
+> **Périmètre** : `next-journal-numerique` (next-journal-numerique) + `strapi` (strapi-abonnement-numerique).  
 > La route `/promote` est **toujours active** — aucun feature flag, aucune nginx spéciale.  
 > ⚠️ Ne jamais redémarrer les autres services du VPS.
 
 ### Variables à ajouter dans `/opt/ct/.env`
 
 ```bash
-# ── front-ct (nextjs-ct) ────────────────────────────────────────────────────
-# URL publique du front-ct, lue à RUNTIME par /api/ct-url (non baked au build)
+# ── next-journal-numerique (next-journal-numerique) ────────────────────────────────────────────────────
+# URL publique du next-journal-numerique, lue à RUNTIME par /api/ct-url (non baked au build)
 CT_URL=https://srv1603650.hstgr.cloud:444
 
-# URL interne de back-abonnement pour le proxy lead (résolution Docker)
-BACK_ABONNEMENT_PROMOTE_URL=http://strapi:1337
+# URL interne de strapi-abonnement-numerique pour le proxy lead (résolution Docker)
+STRAPI_ABONNEMENT_NUMERIQUE_PROMOTE_URL=http://strapi-abonnement-numerique:1337
 
-# ── back-abonnement (strapi) ────────────────────────────────────────────────
+# ── strapi-abonnement-numerique (strapi) ────────────────────────────────────────────────
 # Les emails de notification lead SOPECAM sont désormais gérés en base de données.
 # Configurer depuis : Admin abonnement > Paramètres > Lead Manager Email
 # (plus besoin de SOPECAM_LEAD_NOTIFY_EMAIL dans .env)
@@ -244,16 +244,16 @@ ABONNEMENT_ADMIN_URL=https://srv1603650.hstgr.cloud
 Vérifier après édition :
 
 ```bash
-grep -E "^(CT_URL|BACK_ABONNEMENT_PROMOTE_URL|SOPECAM_LEAD_NOTIFY_EMAIL|ABONNEMENT_ADMIN_URL)" /opt/ct/.env
+grep -E "^(CT_URL|STRAPI_ABONNEMENT_NUMERIQUE_PROMOTE_URL|SOPECAM_LEAD_NOTIFY_EMAIL|ABONNEMENT_ADMIN_URL)" /opt/ct/.env
 ```
 
-### 1 — Rebuild et redémarrage back-abonnement (Strapi)
+### 1 — Rebuild et redémarrage strapi-abonnement-numerique (Strapi)
 
 > Nouveaux handlers `adminGetOne`, `adminList`, `adminUpdateStatus` + modèle `subscription-lead`.
 
 ```bash
-cd /tmp/back-abonnement && git pull
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+cd /tmp/strapi-abonnement-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 cd /opt/ct && docker compose up -d --no-deps strapi
 docker image prune -f
 
@@ -263,26 +263,26 @@ docker compose logs --tail=40 strapi
 
 Signe de succès : `Strapi is running on http://0.0.0.0:1337` sans erreur de migration.
 
-### 2 — Rebuild front-ct (Next.js)
+### 2 — Rebuild next-journal-numerique (Next.js)
 
 > Nouveau proxy route `/api/promote/subscription-lead` + hook `useCTUrl` + page `/promote`.  
 > `CT_URL` est lu à runtime — pas besoin de le passer en `--build-arg`.
 
 ```bash
-cd /tmp/front-ct && git pull
+cd /tmp/next-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps nextjs-ct
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps next-journal-numerique
 docker image prune -f
 
 # Vérifier
-docker compose logs --tail=40 nextjs-ct
+docker compose logs --tail=40 next-journal-numerique
 ```
 
-### 3 — Reload nginx (toujours après un up nextjs-ct)
+### 3 — Reload nginx (toujours après un up next-journal-numerique)
 
 ```bash
 cd /opt/ct && docker compose restart nginx
@@ -290,7 +290,7 @@ cd /opt/ct && docker compose restart nginx
 
 ### 4 — Vérification mailer
 
-Le mailer back-abonnement réutilise la config SMTP déjà en place (`SMTP_EMAIL` / `SMTP_PASSWORD`).
+Le mailer strapi-abonnement-numerique réutilise la config SMTP déjà en place (`SMTP_EMAIL` / `SMTP_PASSWORD`).
 
 **Option A — via l'admin abonnement (UI)** :
 
@@ -344,23 +344,23 @@ Si la landing cause une régression sur le site CT :
 
 ```bash
 # Aucune feature flag à basculer — la route /promote est isolée.
-# En cas de bug critique uniquement : rebuilder front-ct sur le commit précédent.
-cd /tmp/front-ct && git log --oneline -5
+# En cas de bug critique uniquement : rebuilder next-journal-numerique sur le commit précédent.
+cd /tmp/next-journal-numerique && git log --oneline -5
 git checkout <commit-before-promote>
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps nextjs-ct && docker compose restart nginx
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps next-journal-numerique && docker compose restart nginx
 ```
 
 ---
 
-## Déployer abonnement & back-abonnement
+## Déployer abonnement & strapi-abonnement-numerique
 
-Services Docker : `strapi` = back-abonnement · `nextjs` = abonnement  
-Repos VPS : `/tmp/back-abonnement` et `/tmp/abonnement`
+Services Docker : `strapi` = strapi-abonnement-numerique · `nextjs` = abonnement  
+Repos VPS : `/tmp/strapi-abonnement-numerique` et `/tmp/next-abonnement-numerique`
 
 > Ces repos sont **privés** — un Personal Access Token (PAT) GitHub est requis.  
 > Le clone dans `/tmp/` ne touche pas les containers en cours.
@@ -372,17 +372,17 @@ Repos VPS : `/tmp/back-abonnement` et `/tmp/abonnement`
 git config --global credential.helper store
 
 # Cloner avec le token (remplacer GH_TOKEN par ton PAT GitHub)
-git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/back-abonnement-ct.git /tmp/back-abonnement
-git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/abonnement-cameroun-tribune.git /tmp/abonnement
+git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/strapi-abonnement-numerique.git /tmp/strapi-abonnement-numerique
+git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/next-abonnement-numerique.git /tmp/next-abonnement-numerique
 ```
 
 > Créer un PAT : GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → scope `repo`
 
-### Mettre à jour back-abonnement (Strapi)
+### Mettre à jour strapi-abonnement-numerique (Strapi)
 
 ```bash
-cd /tmp/back-abonnement && git pull
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+cd /tmp/strapi-abonnement-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 cd /opt/ct && docker compose up -d --no-deps strapi
 docker image prune -f
 ```
@@ -390,10 +390,10 @@ docker image prune -f
 ### Mettre à jour abonnement (Next.js)
 
 ```bash
-cd /tmp/abonnement && git pull
+cd /tmp/next-abonnement-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 cd /opt/ct && docker compose up -d --no-deps nextjs
 docker image prune -f
 ```
@@ -401,13 +401,13 @@ docker image prune -f
 ### Mettre à jour les deux en même temps
 
 ```bash
-cd /tmp/back-abonnement && git pull
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+cd /tmp/strapi-abonnement-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 
-cd /tmp/abonnement && git pull
+cd /tmp/next-abonnement-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 
 cd /opt/ct && docker compose up -d --no-deps strapi nextjs
 docker image prune -f
@@ -427,43 +427,43 @@ cd /opt/ct && docker compose restart nginx
 
 ```bash
 # Repos publics
-[ -d /tmp/back-ct ]    || git clone https://github.com/theophile67446/back-blog-ct.git /tmp/back-ct
-[ -d /tmp/front-ct ]   || git clone https://github.com/theophile67446/front-blog-ct.git /tmp/front-ct
+[ -d /tmp/strapi-journal-numerique ]    || git clone https://github.com/theophile67446/strapi-journal-numerique.git /tmp/strapi-journal-numerique
+[ -d /tmp/next-journal-numerique ]   || git clone https://github.com/theophile67446/next-journal-numerique.git /tmp/next-journal-numerique
 
 # Repos privés (remplacer GH_TOKEN par ton PAT GitHub)
-[ -d /tmp/back-abonnement ] || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/back-abonnement-ct.git /tmp/back-abonnement
-[ -d /tmp/abonnement ]      || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/abonnement-cameroun-tribune.git /tmp/abonnement
-[ -d /tmp/custom-back-ct ]  || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/custom-back-ct.git /tmp/custom-back-ct
+[ -d /tmp/strapi-abonnement-numerique ] || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/strapi-abonnement-numerique.git /tmp/strapi-abonnement-numerique
+[ -d /tmp/next-abonnement-numerique ]      || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/next-abonnement-numerique.git /tmp/next-abonnement-numerique
+[ -d /tmp/react-dashboard-journal-numerique ]  || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/react-dashboard-journal-numerique.git /tmp/react-dashboard-journal-numerique
 ```
 
 ### Mettre à jour et rebuild
 
 ```bash
-cd /tmp/back-abonnement && git pull
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+cd /tmp/strapi-abonnement-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 
-cd /tmp/abonnement && git pull
+cd /tmp/next-abonnement-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 
-cd /tmp/back-ct && git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
+cd /tmp/strapi-journal-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
 
-cd /tmp/front-ct && git pull
+cd /tmp/next-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 
-cd /tmp/custom-back-ct && git pull
+cd /tmp/react-dashboard-journal-numerique && git pull
 docker build \
   --no-cache \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t custom-back-ct:latest .    # ⚠️ --no-cache OBLIGATOIRE
+  -t react-dashboard-journal-numerique:latest .    # ⚠️ --no-cache OBLIGATOIRE
 
-cd /opt/ct && docker compose up -d --no-deps --force-recreate strapi nextjs strapi-ct nextjs-ct admin-ct custom-back-ct
+cd /opt/ct && docker compose up -d --no-deps --force-recreate strapi nextjs strapi-journal-numerique next-journal-numerique admin-journal-numerique react-dashboard-journal-numerique
 docker image prune -f
 ```
 
@@ -479,7 +479,7 @@ docker compose -f /opt/ct/docker-compose.yml logs --tail=50 nextjs
 
 ## Sauvegarde automatique des bases de données (Cloudflare R2)
 
-Les deux bases de données (MySQL back-ct · PostgreSQL back-abonnement) sont sauvegardées
+Les deux bases de données (MySQL strapi-journal-numerique · PostgreSQL strapi-abonnement-numerique) sont sauvegardées
 automatiquement toutes les **3 jours à 2h00** vers le bucket R2 configuré dans `.env`.
 
 ### Installation initiale (à faire une seule fois)
@@ -550,7 +550,7 @@ R2_BUCKET/
 
 ### Restaurer une sauvegarde
 
-**MySQL (back-ct) :**
+**MySQL (strapi-journal-numerique) :**
 ```bash
 # Récupérer les variables
 source <(grep -E "^(MYSQL_|R2_)" /opt/ct/.env)
@@ -565,7 +565,7 @@ gunzip -c /tmp/restore.sql.gz | \
   mysql -u$MYSQL_USER -p$MYSQL_PASSWORD $MYSQL_DATABASE
 ```
 
-**PostgreSQL (back-abonnement) :**
+**PostgreSQL (strapi-abonnement-numerique) :**
 ```bash
 source <(grep -E "^(POSTGRES_|R2_)" /opt/ct/.env)
 
@@ -586,11 +586,11 @@ gunzip -c /tmp/restore.sql.gz | \
 # État des services
 docker compose -f /opt/ct/docker-compose.yml ps
 
-# Logs strapi-ct
-docker compose -f /opt/ct/docker-compose.yml logs --tail=50 strapi-ct
+# Logs strapi-journal-numerique
+docker compose -f /opt/ct/docker-compose.yml logs --tail=50 strapi-journal-numerique
 
-# Logs front-ct
-docker compose -f /opt/ct/docker-compose.yml logs --tail=50 nextjs-ct
+# Logs next-journal-numerique
+docker compose -f /opt/ct/docker-compose.yml logs --tail=50 next-journal-numerique
 ```
 
 ---
@@ -599,10 +599,10 @@ docker compose -f /opt/ct/docker-compose.yml logs --tail=50 nextjs-ct
 
 ```bash
 # Seed données CT
-docker exec -it ct-strapi-ct-1 npm run seed:ct
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:ct
 
 # Seed données exemple
-docker exec -it ct-strapi-ct-1 npm run seed:example
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:example
 ```
 
 ---
@@ -613,32 +613,32 @@ docker exec -it ct-strapi-ct-1 npm run seed:example
 
 ### Variables d'environnement (VPS `/opt/ct/.env`)
 
-Les deux apps Next.js (**nextjs** = abonnement, **nextjs-ct** = front-ct) doivent partager le **même** `SESSION_SECRET` (≥ 32 caractères).
+Les deux apps Next.js (**nextjs** = abonnement, **next-journal-numerique** = next-journal-numerique) doivent partager le **même** `SESSION_SECRET` (≥ 32 caractères).
 
 | Variable | Service | Exemple VPS | Rôle |
 |---|---|---|---|
-| `SESSION_SECRET` | abonnement + front-ct | secret identique | Signature JWT cookie `ct-session` |
-| `SSO_SHARED_SECRET` | abonnement + front-ct | secret identique | Server-to-server dev/VPS (bootstrap) |
-| `NEXT_PUBLIC_ABONNEMENT_URL` | front-ct (build-arg) | `https://srv1603650.hstgr.cloud` | Liens login / redirect abonnement |
-| `ABONNEMENT_URL` | front-ct (runtime) | `https://srv1603650.hstgr.cloud` | Bootstrap SSO server-to-server |
+| `SESSION_SECRET` | abonnement + next-journal-numerique | secret identique | Signature JWT cookie `ct-session` |
+| `SSO_SHARED_SECRET` | abonnement + next-journal-numerique | secret identique | Server-to-server dev/VPS (bootstrap) |
+| `NEXT_PUBLIC_ABONNEMENT_URL` | next-journal-numerique (build-arg) | `https://srv1603650.hstgr.cloud` | Liens login / redirect abonnement |
+| `ABONNEMENT_URL` | next-journal-numerique (runtime) | `https://srv1603650.hstgr.cloud` | Bootstrap SSO server-to-server |
 | `NEXT_PUBLIC_CT_URL` | abonnement (runtime) | `https://srv1603650.hstgr.cloud:444` | CORS SSO + returnUrl |
-| `SSO_CORS_ORIGINS` | abonnement | `https://srv1603650.hstgr.cloud:444` | Origines front-ct (CSV, optionnel) |
+| `SSO_CORS_ORIGINS` | abonnement | `https://srv1603650.hstgr.cloud:444` | Origines next-journal-numerique (CSV, optionnel) |
 | `COOKIE_DOMAIN` | abonnement | *(vide sur VPS)* | Prod cible : `.cameroon-tribune.cm` |
 
-**VPS actuel (ports différents)** : ne pas définir `COOKIE_DOMAIN`. Le cookie `ct-session` reste host-only sur abonnement (`:443`). front-ct (`:444`) résout la session via **bootstrap server-to-server** (`ABONNEMENT_URL` + cookie forwardé quand présent).
+**VPS actuel (ports différents)** : ne pas définir `COOKIE_DOMAIN`. Le cookie `ct-session` reste host-only sur abonnement (`:443`). next-journal-numerique (`:444`) résout la session via **bootstrap server-to-server** (`ABONNEMENT_URL` + cookie forwardé quand présent).
 
 **Prod cible** (`www` + `abonnement` sous-domaines) : `COOKIE_DOMAIN=.cameroon-tribune.cm` sur abonnement → cookie partagé, pas d'échange token.
 
 ### Flux SSO pas à pas
 
-#### Développement local (front-ct `:3000`, abonnement `:3001`)
+#### Développement local (next-journal-numerique `:3000`, abonnement `:3001`)
 
-1. Copier les exemples : `abonnement/.env.example` → `.env.local`, `ct/front-ct/.env.example` → `.env.local`
+1. Copier les exemples : `abonnement/.env.example` → `.env.local`, `ct/next-journal-numerique/.env.example` → `.env.local`
 2. Aligner `SESSION_SECRET` et `SSO_SHARED_SECRET` sur les deux apps
-3. Démarrer Strapi `:1337`, abonnement `:3001`, front-ct `:3000`
-4. **Parcours cible** (Phase 2+) : login abonnement avec `returnUrl` → échange token SSO → front-ct pose `ct-session`
+3. Démarrer Strapi `:1337`, abonnement `:3001`, next-journal-numerique `:3000`
+4. **Parcours cible** (Phase 2+) : login abonnement avec `returnUrl` → échange token SSO → next-journal-numerique pose `ct-session`
 5. **Aujourd'hui (Phase 1.2–1.3)** :
-   - front-ct lit `ct-session` si cookie présent (même secret JWT)
+   - next-journal-numerique lit `ct-session` si cookie présent (même secret JWT)
    - Sinon appelle `ABONNEMENT_URL/api/auth/sso-bootstrap` côté serveur
    - Proxy dev same-origin : `GET http://localhost:3000/api/abonnement-proxy/auth/sso-bootstrap` (rewrite Next)
    - Legacy : `PremiumLoginModal` → cookie `ct_front_session`
@@ -648,9 +648,9 @@ Les deux apps Next.js (**nextjs** = abonnement, **nextjs-ct** = front-ct) doiven
 
 1. Ajouter dans `/opt/ct/.env` les secrets partagés (`SESSION_SECRET`, `SSO_SHARED_SECRET`)
 2. Runtime abonnement : `NEXT_PUBLIC_CT_URL=https://srv1603650.hstgr.cloud:444`
-3. Runtime front-ct : `ABONNEMENT_URL=https://srv1603650.hstgr.cloud`
-4. Rebuild front-ct avec `--build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud` (déjà en place)
-5. Login sur abonnement → session sur host `:443` ; front-ct enrichit via bootstrap server-to-server
+3. Runtime next-journal-numerique : `ABONNEMENT_URL=https://srv1603650.hstgr.cloud`
+4. Rebuild next-journal-numerique avec `--build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud` (déjà en place)
+5. Login sur abonnement → session sur host `:443` ; next-journal-numerique enrichit via bootstrap server-to-server
 6. CORS : abonnement autorise `Origin: https://srv1603650.hstgr.cloud:444` sur `/api/auth/sso-bootstrap`
 
 #### Production cible (`*.cameroon-tribune.cm`)
@@ -659,15 +659,15 @@ Les deux apps Next.js (**nextjs** = abonnement, **nextjs-ct** = front-ct) doiven
 2. `SESSION_SECRET` identique sur les deux apps
 3. `NEXT_PUBLIC_ABONNEMENT_URL=https://abonnement.cameroon-tribune.cm`
 4. `NEXT_PUBLIC_CT_URL=https://www.cameroon-tribune.cm`
-5. Login abonnement pose `ct-session` partagé → `GET front-ct/api/auth/session` reconnaît l'utilisateur sans token
+5. Login abonnement pose `ct-session` partagé → `GET next-journal-numerique/api/auth/session` reconnaît l'utilisateur sans token
 
 ### Ordre de déploiement (synchronisation)
 
-Toujours dans cet ordre pour éviter une fenêtre où le front CT pointe vers un abonnement non aligné :
+Toujours dans cet ordre pour éviter une fenêtre où le next-journal-numerique pointe vers un abonnement non aligné :
 
-1. **back-abonnement** (`strapi`)
+1. **strapi-abonnement-numerique** (`strapi`)
 2. **abonnement** (`nextjs`)
-3. **front-ct** (`nextjs-ct`)
+3. **next-journal-numerique** (`next-journal-numerique`)
 
 ```bash
 cd /opt/ct
@@ -677,14 +677,14 @@ docker compose up -d --no-deps strapi
 docker compose pull nextjs
 docker compose up -d --no-deps nextjs
 
-docker compose pull nextjs-ct
-docker compose up -d --no-deps nextjs-ct
+docker compose pull next-journal-numerique
+docker compose up -d --no-deps next-journal-numerique
 
 docker compose restart nginx
 docker image prune -f
 ```
 
-> **Important** : après tout `docker compose up -d --force-recreate nextjs` ou `nextjs-ct`, exécuter **`docker compose restart nginx`**. Nginx résout les noms Docker (`nextjs`, `nextjs-ct`) au démarrage ; sans reload, les ports 443/444 peuvent pointer vers d’anciennes IP de conteneurs.
+> **Important** : après tout `docker compose up -d --force-recreate nextjs` ou `next-journal-numerique`, exécuter **`docker compose restart nginx`**. Nginx résout les noms Docker (`nextjs`, `next-journal-numerique`) au démarrage ; sans reload, les ports 443/444 peuvent pointer vers d’anciennes IP de conteneurs.
 
 Si `docker compose pull` échoue (`denied` GHCR), builder localement depuis `/tmp/*` puis `docker compose up -d --no-deps` comme ci-dessous.
 
@@ -701,31 +701,31 @@ Le script SSH :
 - Génère ou conserve `SESSION_SECRET` + `SSO_SHARED_SECRET` dans `/opt/ct/.env`
 - Aligne `NEXT_PUBLIC_CT_URL`, `ABONNEMENT_URL`, `NEXT_PUBLIC_ABONNEMENT_URL`, `SSO_CORS_ORIGINS`
 - Laisse `COOKIE_DOMAIN` vide (VPS ports `:443` / `:444`)
-- Injecte les variables dans `docker-compose.yml` (`nextjs`, `nextjs-ct`, incl. `STRAPI_API_TOKEN` sur `nextjs`)
-- Redémarre `nextjs` + `nextjs-ct`
+- Injecte les variables dans `docker-compose.yml` (`nextjs`, `next-journal-numerique`, incl. `STRAPI_API_TOKEN` sur `nextjs`)
+- Redémarre `nextjs` + `next-journal-numerique`
 
 ### Rebuild après changement SSO (code ou build-args)
 
 ```bash
-# 1 — back-abonnement
-cd /tmp/back-abonnement && git pull
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+# 1 — strapi-abonnement-numerique
+cd /tmp/strapi-abonnement-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 cd /opt/ct && docker compose up -d --no-deps strapi
 
 # 2 — abonnement
-cd /tmp/abonnement && git pull
+cd /tmp/next-abonnement-numerique && git pull
 docker build --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 cd /opt/ct && docker compose up -d --no-deps nextjs
 
-# 3 — front-ct
-cd /tmp/front-ct && git pull
+# 3 — next-journal-numerique
+cd /tmp/next-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps nextjs-ct
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps next-journal-numerique
 
 docker compose restart nginx
 ```
@@ -739,16 +739,16 @@ cd /opt/ct
 ls -t docker-compose.yml.bak.* | head -1 | xargs -I{} cp {} docker-compose.yml
 
 # Revenir aux images précédentes (si tag `:latest` écrasé, utiliser l'ID d'image listé par docker images)
-docker images | grep -E 'abonnement-cameroun-tribune|front-blog-ct|back-abonnement-ct'
+docker images | grep -E 'next-abonnement-numerique|next-journal-numerique|strapi-abonnement-numerique'
 
 # Exemple : recréer avec l'image ID précédente
-# docker tag <OLD_IMAGE_ID> ghcr.io/theophile67446/front-blog-ct:latest
+# docker tag <OLD_IMAGE_ID> ghcr.io/theophile67446/next-journal-numerique:latest
 
-docker compose up -d --no-deps strapi nextjs nextjs-ct
+docker compose up -d --no-deps strapi nextjs next-journal-numerique
 docker compose restart nginx
 ```
 
-En cas de secret compromis : regénérer `SESSION_SECRET` + `SSO_SHARED_SECRET` dans `.env`, redémarrer `nextjs` et `nextjs-ct` (toutes les sessions seront invalidées).
+En cas de secret compromis : regénérer `SESSION_SECRET` + `SSO_SHARED_SECRET` dans `.env`, redémarrer `nextjs` et `next-journal-numerique` (toutes les sessions seront invalidées).
 
 ### Tests rapides
 
@@ -759,7 +759,7 @@ curl -i -X OPTIONS \
   -H "Access-Control-Request-Method: GET" \
   https://srv1603650.hstgr.cloud/api/auth/sso-bootstrap
 
-# Session front-ct
+# Session next-journal-numerique
 curl -s https://srv1603650.hstgr.cloud:444/api/auth/session
 ```
 
@@ -769,14 +769,14 @@ curl -s https://srv1603650.hstgr.cloud:444/api/auth/session
 
 | Service                  | URL                                          | Notes |
 |--------------------------|----------------------------------------------|-------|
-| Front CT (blog)          | https://srv1603650.hstgr.cloud:444           | Next.js public |
-| Back CT (Strapi)         | https://srv1603650.hstgr.cloud:1338          | API + /admin |
-| Admin CT (old custom)    | https://srv1603650.hstgr.cloud:445           | admin-ct |
-| **Custom Back CT (new)** | **https://srv1603650.hstgr.cloud:446**       | custom-back-ct (recommandé) |
+| next-journal-numerique (blog)          | https://srv1603650.hstgr.cloud:444           | Next.js public |
+| strapi-journal-numerique (Strapi)         | https://srv1603650.hstgr.cloud:1338          | API + /admin |
+| Admin CT (old custom)    | https://srv1603650.hstgr.cloud:445           | admin-journal-numerique |
+| **react-dashboard-journal-numerique (new)** | **https://srv1603650.hstgr.cloud:446**       | react-dashboard-journal-numerique (recommandé) |
 | Front Abonnement         | https://srv1603650.hstgr.cloud               | Port 443 |
-| Back Abonnement (Strapi) | https://srv1603650.hstgr.cloud:1337          | Port 1337 |
+| strapi-abonnement-numerique (Strapi) | https://srv1603650.hstgr.cloud:1337          | Port 1337 |
 
-> **Note** : Le port 446 est réservé à la nouvelle interface custom-back-ct (plus moderne, design WordPress-like).
+> **Note** : Le port 446 est réservé à la nouvelle interface react-dashboard-journal-numerique (plus moderne, design WordPress-like).
 
 
 
@@ -784,10 +784,10 @@ Comment extraire PLUS d'articles
 Par défaut, le scraper a extrait 2 pages par catégorie (~125 articles). Le site a des milliers de pages par catégorie (ex: Politique = 2733 pages).
 
 # Extraire 10 pages par catégorie (~600+ articles)
-cd ct/back-ct && node scripts/scraper/index.js --limit=10
+cd ct/strapi-journal-numerique && node scripts/scraper/index.js --limit=10
 
 # Extraire 50 pages par catégorie (~3000+ articles)
-cd ct/back-ct && node scripts/scraper/index.js --limit=50
+cd ct/strapi-journal-numerique && node scripts/scraper/index.js --limit=50
 
 # Reprendre une extraction interrompue
-cd ct/back-ct && node scripts/scraper/index.js --limit=10 --resume
+cd ct/strapi-journal-numerique && node scripts/scraper/index.js --limit=10 --resume

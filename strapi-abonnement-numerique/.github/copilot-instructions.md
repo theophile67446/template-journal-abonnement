@@ -1,14 +1,14 @@
-# GitHub Copilot Instructions — back-abonnement
+# GitHub Copilot Instructions — strapi-abonnement-numerique
 # CT-DIGITAL-2026 — API Abonnés Cameroon Tribune
 
 ## PROJET
 Strapi v5 — API REST abonnés de Cameroon Tribune (SOPECAM).
 Gère : authentification, abonnements, éditions, paiements, notifications, support.
-Base de données PostgreSQL. Consommé par abonnement (:443) et mobile-ab-ct (Expo).
+Base de données PostgreSQL. Consommé par abonnement (:443) et expo-abonnement-numerique (Expo).
 
 ## STACK
 - Strapi v5.46.0 — Document Service API, TypeScript 5
-- PostgreSQL, Node.js 18 LTS, Docker ct-net, Cloudflare R2
+- PostgreSQL, Node.js 18 LTS, Docker journal-numerique-net, Cloudflare R2
 - bcrypt cost 12 — hachage mots de passe
 - Port d'écoute : 1337
 
@@ -98,13 +98,13 @@ export default (_config, { strapi }) => async (ctx, next) => {
 - Stocker un mot de passe en clair — bcrypt cost 12 obligatoire
 - Retourner champs privés dans les réponses API
 - Supprimer physiquement un abonné — toujours soft delete
-- Exposer PostgreSQL hors réseau Docker ct-net
+- Exposer PostgreSQL hors réseau Docker journal-numerique-net
 - Désactiver auth-check sur routes protégées
 - populate: "*" — toujours sélectif
 - Ignorer failedLoginAttempts — verrouiller après 5 échecs
 
 ## RELATIONS INTER-PROJETS
 - abonnement (../abonnement) : consomme via route handlers Next.js, :443
-- mobile-ab-ct (../mobile-ab-ct) : consomme directement, :1337
-- back-ct (../ct/back-ct) : API éditoriale séparée, :1338
-- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx → :1337/api
+- expo-abonnement-numerique (../expo-abonnement-numerique) : consomme directement, :1337
+- strapi-journal-numerique (../ct/strapi-journal-numerique) : API éditoriale séparée, :1338
+- VPS : srv1603650.hstgr.cloud, Docker journal-numerique-net, Nginx → :1337/api

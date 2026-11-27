@@ -4,7 +4,7 @@
 ## PROJET
 Application Next.js — portail abonné de Cameroon Tribune (SOPECAM).
 Authentification abonnés et admins, lecture d'articles et d'éditions PDF, gestion d'abonnements.
-Données via back-abonnement (Strapi v5, PostgreSQL, port :1337) et back-ct (Strapi v5, MySQL, port :1338).
+Données via strapi-abonnement-numerique (Strapi v5, PostgreSQL, port :1337) et strapi-journal-numerique (Strapi v5, MySQL, port :1338).
 
 ## STACK
 - Next.js (App Router) — Server Components, route handlers
@@ -54,12 +54,12 @@ export async function getSession(): Promise<SessionPayload | null> {
 - Cookie `ct-session` : httpOnly, Secure, SameSite:Lax, 30 jours, JWT HS256 (jose)
 - Si `mustChangePassword === true` → redirect `/changer-mot-de-passe`
 
-### Appels back-abonnement (route handlers uniquement)
+### Appels strapi-abonnement-numerique (route handlers uniquement)
 ```typescript
 const session = await getSession();
-const res = await fetch(`${process.env.BACK_ABONNEMENT_URL}/api/[endpoint]`, {
+const res = await fetch(`${process.env.STRAPI_ABONNEMENT_NUMERIQUE_URL}/api/[endpoint]`, {
   headers: {
-    Authorization: `Bearer ${process.env.BACK_ABONNEMENT_API_TOKEN}`,
+    Authorization: `Bearer ${process.env.STRAPI_ABONNEMENT_NUMERIQUE_API_TOKEN}`,
     "X-Account-Id": session.userId,
     "X-Account-Type": session.accountType,
     "Content-Type": "application/json",
@@ -69,12 +69,12 @@ const res = await fetch(`${process.env.BACK_ABONNEMENT_URL}/api/[endpoint]`, {
 });
 ```
 
-### Fetch back-ct (Server Component)
+### Fetch strapi-journal-numerique (Server Component)
 ```typescript
 const res = await fetch(
   `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/articles?populate[0]=author&populate[1]=rubric`,
   {
-    headers: { Authorization: `Bearer ${process.env.CT_STRAPI_API_TOKEN}` },
+    headers: { Authorization: `Bearer ${process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}` },
     next: { revalidate: 3600 },
   }
 );
@@ -98,10 +98,10 @@ export default async function UserLayout({ children }) {
 
 ## VARIABLES D'ENVIRONNEMENT
 - `SESSION_SECRET` — clé JWT (serveur uniquement, jamais NEXT_PUBLIC_)
-- `BACK_ABONNEMENT_URL` — URL back-abonnement
-- `BACK_ABONNEMENT_API_TOKEN` — token Strapi back-abonnement (serveur uniquement)
-- `NEXT_PUBLIC_STRAPI_URL` — URL back-ct (public)
-- `CT_STRAPI_API_TOKEN` — token back-ct (serveur uniquement)
+- `STRAPI_ABONNEMENT_NUMERIQUE_URL` — URL strapi-abonnement-numerique
+- `STRAPI_ABONNEMENT_NUMERIQUE_API_TOKEN` — token Strapi strapi-abonnement-numerique (serveur uniquement)
+- `NEXT_PUBLIC_STRAPI_URL` — URL strapi-journal-numerique (public)
+- `STRAPI_JOURNAL_NUMERIQUE_API_TOKEN` — token strapi-journal-numerique (serveur uniquement)
 
 ## CONTEXTE FONCTIONNEL
 
@@ -142,8 +142,8 @@ espace propre, hiérarchie claire, formulaires guidés, sécurité visible.
 
 ## RÈGLES CRITIQUES — NE JAMAIS FAIRE
 - Stocker le JWT dans localStorage — cookie httpOnly uniquement
-- Appeler back-abonnement directement depuis le client
-- Exposer SESSION_SECRET ou BACK_ABONNEMENT_API_TOKEN côté client
+- Appeler strapi-abonnement-numerique directement depuis le client
+- Exposer SESSION_SECRET ou STRAPI_ABONNEMENT_NUMERIQUE_API_TOKEN côté client
 - Ignorer mustChangePassword — toujours vérifier et rediriger
 - Utiliser id integer depuis Strapi — toujours documentId
 - fetch() sans stratégie de cache
@@ -151,7 +151,7 @@ espace propre, hiérarchie claire, formulaires guidés, sécurité visible.
 - populate: "*" (toujours populate sélectif)
 
 ## RELATIONS INTER-PROJETS
-- back-abonnement (../back-abonnement) : données abonnés, auth, port :1337
-- back-ct (../ct/back-ct) : données éditoriales, port :1338
-- mobile-ab-ct (../mobile-ab-ct) : même back-abonnement, API mobile
-- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx → :443
+- strapi-abonnement-numerique (../strapi-abonnement-numerique) : données abonnés, auth, port :1337
+- strapi-journal-numerique (../ct/strapi-journal-numerique) : données éditoriales, port :1338
+- expo-abonnement-numerique (../expo-abonnement-numerique) : même strapi-abonnement-numerique, API mobile
+- VPS : srv1603650.hstgr.cloud, Docker journal-numerique-net, Nginx → :443

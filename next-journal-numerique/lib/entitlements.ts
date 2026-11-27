@@ -27,17 +27,17 @@ const EMPTY_ENTITLEMENTS: SubscriberEntitlements = {
   planCode: null,
 };
 
-/** URL interne Docker vers back-ct Strapi */
+/** URL interne Docker vers strapi-journal-numerique Strapi */
 function ctBackUrl(): string {
   return (
-    process.env.CT_BACK_URL ||
+    process.env.STRAPI_JOURNAL_NUMERIQUE_URL ||
     process.env.STRAPI_CT_URL ||
-    "http://strapi-ct:1337"
+    "http://strapi-journal-numerique:1337"
   ).replace(/\/$/, "");
 }
 
 function ctBackToken(): string {
-  return process.env.CT_BACK_API_TOKEN || process.env.STRAPI_API_TOKEN || "";
+  return process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN || process.env.STRAPI_API_TOKEN || "";
 }
 
 function mapStatus(raw: string): EntitlementsStatus {
@@ -85,8 +85,8 @@ export function normalizeEntitlementsPayload(
 }
 
 /**
- * Charge les entitlements depuis back-ct (Strapi ct-subscriber).
- * Remplace l'ancien appel vers back-abonnement.
+ * Charge les entitlements depuis strapi-journal-numerique (Strapi ct-subscriber).
+ * Remplace l'ancien appel vers strapi-abonnement-numerique.
  */
 export async function fetchSubscriberEntitlements(
   subscriberId: string

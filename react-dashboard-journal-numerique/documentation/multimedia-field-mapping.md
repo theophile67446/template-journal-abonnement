@@ -1,4 +1,4 @@
-# Multimedia — Cartographie champs admin ↔ front-ct
+# Multimedia — Cartographie champs admin ↔ next-journal-numerique
 
 > **Livrable** : PROMPT 1.1  
 > **Date** : 2026-06-11  
@@ -6,11 +6,11 @@
 
 ---
 
-## 1. Pages front-ct dédiées par type
+## 1. Pages next-journal-numerique dédiées par type
 
-| Type | Page front-ct | URL publique | Statut |
+| Type | Page next-journal-numerique | URL publique | Statut |
 |---|---|---|---|
-| **Tous types** | `front-ct/app/multimedia/page.tsx` → `src-pages/Multimedia.tsx` | `/multimedia` | ✅ Existe |
+| **Tous types** | `next-journal-numerique/app/multimedia/page.tsx` → `src-pages/Multimedia.tsx` | `/multimedia` | ✅ Existe |
 | **video** | Aucune page dédiée | `/videos/...` | ❌ N'existe pas |
 | **podcast** | Aucune page dédiée | `/podcasts/...` | ❌ N'existe pas |
 | **gallery** | Aucune page dédiée | `/gallery/...` | ❌ N'existe pas |
@@ -23,7 +23,7 @@
 
 ## 2. Schéma Strapi complet — `api::multimedia-item.multimedia-item`
 
-**Fichier** : `back-ct/src/api/multimedia-item/content-types/multimedia-item/schema.json`
+**Fichier** : `strapi-journal-numerique/src/api/multimedia-item/content-types/multimedia-item/schema.json`
 
 | Champ Strapi | Type Strapi | Obligatoire | Défaut |
 |---|---|---|---|
@@ -49,7 +49,7 @@
 
 ---
 
-## 3. Champs utilisés par le front-ct (`mapMultimediaItem` + `Multimedia.tsx`)
+## 3. Champs utilisés par le next-journal-numerique (`mapMultimediaItem` + `Multimedia.tsx`)
 
 | Champ | Utilisé dans `mapMultimediaItem` | Affiché dans `Multimedia.tsx` | Source Strapi |
 |---|---|---|---|
@@ -74,7 +74,7 @@
 
 ---
 
-## 4. Écarts : champs admin vs front-ct
+## 4. Écarts : champs admin vs next-journal-numerique
 
 ### 4a. Champs présents dans le schéma Strapi MAIS absents du formulaire admin actuel
 
@@ -149,9 +149,9 @@
 
 | Contexte | Populate actuel | Manque |
 |---|---|---|
-| `useMultimedia()` front-ct | `thumbnailMedia` uniquement | RAS (champs scalaires suffisants) |
-| `listEntries()` custom-back-ct | `thumbnailMedia` uniquement | RAS pour la liste |
-| `getEntry()` custom-back-ct (édition) | `thumbnailMedia` uniquement | RAS (pas de relations multiples dans le schéma actuel) |
+| `useMultimedia()` next-journal-numerique | `thumbnailMedia` uniquement | RAS (champs scalaires suffisants) |
+| `listEntries()` react-dashboard-journal-numerique | `thumbnailMedia` uniquement | RAS pour la liste |
+| `getEntry()` react-dashboard-journal-numerique (édition) | `thumbnailMedia` uniquement | RAS (pas de relations multiples dans le schéma actuel) |
 
 > **Conclusion populate** : Le populate actuel est suffisant tant que le schéma ne contient pas de nouvelles relations (ex: `galleryImages`). À étendre après migration Phase 1.2.
 
@@ -183,7 +183,7 @@ ou simplement :
 {NEXT_PUBLIC_FRONT_URL}/multimedia
 ```
 
-> Il n'existe pas d'URL de détail `/multimedia/{id}` dans front-ct. Si une page de détail est souhaitée, elle devra être créée côté front-ct en parallèle de cette refonte.
+> Il n'existe pas d'URL de détail `/multimedia/{id}` dans next-journal-numerique. Si une page de détail est souhaitée, elle devra être créée côté next-journal-numerique en parallèle de cette refonte.
 
 ---
 
@@ -278,10 +278,10 @@ Ces champs n'existent **pas** dans le schéma actuel. Ils seraient nécessaires 
 
 **Procédure migration Strapi v5** pour chaque champ :
 ```
-1. Modifier le fichier schema.json dans back-ct/src/api/multimedia-item/content-types/multimedia-item/schema.json
+1. Modifier le fichier schema.json dans strapi-journal-numerique/src/api/multimedia-item/content-types/multimedia-item/schema.json
 2. Redémarrer Strapi (rebuild automatique)
 3. Vérifier dans /admin Strapi que le champ apparaît
-4. Mettre à jour le populate dans custom-back-ct si relation media
+4. Mettre à jour le populate dans react-dashboard-journal-numerique si relation media
 ```
 
 > ⚠️ **Ces migrations ne sont PAS requises pour démarrer la Phase 2.** Les formulaires par type peuvent fonctionner avec les champs existants en attendant. Les champs spécifiques manquants peuvent utiliser des champs génériques existants comme fallback :
@@ -300,9 +300,9 @@ Ces champs n'existent **pas** dans le schéma actuel. Ils seraient nécessaires 
 | Remplacer `MediaPicker` par `GalleryButton` + `ImportButton` | `MultimediaForm.tsx` | ✅ Oui (PROMPT 3.1–3.5) |
 | Remplacer input texte tags par `TagInput` | `MultimediaForm.tsx` | ✅ Oui |
 | Remplacer cards visibilité par switches | `MultimediaForm.tsx` | ✅ Oui |
-| Ajouter `episode` dans schéma Strapi | `back-ct/schema.json` | ❌ Optionnel (fallback `category`) |
-| Ajouter `streamStatus` dans schéma Strapi | `back-ct/schema.json` | ❌ Optionnel (fallback `isActive`) |
-| Ajouter `galleryImages` dans schéma Strapi | `back-ct/schema.json` | ❌ Optionnel (fallback `mediaUrl`) |
+| Ajouter `episode` dans schéma Strapi | `strapi-journal-numerique/schema.json` | ❌ Optionnel (fallback `category`) |
+| Ajouter `streamStatus` dans schéma Strapi | `strapi-journal-numerique/schema.json` | ❌ Optionnel (fallback `isActive`) |
+| Ajouter `galleryImages` dans schéma Strapi | `strapi-journal-numerique/schema.json` | ❌ Optionnel (fallback `mediaUrl`) |
 | Étendre populate si `galleryImages` ajouté | `page.tsx` + `modifier/page.tsx` | ❌ Uniquement si migration faite |
 
 ---

@@ -4,7 +4,7 @@
 **Référence** : CT-DOC-DEV-002  
 **Version** : 1.0  
 **Date** : Mai 2026  
-**Statut** : Document de référence — basé sur les schémas réels de `back-ct/src/api/`  
+**Statut** : Document de référence — basé sur les schémas réels de `strapi-journal-numerique/src/api/`  
 
 ---
 
@@ -567,7 +567,7 @@ ARCHIVÉ        published_at = null   ❌ Non (dépublié manuellement)
 │                                                    ┌──────▼───────┐    │
 │                                                    │  Visible sur │    │
 │                                                    │  le Kiosque  │    │
-│                                                    │  front-ct    │    │
+│                                                    │  next-journal-numerique    │    │
 │                                                    └──────────────┘    │
 └─────────────────────────────────────────────────────────────────────────┘
 
@@ -637,7 +637,7 @@ Délai cible : Edition publiée sur le site dans les 2h suivant la réception du
   isActive = true  ← activé manuellement par l'admin
           │
           ▼
-  Front-ct lit le package actif via :
+  next-journal-numerique lit le package actif via :
   GET /api/ad-packages?filters[isActive][$eq]=true
                       &filters[placementKey][$eq]=home-top
           │
@@ -841,4 +841,4 @@ Strapi ajoute automatiquement sur chaque entité :
 
 ---
 
-*Document maintenu à jour avec les schémas réels de `back-ct/src/api/`. Toute modification des content types doit être reflétée ici.*
+*Document maintenu à jour avec les schémas réels de `strapi-journal-numerique/src/api/`. Toute modification des content types doit être reflétée ici.*

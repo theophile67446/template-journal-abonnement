@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 /**
- * Proxy SSE same-origin → back-ct `/api/breaking-news/stream`
+ * Proxy SSE same-origin → strapi-journal-numerique `/api/breaking-news/stream`
  */
 export async function GET(_req: NextRequest) {
   if (!STREAM_ENABLED) {

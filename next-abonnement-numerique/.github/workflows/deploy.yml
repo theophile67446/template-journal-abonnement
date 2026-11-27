@@ -6,7 +6,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}   # theophile67446/abonnement-cameroun-tribune
+  IMAGE_NAME: ${{ github.repository }}   # theophile67446/next-abonnement-numerique
 
 jobs:
   build-and-push:

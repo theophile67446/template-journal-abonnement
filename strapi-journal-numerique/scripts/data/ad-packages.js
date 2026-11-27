@@ -7,8 +7,8 @@ module.exports = [
     // ═══════════════════════════════════════════════════════════════════════════
     // CONVENTION DE NOMMAGE STRICTE placementKey (IMPECCABLE)
     // 1 clé unique = 1 slot visuel du front. Réservation header N'APPARAÎT PAS ailleurs.
-    // Voir aussi: ct/custom-back-ct/app/admin/publicites/AdPackageForm.tsx (PLACEMENTS)
-    // et ct/front-ct/components/AdPlaceholder.tsx (pickCampaign exact match)
+    // Voir aussi: ct/react-dashboard-journal-numerique/app/admin/publicites/AdPackageForm.tsx (PLACEMENTS)
+    // et ct/next-journal-numerique/components/AdPlaceholder.tsx (pickCampaign exact match)
     // ═══════════════════════════════════════════════════════════════════════════
     code: 'pack-leaderboard',
     name: 'Leaderboard Premium (Header)',

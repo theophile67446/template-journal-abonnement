@@ -52,7 +52,7 @@ function normalizeSubscriptionStatus(raw: RawSubscription): string {
   return explicit.trim().toLowerCase();
 }
 
-/** Aligné mobile-ab-ct/lib/helpers.ts — deriveEffectiveSubscriptionStatus */
+/** Aligné expo-abonnement-numerique/lib/helpers.ts — deriveEffectiveSubscriptionStatus */
 export function deriveEffectiveSubscriptionStatus(
   subscription: RawSubscription,
   today = new Date()

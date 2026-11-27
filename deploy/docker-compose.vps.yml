@@ -14,10 +14,10 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - ct-net
+      - journal-numerique-net
 
-  strapi:
-    image: ghcr.io/theophile67446/back-abonnement-ct:latest
+  strapi-abonnement-numerique:
+    image: ghcr.io/theophile67446/strapi-abonnement-numerique:latest
     restart: unless-stopped
     depends_on:
       - postgres
@@ -50,16 +50,16 @@ services:
     volumes:
       - strapi_uploads:/app/public/uploads
     networks:
-      - ct-net
+      - journal-numerique-net
 
-  nextjs:
-    image: ghcr.io/theophile67446/abonnement-cameroun-tribune:latest
+  next-abonnement-numerique:
+    image: ghcr.io/theophile67446/next-abonnement-numerique:latest
     restart: unless-stopped
     depends_on:
-      - strapi
+      - strapi-abonnement-numerique
     environment:
       NODE_ENV: production
-      STRAPI_URL: http://strapi:1337 # interne Docker
+      STRAPI_URL: http://strapi-abonnement-numerique:1337 # interne Docker
       NEXT_PUBLIC_STRAPI_URL: https://srv1603650.hstgr.cloud:1337 # public (browser, HTTPS via nginx)
       STRAPI_API_TOKEN: ${STRAPI_API_TOKEN}
       SESSION_SECRET: ${SESSION_SECRET}
@@ -68,7 +68,7 @@ services:
       SSO_CORS_ORIGINS: ${SSO_CORS_ORIGINS}
       COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
     networks:
-      - ct-net
+      - journal-numerique-net
 
   mysql:
     image: mysql:8.0
@@ -87,10 +87,10 @@ services:
       retries: 10
       start_period: 30s
     networks:
-      - ct-net
+      - journal-numerique-net
 
-  strapi-ct:
-    image: ghcr.io/theophile67446/back-blog-ct:latest
+  strapi-journal-numerique:
+    image: ghcr.io/theophile67446/strapi-journal-numerique:latest
     restart: unless-stopped
     depends_on:
       mysql:
@@ -99,11 +99,11 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: 1337
-      APP_KEYS: ${CT_STRAPI_APP_KEYS}
-      API_TOKEN_SALT: ${CT_STRAPI_API_TOKEN_SALT}
-      ADMIN_JWT_SECRET: ${CT_STRAPI_ADMIN_JWT_SECRET}
-      TRANSFER_TOKEN_SALT: ${CT_STRAPI_TRANSFER_TOKEN_SALT}
-      JWT_SECRET: ${CT_STRAPI_JWT_SECRET}
+      APP_KEYS: ${STRAPI_JOURNAL_NUMERIQUE_APP_KEYS}
+      API_TOKEN_SALT: ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN_SALT}
+      ADMIN_JWT_SECRET: ${STRAPI_JOURNAL_NUMERIQUE_ADMIN_JWT_SECRET}
+      TRANSFER_TOKEN_SALT: ${STRAPI_JOURNAL_NUMERIQUE_TRANSFER_TOKEN_SALT}
+      JWT_SECRET: ${STRAPI_JOURNAL_NUMERIQUE_JWT_SECRET}
       DATABASE_CLIENT: mysql
       DATABASE_HOST: mysql
       DATABASE_PORT: 3306
@@ -111,62 +111,62 @@ services:
       DATABASE_USERNAME: ${MYSQL_USER}
       DATABASE_PASSWORD: ${MYSQL_PASSWORD}
       DATABASE_SSL: "false"
-      STRAPI_API_TOKEN: ${CT_STRAPI_API_TOKEN}
+      STRAPI_API_TOKEN: ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}
       SPONSORED_ARTICLES_ENABLED: ${SPONSORED_ARTICLES_ENABLED:-true}
       SPONSORED_LIFECYCLE_CRON_ENABLED: ${SPONSORED_LIFECYCLE_CRON_ENABLED:-true}
       NEXT_PUBLIC_FRONT_URL: https://srv1603650.hstgr.cloud:444
     volumes:
-      - strapi_ct_uploads:/app/public/uploads
+      - strapi_journal_numerique_uploads:/app/public/uploads
     networks:
-      - ct-net
+      - journal-numerique-net
 
-  nextjs-ct:
-    image: ghcr.io/theophile67446/front-blog-ct:latest
+  next-journal-numerique:
+    image: ghcr.io/theophile67446/next-journal-numerique:latest
     restart: unless-stopped
     depends_on:
-      - strapi-ct
+      - strapi-journal-numerique
     environment:
       NODE_ENV: production
-      STRAPI_URL: http://strapi-ct:1337
+      STRAPI_URL: http://strapi-journal-numerique:1337
       NEXT_PUBLIC_STRAPI_URL: https://srv1603650.hstgr.cloud:1338
-      STRAPI_API_TOKEN: ${CT_STRAPI_API_TOKEN}
+      STRAPI_API_TOKEN: ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}
       SESSION_SECRET: ${SESSION_SECRET}
       SSO_SHARED_SECRET: ${SSO_SHARED_SECRET}
       ABONNEMENT_STRAPI_API_TOKEN: ${STRAPI_API_TOKEN}
-      ABONNEMENT_URL: http://nextjs:3000
+      ABONNEMENT_URL: http://next-abonnement-numerique:3000
       NEXT_PUBLIC_ABONNEMENT_URL: ${NEXT_PUBLIC_ABONNEMENT_URL}
-      ABONNEMENT_API_URL: http://nextjs:3000
+      ABONNEMENT_API_URL: http://next-abonnement-numerique:3000
       NEXT_PUBLIC_CT_URL: ${NEXT_PUBLIC_CT_URL}
       NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED: ${NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED:-true}
     networks:
-      - ct-net
+      - journal-numerique-net
 
-  admin-ct:
-    image: ghcr.io/theophile67446/admin-ct:latest
+  admin-journal-numerique:
+    image: ghcr.io/theophile67446/admin-journal-numerique:latest
     restart: unless-stopped
     depends_on:
-      - strapi-ct
+      - strapi-journal-numerique
     environment:
       NODE_ENV: production
-      STRAPI_URL: http://strapi-ct:1337
-      SESSION_SECRET: ${ADMIN_CT_SESSION_SECRET}
+      STRAPI_URL: http://strapi-journal-numerique:1337
+      SESSION_SECRET: ${ADMIN_JOURNAL_NUMERIQUE_SESSION_SECRET}
       NEXT_PUBLIC_STRAPI_URL: https://srv1603650.hstgr.cloud:1338
     networks:
-      - ct-net
+      - journal-numerique-net
 
-  custom-back-ct:
-    image: ghcr.io/theophile67446/custom-back-ct:latest
+  react-dashboard-journal-numerique:
+    image: ghcr.io/theophile67446/react-dashboard-journal-numerique:latest
     restart: unless-stopped
     depends_on:
-      - strapi-ct
+      - strapi-journal-numerique
     environment:
       NODE_ENV: production
-      STRAPI_URL: http://strapi-ct:1337
-      SESSION_SECRET: ${CUSTOM_BACK_CT_SESSION_SECRET}
+      STRAPI_URL: http://strapi-journal-numerique:1337
+      SESSION_SECRET: ${REACT_DASHBOARD_JOURNAL_NUMERIQUE_SESSION_SECRET}
       NEXT_PUBLIC_STRAPI_URL: https://srv1603650.hstgr.cloud:1338
       NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED: ${NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED:-true}
     networks:
-      - ct-net
+      - journal-numerique-net
 
   nginx:
     image: nginx:alpine
@@ -183,18 +183,18 @@ services:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
     depends_on:
-      - nextjs
-      - nextjs-ct
-      - admin-ct
-      - custom-back-ct
+      - next-abonnement-numerique
+      - next-journal-numerique
+      - admin-journal-numerique
+      - react-dashboard-journal-numerique
     networks:
-      - ct-net
+      - journal-numerique-net
 
 volumes:
   postgres_data:
   strapi_uploads:
   mysql_data:
-  strapi_ct_uploads:
+  strapi_journal_numerique_uploads:
 
 networks:
-  ct-net:
+  journal-numerique-net:

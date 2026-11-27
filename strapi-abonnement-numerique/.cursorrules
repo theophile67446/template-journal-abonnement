@@ -1,17 +1,17 @@
-# CT-DIGITAL-2026 — back-abonnement (API Abonnés Cameroon Tribune)
+# CT-DIGITAL-2026 — strapi-abonnement-numerique (API Abonnés Cameroon Tribune)
 # Cursor Rules — IA Context
 
 ## PROJET
 Strapi v5 — API REST abonnés de Cameroon Tribune (SOPECAM).
 Gère : authentification, abonnements, éditions, paiements, notifications, support.
-Base de données PostgreSQL. Consommé par abonnement (Next.js :443) et mobile-ab-ct (Expo).
+Base de données PostgreSQL. Consommé par abonnement (Next.js :443) et expo-abonnement-numerique (Expo).
 
 ## STACK
 - Strapi v5.46.0 — Document Service API
 - TypeScript 5
 - PostgreSQL — base de données (jamais accès direct externe)
 - Node.js 18 LTS
-- Docker — conteneur back-abonnement, réseau ct-net
+- Docker — conteneur strapi-abonnement-numerique, réseau journal-numerique-net
 - Cloudflare R2 — stockage médias
 - bcrypt cost 12 — hachage mots de passe
 - Port d'écoute : 1337
@@ -38,7 +38,7 @@ src/
     campaign-recipient/ → destinataires campagne
     activity-log/       → audit trail
     admin-account/      → comptes admin
-    article/            → articles édition (lien back-ct)
+    article/            → articles édition (lien strapi-journal-numerique)
     author/ category/ about/ global/ email/ import/
     platform-setting/   → paramètres plateforme
     platform-state/     → état de la plateforme
@@ -149,7 +149,7 @@ deletedAt                   // soft delete
 // 3. Toutes les 15 minutes : envoi notifications nouvelles éditions
 ```
 
-### Variables d'environnement (back-abonnement)
+### Variables d'environnement (strapi-abonnement-numerique)
 - `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`
 - `JWT_SECRET`, `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` — envoi emails
@@ -174,16 +174,16 @@ type ResetChannel = "email" | "code"
 - ❌ Stocker un mot de passe en clair — toujours bcrypt cost 12
 - ❌ Retourner `password`, `passwordHistoryHashes`, `tokenHash` dans les réponses API
 - ❌ Supprimer physiquement un abonné — toujours soft delete (`deletedAt`)
-- ❌ Exposer la DB PostgreSQL hors réseau Docker ct-net
+- ❌ Exposer la DB PostgreSQL hors réseau Docker journal-numerique-net
 - ❌ Désactiver le middleware auth-check sur les routes protégées
 - ❌ `populate: "*"` — toujours populate sélectif
 - ❌ Ignorer `failedLoginAttempts` — verrouiller après 5 échecs
 
 ## RELATIONS INTER-PROJETS
 - abonnement (../abonnement) : consomme cette API via route handlers, :443
-- mobile-ab-ct (../mobile-ab-ct) : consomme cette API directement, :1337
-- back-ct (../ct/back-ct) : API éditoriale séparée, :1338
-- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx → :1337/api
+- expo-abonnement-numerique (../expo-abonnement-numerique) : consomme cette API directement, :1337
+- strapi-journal-numerique (../ct/strapi-journal-numerique) : API éditoriale séparée, :1338
+- VPS : srv1603650.hstgr.cloud, Docker journal-numerique-net, Nginx → :1337/api
 
 ## DOCUMENTATION COMPLÈTE
 Voir ct/documentation/ :

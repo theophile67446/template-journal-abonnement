@@ -58,23 +58,23 @@
 
 ```bash
 # Frontend CT
-git clone https://github.com/theophile67446/front-blog-ct.git
-cd front-blog-ct
+git clone https://github.com/theophile67446/next-journal-numerique.git
+cd next-journal-numerique
 
 # Backend CT
-git clone https://github.com/theophile67446/back-blog-ct.git
-cd back-blog-ct
+git clone https://github.com/theophile67446/strapi-journal-numerique.git
+cd strapi-journal-numerique
 ```
 
 ### 2.2 Installer les dépendances
 
 ```bash
 # Frontend
-cd front-blog-ct
+cd next-journal-numerique
 npm install
 
 # Backend
-cd ../back-blog-ct
+cd ../strapi-journal-numerique
 npm install
 ```
 
@@ -98,13 +98,13 @@ Voir [Section 10](#10-variables-denvironnement) pour le détail des variables.
 
 ```bash
 # Terminal 1 : Backend Strapi
-cd back-blog-ct
+cd strapi-journal-numerique
 npm run develop
 # Strapi démarre sur http://localhost:1337
 # Admin : http://localhost:1337/admin
 
 # Terminal 2 : Frontend Next.js
-cd front-blog-ct
+cd next-journal-numerique
 npm run dev
 # Next.js démarre sur http://localhost:3000
 ```
@@ -123,10 +123,10 @@ Au premier démarrage, aller sur `http://localhost:1337/admin` et créer un comp
 
 ## 3. Structure du dépôt
 
-### 3.1 Frontend — `front-blog-ct/`
+### 3.1 Frontend — `next-journal-numerique/`
 
 ```
-front-blog-ct/
+next-journal-numerique/
 ├── src/
 │   ├── app/                    # App Router Next.js 15
 │   │   ├── (public)/           # Routes publiques
@@ -162,10 +162,10 @@ front-blog-ct/
 └── Dockerfile                  # Build production
 ```
 
-### 3.2 Backend — `back-blog-ct/`
+### 3.2 Backend — `strapi-journal-numerique/`
 
 ```
-back-blog-ct/
+strapi-journal-numerique/
 ├── src/
 │   ├── api/                    # Content types (21 au total)
 │   │   ├── article/
@@ -527,11 +527,11 @@ Closes #___
 
 ```bash
 # Frontend
-cd front-blog-ct
+cd next-journal-numerique
 npx tsc --noEmit
 
 # Backend
-cd back-blog-ct
+cd strapi-journal-numerique
 npx tsc --noEmit
 ```
 
@@ -600,19 +600,19 @@ ssh -i ~/.ssh/ct_key root@srv1603650.hstgr.cloud
 cd /tmp
 
 # Cloner ou mettre à jour les sources
-git clone https://github.com/theophile67446/front-blog-ct.git front-ct-update
+git clone https://github.com/theophile67446/next-journal-numerique.git next-journal-numerique-update
 # ou si déjà cloné :
-cd front-ct-update && git pull origin main && cd ..
+cd next-journal-numerique-update && git pull origin main && cd ..
 
 # Construire l'image Docker
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest \
-  ./front-ct-update
+  -t ghcr.io/theophile67446/next-journal-numerique:latest \
+  ./next-journal-numerique-update
 
 # Redémarrer le conteneur sans couper les autres
 cd /opt/ct
-docker compose up -d --no-deps nextjs-ct
+docker compose up -d --no-deps next-journal-numerique
 ```
 
 ### 9.3 Déploiement Backend
@@ -620,17 +620,17 @@ docker compose up -d --no-deps nextjs-ct
 ```bash
 # Sur le VPS
 cd /tmp
-git clone https://github.com/theophile67446/back-blog-ct.git back-ct-update
-# ou : cd back-ct-update && git pull origin main && cd ..
+git clone https://github.com/theophile67446/strapi-journal-numerique.git strapi-journal-numerique-update
+# ou : cd strapi-journal-numerique-update && git pull origin main && cd ..
 
 # Construire l'image
 docker build \
-  -t ghcr.io/theophile67446/back-blog-ct:latest \
-  ./back-ct-update
+  -t ghcr.io/theophile67446/strapi-journal-numerique:latest \
+  ./strapi-journal-numerique-update
 
 # Redémarrer Strapi
 cd /opt/ct
-docker compose up -d --no-deps strapi-ct
+docker compose up -d --no-deps strapi-journal-numerique
 ```
 
 ### 9.4 Déploiement Nginx (config uniquement)
@@ -653,8 +653,8 @@ docker exec ct-nginx-1 nginx -s reload
 docker ps
 
 # Logs en temps réel
-docker logs -f ct-nextjs-ct-1
-docker logs -f ct-strapi-ct-1
+docker logs -f ct-next-journal-numerique-1
+docker logs -f ct-strapi-journal-numerique-1
 
 # Test de l'API
 curl -s https://srv1603650.hstgr.cloud:1338/api/articles?pagination[limit]=1 | jq '.meta'
@@ -671,12 +671,12 @@ curl -s -o /dev/null -w "%{http_code}" https://srv1603650.hstgr.cloud:444
 docker images | grep blog-ct
 
 # Revenir à une image précédente (si taguée)
-docker tag ghcr.io/theophile67446/front-blog-ct:v1.2.0 ghcr.io/theophile67446/front-blog-ct:latest
-cd /opt/ct && docker compose up -d --no-deps nextjs-ct
+docker tag ghcr.io/theophile67446/next-journal-numerique:v1.2.0 ghcr.io/theophile67446/next-journal-numerique:latest
+cd /opt/ct && docker compose up -d --no-deps next-journal-numerique
 ```
 
 > **Bonne pratique** : Taguer les images avant chaque déploiement :  
-> `docker tag ghcr.io/theophile67446/front-blog-ct:latest ghcr.io/theophile67446/front-blog-ct:v$(date +%Y%m%d-%H%M)`
+> `docker tag ghcr.io/theophile67446/next-journal-numerique:latest ghcr.io/theophile67446/next-journal-numerique:v$(date +%Y%m%d-%H%M)`
 
 ---
 
@@ -792,18 +792,18 @@ docker ps
 docker ps -a                   # Inclut les conteneurs arrêtés
 
 # Logs
-docker logs -f ct-nextjs-ct-1
-docker logs -f ct-strapi-ct-1
+docker logs -f ct-next-journal-numerique-1
+docker logs -f ct-strapi-journal-numerique-1
 docker logs -f ct-nginx-1
 docker logs --tail 100 ct-mysql-ct-1
 
 # Redémarrage
 cd /opt/ct
 docker compose restart         # Redémarre tous les services
-docker compose up -d --no-deps nextjs-ct   # Redémarre seulement le frontend
+docker compose up -d --no-deps next-journal-numerique   # Redémarre seulement le frontend
 
 # Entrer dans un conteneur
-docker exec -it ct-strapi-ct-1 sh
+docker exec -it ct-strapi-journal-numerique-1 sh
 docker exec -it ct-mysql-ct-1 mysql -u strapi_ct -p strapi_ct
 
 # Nettoyage
@@ -835,17 +835,17 @@ git pull --rebase origin develop       # Pull avec rebase (historique propre)
 
 ### 12.1 Le port 444 affiche l'ancien site
 
-**Cause** : L'image Docker `front-blog-ct:latest` contient l'ancienne version.
+**Cause** : L'image Docker `next-journal-numerique:latest` contient l'ancienne version.
 
 ```bash
 # Solution : Reconstruire depuis les sources
 cd /tmp
-git clone https://github.com/theophile67446/front-blog-ct.git front-ct-fresh
+git clone https://github.com/theophile67446/next-journal-numerique.git next-journal-numerique-fresh
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest \
-  ./front-ct-fresh
-cd /opt/ct && docker compose up -d --no-deps nextjs-ct
+  -t ghcr.io/theophile67446/next-journal-numerique:latest \
+  ./next-journal-numerique-fresh
+cd /opt/ct && docker compose up -d --no-deps next-journal-numerique
 ```
 
 ### 12.2 TypeError: Cannot read properties of undefined
@@ -887,18 +887,18 @@ npx tsc --noEmit 2>&1 | head -50
 
 ### 12.5 Nginx renvoie 502 Bad Gateway
 
-**Cause** : Le conteneur amont (nextjs-ct ou strapi-ct) n'est pas démarré ou pas encore prêt.
+**Cause** : Le conteneur amont (next-journal-numerique ou strapi-journal-numerique) n'est pas démarré ou pas encore prêt.
 
 ```bash
 # Vérifier l'état des conteneurs
 docker ps
 
 # Redémarrer le conteneur en erreur
-docker compose up -d --no-deps nextjs-ct
+docker compose up -d --no-deps next-journal-numerique
 
 # Vérifier la résolution DNS interne Docker
-docker exec ct-nginx-1 ping -c 2 nextjs-ct
-docker exec ct-nginx-1 ping -c 2 strapi-ct
+docker exec ct-nginx-1 ping -c 2 next-journal-numerique
+docker exec ct-nginx-1 ping -c 2 strapi-journal-numerique
 ```
 
 ### 12.6 Les images Strapi ne s'affichent pas
@@ -907,7 +907,7 @@ docker exec ct-nginx-1 ping -c 2 strapi-ct
 
 ```bash
 # Vérifier la variable dans le conteneur
-docker exec ct-nextjs-ct-1 env | grep STRAPI
+docker exec ct-next-journal-numerique-1 env | grep STRAPI
 # Si incorrect → rebuild avec la bonne valeur
 ```
 
@@ -926,10 +926,10 @@ import { getStrapiMediaUrl } from '@/lib/media';
 git remote -v
 
 # Mettre à jour avec token GitHub
-git remote set-url origin https://{TOKEN}@github.com/theophile67446/front-blog-ct.git
+git remote set-url origin https://{TOKEN}@github.com/theophile67446/next-journal-numerique.git
 
 # Alternative : déployer via copie directe sur le VPS (scp)
-scp -r src/ user@srv1603650.hstgr.cloud:/tmp/front-ct-update/src/
+scp -r src/ user@srv1603650.hstgr.cloud:/tmp/next-journal-numerique-update/src/
 ```
 
 ---

@@ -67,7 +67,7 @@ tar -xzf /tmp/ct-backend-deploy.tgz -C $remoteDir
 rm -f /tmp/ct-backend-deploy.tgz
 cd $remoteDir
 echo Docker build Strapi...
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 ln -sfn $remoteDir /opt/ct-build/backend-current
 cd /opt/ct
 docker compose up -d --no-deps strapi

@@ -17,7 +17,7 @@ Ouverture d’une édition depuis le kiosque (`/espace-abonne/lecture/[id]`) : s
 sequenceDiagram
   participant Browser as Navigateur (PDF.js)
   participant Next as Next.js
-  participant Strapi as back-abonnement
+  participant Strapi as strapi-abonnement-numerique
 
   Browser->>Next: GET /api/reader/editions/{id} (+ Range)
   Next->>Strapi: Contrôle accès (subscriber, subscriptions, invoices…)
@@ -43,7 +43,7 @@ Le PDF **n’est jamais servi directement** depuis Strapi au navigateur : tout p
 | `components/pages/user/PDFReader.tsx` | UI lecteur (grant, lazy content/audio) |
 | `lib/pdf-prefetch.ts` | Prefetch / warm cache + abort |
 | `lib/reader-fetch.ts` | `readerFetch`, `ensureReaderGrant` (client) |
-| `back-abonnement/src/utils/reader-access.ts` | Endpoint Strapi optionnel (prompt 12) |
+| `strapi-abonnement-numerique/src/utils/reader-access.ts` | Endpoint Strapi optionnel (prompt 12) |
 
 ---
 
@@ -361,7 +361,7 @@ Impact surtout sur la **première** requête d’une édition (puis cache serveu
 
 Exposer `GET /api/editions/by-document/:documentId` stable, un seul round-trip.
 
-**Effort** : moyen (back-abonnement). **Gain** : faible à moyen (T0 uniquement).
+**Effort** : moyen (strapi-abonnement-numerique). **Gain** : faible à moyen (T0 uniquement).
 
 #### B. Passer `documentId` systématiquement depuis le front
 
@@ -469,7 +469,7 @@ Instrumentation proposée : logs structurés `[reader/pdf]` avec `durationMs`, `
 - [x] `lib/pdf-prefetch.ts` — abort, warm différé
 - [x] `lib/pdf-reader-config.ts` — DPR plafonné
 - [x] `lib/reader-fetch.ts` — `ensureReaderGrant`
-- [x] `back-abonnement` — `GET /subscribers/:id/reader-access` (optionnel)
+- [x] `strapi-abonnement-numerique` — `GET /subscribers/:id/reader-access` (optionnel)
 - [ ] Prefetch partiel 2 Mo (futur)
 - [ ] Pagination `/content` (futur)
 

@@ -8,7 +8,7 @@ function ctWelcomeUrl(): string {
   return `${base.replace(/\/$/, "")}/welcome`;
 }
 
-/** Point d'entrée historique → landing front-ct. */
+/** Point d'entrée historique → landing next-journal-numerique. */
 export default function AbonnementEntryPage() {
   permanentRedirect(ctWelcomeUrl());
 }

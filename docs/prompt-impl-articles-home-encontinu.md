@@ -1,9 +1,9 @@
 # PROMPT D'IMPLÉMENTATION — Articles Hero, Section À la une & Fil En continu
-## Cameroon Tribune — custom-back-ct + front-ct + Strapi CT
+## Cameroon Tribune — react-dashboard-journal-numerique + next-journal-numerique + Strapi CT
 
 > **Version** : 1.0 — 21 juin 2026  
 > **Référence** : `cahier-des-charges-articles-home-encontinu.md`  
-> **Périmètre** : Strapi CT (schéma) · custom-back-ct (ArticleForm) · front-ct (Home, En continu)  
+> **Périmètre** : Strapi CT (schéma) · react-dashboard-journal-numerique (ArticleForm) · next-journal-numerique (Home, En continu)  
 > **Exécution** : 4 sous-prompts séquentiels indépendants (A1→A4). Valider chaque étape avant de passer à la suivante.
 
 ---
@@ -15,17 +15,17 @@
 ```
 VPS : srv1603650.hstgr.cloud
 ├── Strapi CT          port interne 1337, nginx :1338
-│   └── Sources        /opt/ct/strapi-ct-src/src/  (docker cp + restart)
-├── custom-back-ct     port :446, image Docker custom-back-ct:latest
-│   └── Source build   /opt/ct-build/custom-back-ct-src/
-└── front-ct           port :444, image Docker nextjs-ct:latest
-    └── Source build   /opt/ct/front-ct-src/
+│   └── Sources        /opt/ct/strapi-journal-numerique-src/src/  (docker cp + restart)
+├── react-dashboard-journal-numerique     port :446, image Docker react-dashboard-journal-numerique:latest
+│   └── Source build   /opt/ct-build/react-dashboard-journal-numerique-src/
+└── next-journal-numerique           port :444, image Docker next-journal-numerique:latest
+    └── Source build   /opt/ct/next-journal-numerique-src/
 ```
 
 ### Règles absolues
 
 1. **Ne jamais toucher** aux autres services Docker (strapi, nextjs, patnuc…).
-2. **NEXT_PUBLIC_*** toujours passés en `--build-arg` au rebuild front-ct.
+2. **NEXT_PUBLIC_*** toujours passés en `--build-arg` au rebuild next-journal-numerique.
 3. **Strapi CT** : modifier `src/` ET `dist/` puis redémarrer le conteneur.
 4. **Ne pas casser** les fonctionnalités existantes : `isFeatured` (À la une), `isBreaking`, `isPremium`, `isSponsored` continuent d'exister et de fonctionner.
 
@@ -33,14 +33,14 @@ VPS : srv1603650.hstgr.cloud
 
 | Fichier | Situation à date |
 |---|---|
-| `back-ct/src/api/article/content-types/article/schema.json` | Champs booléens : `isFeatured`, `isBreaking`, `isPremium`, `isSponsored`, `isArchived`. **`isHighlight` ABSENT.** |
-| `custom-back-ct/components/pages/ArticleForm.tsx` | Toggle "À la une" = `isFeatured`. Aucun toggle "Mise en avant". |
-| `front-ct/lib/mockArticles.ts` | Interface `ArticleData` : `isFeatured?`, `isBreaking?`. **`isHighlight` ABSENT.** |
-| `front-ct/lib/article.ts` ligne 79 | `isFeatured: !!item.isFeatured` mappé. **`isHighlight` non mappé.** |
-| `front-ct/src-pages/Home.tsx` ligne 83 | `heroArticle = pickEditorialHeroArticle(featuredPool)` où `featuredPool = articles.filter(a => a.isFeatured)`. |
-| `front-ct/src-pages/Home.tsx` ligne 92 | `recentArticles = articles.slice(0, 4)` — 4 articles, format date uniquement, sans heure. |
-| `front-ct/src-pages/Home.tsx` ligne 286 | `<Link href="/politique">` — bug confirmé, doit pointer vers `/en-continu`. |
-| `front-ct/app/en-continu/` | **N'EXISTE PAS.** Page à créer. |
+| `strapi-journal-numerique/src/api/article/content-types/article/schema.json` | Champs booléens : `isFeatured`, `isBreaking`, `isPremium`, `isSponsored`, `isArchived`. **`isHighlight` ABSENT.** |
+| `react-dashboard-journal-numerique/components/pages/ArticleForm.tsx` | Toggle "À la une" = `isFeatured`. Aucun toggle "Mise en avant". |
+| `next-journal-numerique/lib/mockArticles.ts` | Interface `ArticleData` : `isFeatured?`, `isBreaking?`. **`isHighlight` ABSENT.** |
+| `next-journal-numerique/lib/article.ts` ligne 79 | `isFeatured: !!item.isFeatured` mappé. **`isHighlight` non mappé.** |
+| `next-journal-numerique/src-pages/Home.tsx` ligne 83 | `heroArticle = pickEditorialHeroArticle(featuredPool)` où `featuredPool = articles.filter(a => a.isFeatured)`. |
+| `next-journal-numerique/src-pages/Home.tsx` ligne 92 | `recentArticles = articles.slice(0, 4)` — 4 articles, format date uniquement, sans heure. |
+| `next-journal-numerique/src-pages/Home.tsx` ligne 286 | `<Link href="/politique">` — bug confirmé, doit pointer vers `/en-continu`. |
+| `next-journal-numerique/app/en-continu/` | **N'EXISTE PAS.** Page à créer. |
 
 ### Définitions fonctionnelles (rappel cahier des charges)
 
@@ -57,7 +57,7 @@ VPS : srv1603650.hstgr.cloud
 
 ### A1.1 — Modifier le schema.json
 
-**Fichier** : `/app/src/api/article/content-types/article/schema.json` (dans le conteneur `ct-strapi-ct-1`)
+**Fichier** : `/app/src/api/article/content-types/article/schema.json` (dans le conteneur `ct-strapi-journal-numerique-1`)
 
 Localiser le bloc des attributs booléens existants et ajouter `isHighlight` **après** `isFeatured` :
 
@@ -70,11 +70,11 @@ Localiser le bloc des attributs booléens existants et ajouter `isHighlight` **a
 **Commandes sur le VPS** :
 ```bash
 # 1. Copier le schema local modifié dans le conteneur
-docker cp /tmp/article-schema.json ct-strapi-ct-1:/app/src/api/article/content-types/article/schema.json
-docker cp /tmp/article-schema.json ct-strapi-ct-1:/app/dist/src/api/article/content-types/article/schema.json
+docker cp /tmp/article-schema.json ct-strapi-journal-numerique-1:/app/src/api/article/content-types/article/schema.json
+docker cp /tmp/article-schema.json ct-strapi-journal-numerique-1:/app/dist/src/api/article/content-types/article/schema.json
 
 # 2. Redémarrer Strapi
-docker restart ct-strapi-ct-1
+docker restart ct-strapi-journal-numerique-1
 sleep 30
 
 # 3. Vérifier que la colonne est créée
@@ -83,9 +83,9 @@ docker exec ct-mysql-1 mysql -u strapi_ct -p'PASS' strapi_ct \
 # Attendu : une ligne avec Field=is_highlight, Type=tinyint(1)
 ```
 
-### A1.2 — Mettre à jour le schéma local (back-ct)
+### A1.2 — Mettre à jour le schéma local (strapi-journal-numerique)
 
-Dans le fichier local `c:\app\cameroun tribune\ct\back-ct\src\api\article\content-types\article\schema.json`, ajouter le champ `isHighlight` au même endroit.
+Dans le fichier local `c:\app\cameroun tribune\ct\strapi-journal-numerique\src\api\article\content-types\article\schema.json`, ajouter le champ `isHighlight` au même endroit.
 
 ### Checklist validation A1
 
@@ -96,13 +96,13 @@ Dans le fichier local `c:\app\cameroun tribune\ct\back-ct\src\api\article\conten
 
 ---
 
-## SOUS-PROMPT A2 — ArticleForm dans custom-back-ct
+## SOUS-PROMPT A2 — ArticleForm dans react-dashboard-journal-numerique
 
 **Objectif** : Ajouter le toggle "Mise en avant (Hero)" dans le formulaire article, distinct de "À la une".
 
 ### A2.1 — Modifier `ArticleForm.tsx`
 
-**Fichier** : `c:\app\cameroun tribune\ct\custom-back-ct\components\pages\ArticleForm.tsx`
+**Fichier** : `c:\app\cameroun tribune\ct\react-dashboard-journal-numerique\components\pages\ArticleForm.tsx`
 
 #### Étape 1 : Ajouter l'état `isHighlight`
 
@@ -184,7 +184,7 @@ Après le toggle "Mise en avant", ajouter :
 
 ### A2.2 — Mettre à jour `ArticlesTable.tsx`
 
-**Fichier** : `c:\app\cameroun tribune\ct\custom-back-ct\components\pages\ArticlesTable.tsx`
+**Fichier** : `c:\app\cameroun tribune\ct\react-dashboard-journal-numerique\components\pages\ArticlesTable.tsx`
 
 Trouver où les badges "À la une", "Premium", "Breaking" sont affichés dans la liste et ajouter le badge Hero :
 
@@ -201,16 +201,16 @@ Trouver où les badges "À la une", "Premium", "Breaking" sont affichés dans la
 )}
 ```
 
-### A2.3 — Rebuild et déploiement custom-back-ct
+### A2.3 — Rebuild et déploiement react-dashboard-journal-numerique
 
 ```bash
 cd /opt/ct-build && docker build \
-  -f custom-back-ct-src/Dockerfile \
-  -t custom-back-ct:latest \
+  -f react-dashboard-journal-numerique-src/Dockerfile \
+  -t react-dashboard-journal-numerique:latest \
   --no-cache \
-  ./custom-back-ct-src 2>&1 | tail -5
+  ./react-dashboard-journal-numerique-src 2>&1 | tail -5
 
-cd /opt/ct && docker compose up -d custom-back-ct --force-recreate
+cd /opt/ct && docker compose up -d react-dashboard-journal-numerique --force-recreate
 ```
 
 ### Checklist validation A2
@@ -223,7 +223,7 @@ cd /opt/ct && docker compose up -d custom-back-ct --force-recreate
 
 ---
 
-## SOUS-PROMPT A3 — Front-ct : Logique hero + Section En continu
+## SOUS-PROMPT A3 — next-journal-numerique : Logique hero + Section En continu
 
 **Objectif** :
 1. Modifier la sélection du hero pour utiliser `isHighlight` au lieu de `isFeatured`
@@ -233,7 +233,7 @@ cd /opt/ct && docker compose up -d custom-back-ct --force-recreate
 
 ### A3.1 — Mettre à jour l'interface `ArticleData`
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\lib\mockArticles.ts`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\lib\mockArticles.ts`
 
 Ajouter le champ dans l'interface :
 
@@ -264,7 +264,7 @@ publishedAt: item.publishedDate ?? item.publishedAt ?? null,  // ← AJOUTER
 
 ### A3.3 — Mettre à jour `Home.tsx`
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\src-pages\Home.tsx`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\src-pages\Home.tsx`
 
 #### Modification 1 : Import du router pour auto-refresh
 
@@ -415,18 +415,18 @@ Trouver la condition d'affichage de la section "À la une" (vers ligne 207) :
 ```
 → Vérifier que cette condition existe déjà. Si oui, rien à faire. Si non, entourer la section avec cette condition.
 
-### A3.4 — Copier les fichiers et rebuild front-ct
+### A3.4 — Copier les fichiers et rebuild next-journal-numerique
 
 ```bash
 # Copier les fichiers modifiés
-scp lib/mockArticles.ts    root@VPS:/opt/ct/front-ct-src/lib/mockArticles.ts
-scp lib/article.ts         root@VPS:/opt/ct/front-ct-src/lib/article.ts
-scp src-pages/Home.tsx     root@VPS:/opt/ct/front-ct-src/src-pages/Home.tsx
+scp lib/mockArticles.ts    root@VPS:/opt/ct/next-journal-numerique-src/lib/mockArticles.ts
+scp lib/article.ts         root@VPS:/opt/ct/next-journal-numerique-src/lib/article.ts
+scp src-pages/Home.tsx     root@VPS:/opt/ct/next-journal-numerique-src/src-pages/Home.tsx
 
 # Rebuild
 cd /opt/ct && docker build \
-  -f /opt/ct/front-ct-src/Dockerfile \
-  -t nextjs-ct:latest \
+  -f /opt/ct/next-journal-numerique-src/Dockerfile \
+  -t next-journal-numerique:latest \
   --no-cache \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
@@ -435,9 +435,9 @@ cd /opt/ct && docker build \
   --build-arg NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true \
   --build-arg NEXT_PUBLIC_BREAKING_WEBSOCKET_ENABLED=false \
   --build-arg NEXT_PUBLIC_BREAKING_LEGACY_ARTICLE_MERGE=false \
-  /opt/ct/front-ct-src 2>&1 | tail -6
+  /opt/ct/next-journal-numerique-src 2>&1 | tail -6
 
-cd /opt/ct && docker compose up -d nextjs-ct --force-recreate
+cd /opt/ct && docker compose up -d next-journal-numerique --force-recreate
 ```
 
 ### Checklist validation A3
@@ -459,7 +459,7 @@ cd /opt/ct && docker compose up -d nextjs-ct --force-recreate
 
 ### A4.1 — Créer la page Next.js
 
-**Fichier à créer** : `c:\app\cameroun tribune\ct\front-ct\app\en-continu\page.tsx`
+**Fichier à créer** : `c:\app\cameroun tribune\ct\next-journal-numerique\app\en-continu\page.tsx`
 
 ```tsx
 export const dynamic = "force-dynamic";
@@ -480,7 +480,7 @@ export default function Page() {
 
 ### A4.2 — Créer le composant `EnContinu.tsx`
 
-**Fichier à créer** : `c:\app\cameroun tribune\ct\front-ct\src-pages\EnContinu.tsx`
+**Fichier à créer** : `c:\app\cameroun tribune\ct\next-journal-numerique\src-pages\EnContinu.tsx`
 
 ```tsx
 "use client";
@@ -774,16 +774,16 @@ export default function EnContinu() {
 
 ```bash
 # Créer le dossier sur le VPS
-ssh root@VPS "mkdir -p /opt/ct/front-ct-src/app/en-continu"
+ssh root@VPS "mkdir -p /opt/ct/next-journal-numerique-src/app/en-continu"
 
 # Copier les fichiers
-scp app/en-continu/page.tsx      root@VPS:/opt/ct/front-ct-src/app/en-continu/page.tsx
-scp src-pages/EnContinu.tsx      root@VPS:/opt/ct/front-ct-src/src-pages/EnContinu.tsx
+scp app/en-continu/page.tsx      root@VPS:/opt/ct/next-journal-numerique-src/app/en-continu/page.tsx
+scp src-pages/EnContinu.tsx      root@VPS:/opt/ct/next-journal-numerique-src/src-pages/EnContinu.tsx
 
-# Rebuild front-ct (commande complète avec tous les build-args)
+# Rebuild next-journal-numerique (commande complète avec tous les build-args)
 cd /opt/ct && docker build \
-  -f /opt/ct/front-ct-src/Dockerfile \
-  -t nextjs-ct:latest \
+  -f /opt/ct/next-journal-numerique-src/Dockerfile \
+  -t next-journal-numerique:latest \
   --no-cache \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
@@ -792,9 +792,9 @@ cd /opt/ct && docker build \
   --build-arg NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true \
   --build-arg NEXT_PUBLIC_BREAKING_WEBSOCKET_ENABLED=false \
   --build-arg NEXT_PUBLIC_BREAKING_LEGACY_ARTICLE_MERGE=false \
-  /opt/ct/front-ct-src 2>&1 | tail -6
+  /opt/ct/next-journal-numerique-src 2>&1 | tail -6
 
-cd /opt/ct && docker compose up -d nextjs-ct --force-recreate
+cd /opt/ct && docker compose up -d next-journal-numerique --force-recreate
 ```
 
 ### Checklist validation A4
@@ -820,7 +820,7 @@ cd /opt/ct && docker compose up -d nextjs-ct --force-recreate
 |:---:|---|:---:|
 | 1 | `SHOW COLUMNS FROM articles LIKE 'is_highlight'` → une ligne | ☐ |
 | 2 | Strapi CT répond 200 sur `/api/articles?fields=isHighlight` | ☐ |
-| 3 | Toggle "Mise en avant (Hero)" visible dans ArticleForm custom-back-ct | ☐ |
+| 3 | Toggle "Mise en avant (Hero)" visible dans ArticleForm react-dashboard-journal-numerique | ☐ |
 | 4 | Activer Mise en avant sur article A alors qu'article B est hero → avertissement | ☐ |
 | 5 | Article A `isHighlight=true` → apparaît en hero sur page d'accueil | ☐ |
 | 6 | Désactiver `isHighlight` de tous → le dernier article publié s'affiche en hero | ☐ |

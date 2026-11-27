@@ -48,7 +48,7 @@ export async function GET() {
         // Test 4: hit /api/editions with Origin header matching allowed CORS
         apiWithOrigin: await probe(`${strapiUrl}/api/editions`, {
             Accept: "application/json",
-            Origin: "https://abonnement-cameroun-tribune-rknl.vercel.app",
+            Origin: "https://next-abonnement-numerique-rknl.vercel.app",
         }),
     };
 

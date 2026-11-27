@@ -14,10 +14,10 @@
 
 | Interface | URL | Usage |
 |---|---|---|
-| **Admin back-ct** (éditorial) | `https://srv1603650.hstgr.cloud:1338/admin` | Gestion des contenus éditoriaux |
-| **Admin back-abonnement** | `https://srv1603650.hstgr.cloud:1337/admin` | Gestion des abonnements |
+| **Admin strapi-journal-numerique** (éditorial) | `https://srv1603650.hstgr.cloud:1338/admin` | Gestion des contenus éditoriaux |
+| **Admin strapi-abonnement-numerique** | `https://srv1603650.hstgr.cloud:1337/admin` | Gestion des abonnements |
 
-> En développement local : `http://localhost:1337/admin` (back-ct) ou `http://localhost:1338/admin`
+> En développement local : `http://localhost:1337/admin` (strapi-journal-numerique) ou `http://localhost:1338/admin`
 
 ## 1.2 Connexion
 
@@ -575,7 +575,7 @@ Créer des dossiers pour organiser les médias :
 
 # PARTIE XVII — GESTION DES UTILISATEURS STRAPI
 
-## 17.1 Rôles disponibles dans back-ct
+## 17.1 Rôles disponibles dans strapi-journal-numerique
 
 | Rôle | Permissions |
 |---|---|
@@ -603,7 +603,7 @@ Créer des dossiers pour organiser les médias :
 
 ```bash
 # Via la CLI Docker sur le VPS
-docker exec -it ct-strapi-ct-1 \
+docker exec -it ct-strapi-journal-numerique-1 \
   npx strapi admin:reset-user-password \
   --email=adresse@email.com \
   --password=NouveauMotDePasse123!
@@ -617,18 +617,18 @@ docker exec -it ct-strapi-ct-1 \
 
 1. **Settings** → **API Tokens** → **+ Create new API Token**
 2. Remplir :
-   - **Name** : `front-ct-production`
+   - **Name** : `next-journal-numerique-production`
    - **Token type** : `Read-only`
    - **Token duration** : `Unlimited`
 3. Cliquer **Save**
 4. **Copier immédiatement le token affiché** (il n'est visible qu'une seule fois)
 5. Mettre à jour le fichier `/opt/ct/.env` sur le VPS :
    ```env
-   CT_STRAPI_API_TOKEN=<token_copié>
+   STRAPI_JOURNAL_NUMERIQUE_API_TOKEN=<token_copié>
    ```
-6. Redémarrer le container front-ct :
+6. Redémarrer le container next-journal-numerique :
    ```bash
-   cd /opt/ct && docker compose up -d --no-deps nextjs-ct
+   cd /opt/ct && docker compose up -d --no-deps next-journal-numerique
    ```
 
 > **Sécurité** : Ne jamais utiliser un token Full Access pour le front-end. Toujours `Read-only`.
@@ -692,8 +692,8 @@ Résultat attendu :
 ```
 NAME                 STATUS              PORTS
 ct-nginx-1           running             0.0.0.0:80->80, 0.0.0.0:443->443, ...
-ct-strapi-ct-1       running             
-ct-nextjs-ct-1       running             
+ct-strapi-journal-numerique-1       running             
+ct-next-journal-numerique-1       running             
 ct-mysql-1           running (healthy)   
 ct-strapi-1          running             
 ct-nextjs-1          running             
@@ -704,10 +704,10 @@ ct-postgres-1        running
 
 ```bash
 # Logs en temps réel d'un service
-docker compose logs -f strapi-ct
+docker compose logs -f strapi-journal-numerique
 
 # Dernières 100 lignes
-docker compose logs --tail=100 nextjs-ct
+docker compose logs --tail=100 next-journal-numerique
 
 # Logs Nginx (accès + erreurs)
 docker compose logs --tail=200 nginx
@@ -719,11 +719,11 @@ docker compose logs --tail=200 nginx
 # Redémarrer uniquement Nginx (sans recréer le container)
 docker compose restart nginx
 
-# Redémarrer le back-ct
-docker compose restart strapi-ct
+# Redémarrer le strapi-journal-numerique
+docker compose restart strapi-journal-numerique
 
-# Redémarrer le front-ct
-docker compose restart nextjs-ct
+# Redémarrer le next-journal-numerique
+docker compose restart next-journal-numerique
 ```
 
 ## 20.5 Redémarrage complet de la plateforme
@@ -737,8 +737,8 @@ docker compose up -d
 ## 20.6 Accéder au shell d'un container
 
 ```bash
-# Shell interactif dans strapi-ct
-docker exec -it ct-strapi-ct-1 sh
+# Shell interactif dans strapi-journal-numerique
+docker exec -it ct-strapi-journal-numerique-1 sh
 
 # Shell MySQL
 docker exec -it ct-mysql-1 mysql -u strapi_ct_user -p strapi_ct
@@ -750,11 +750,11 @@ docker exec -it ct-postgres-1 psql -U strapi_ab_user strapi_abonnement
 ## 20.7 Injecter les données initiales (seed)
 
 ```bash
-# Seed complet back-ct (articles, rubriques, personnalités, gouvernement)
-docker exec -it ct-strapi-ct-1 npm run seed:ct
+# Seed complet strapi-journal-numerique (articles, rubriques, personnalités, gouvernement)
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:ct
 
 # Seed données d'exemple
-docker exec -it ct-strapi-ct-1 npm run seed:example
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:example
 ```
 
 > **Attention** : Le seed réinitialise les données existantes. Ne pas exécuter en production si des données réelles ont déjà été saisies.
@@ -767,12 +767,12 @@ docker exec -it ct-strapi-ct-1 npm run seed:example
 
 ```bash
 # Vérifier les logs du front
-docker compose logs --tail=50 nextjs-ct
+docker compose logs --tail=50 next-journal-numerique
 
 # Erreurs fréquentes :
 # - "Cannot fetch API" → vérifier STRAPI_API_TOKEN dans .env
-# - "Connection refused" → strapi-ct n'est pas démarré
-docker compose ps strapi-ct
+# - "Connection refused" → strapi-journal-numerique n'est pas démarré
+docker compose ps strapi-journal-numerique
 ```
 
 ## 21.2 Les images ne s'affichent pas
@@ -782,7 +782,7 @@ docker compose ps strapi-ct
 curl -I https://srv1603650.hstgr.cloud:1338/uploads/<nom_fichier>
 
 # Vérifier le volume Strapi
-docker exec ct-strapi-ct-1 ls /app/public/uploads/ | head -20
+docker exec ct-strapi-journal-numerique-1 ls /app/public/uploads/ | head -20
 ```
 
 ## 21.3 Erreur 502 après un redéploiement
@@ -797,8 +797,8 @@ docker compose restart nginx
 ```bash
 # Vérifier l'état de MySQL
 docker compose ps mysql
-# Si not healthy → attendre 30 secondes et redémarrer strapi-ct
-docker compose restart strapi-ct
+# Si not healthy → attendre 30 secondes et redémarrer strapi-journal-numerique
+docker compose restart strapi-journal-numerique
 ```
 
 ## 21.5 Impossible d'uploader un fichier volumineux (PDF kiosque)
@@ -819,16 +819,16 @@ Si le fichier est > 500 Mo, augmenter cette valeur et redémarrer Nginx.
 docker exec -it ct-mysql-1 mysql -u strapi_ct_user -p -e \
   "DELETE FROM strapi_ct.articles; DELETE FROM strapi_ct.rubrics;"
 # Puis relancer le seed
-docker exec -it ct-strapi-ct-1 npm run seed:ct
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:ct
 ```
 
 ## 21.7 Token API invalide (401 Unauthorized)
 
 1. Se connecter à l'admin Strapi : `https://srv1603650.hstgr.cloud:1338/admin`
 2. Settings → API Tokens
-3. Vérifier que le token `front-ct-production` existe et est actif
+3. Vérifier que le token `next-journal-numerique-production` existe et est actif
 4. Si nécessaire, le régénérer et mettre à jour `/opt/ct/.env`
-5. Redémarrer nextjs-ct : `docker compose restart nextjs-ct`
+5. Redémarrer next-journal-numerique : `docker compose restart next-journal-numerique`
 
 ---
 

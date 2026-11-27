@@ -1,5 +1,5 @@
 const fs = require('fs');
-const f = 'c:/app/cameroun tribune/ct/front-ct/src-pages/Article.tsx';
+const f = 'c:/app/cameroun tribune/ct/next-journal-numerique/src-pages/Article.tsx';
 const raw = fs.readFileSync(f);
 
 // Detect BOM

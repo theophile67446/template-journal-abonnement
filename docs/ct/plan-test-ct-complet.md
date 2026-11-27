@@ -1,9 +1,9 @@
 # Plan de test complet — Plateforme Cameroon Tribune (CT)
 
-**Périmètre :** `front-ct` (site public `:444`) + `custom-back-ct` (admin éditorial) + intégrations Strapi CT / SSO abonnement.
+**Périmètre :** `next-journal-numerique` (site public `:444`) + `react-dashboard-journal-numerique` (admin éditorial) + intégrations Strapi CT / SSO abonnement.
 
 **Environnements :**
-| Env | Front CT | Admin custom | Strapi CT |
+| Env | next-journal-numerique | Admin custom | Strapi CT |
 |-----|----------|--------------|-----------|
 | Prod VPS | `https://srv1603650.hstgr.cloud:444` | (port configuré nginx) | `:1338` |
 | Local | `http://localhost:3000` | `http://localhost:3002` (ou port dédié) | `http://localhost:1338` |
@@ -14,7 +14,7 @@
 
 ## 1. Authentification & session
 
-### 1.1 custom-back-ct (admin éditorial)
+### 1.1 react-dashboard-journal-numerique (admin éditorial)
 
 | ID | Scénario | Étapes | Résultat attendu | Statut |
 |----|----------|--------|------------------|--------|
@@ -28,7 +28,7 @@
 | AUTH-C08 | Accès `/admin` sans session | URL directe | Redirect `/connexion` | ☐ |
 | AUTH-C09 | Polling session client | Rester sur admin 5+ min | `GET /api/auth/session` OK en arrière-plan | ☐ |
 
-### 1.2 front-ct (abonné / SSO)
+### 1.2 next-journal-numerique (abonné / SSO)
 
 | ID | Scénario | Étapes | Résultat attendu | Statut |
 |----|----------|--------|------------------|--------|
@@ -41,7 +41,7 @@
 
 ---
 
-## 2. custom-back-ct — Modules admin
+## 2. react-dashboard-journal-numerique — Modules admin
 
 Pour chaque module : **Lister · Créer · Modifier · Supprimer/Publier · Recherche/filtre** (selon applicable).
 
@@ -104,7 +104,7 @@ Pour chaque module : **Lister · Créer · Modifier · Supprimer/Publier · Rech
 
 ### 2.7 Actualité chaude / Breaking News (CT-DOC-BREAKING-001)
 
-> **Référence détaillée :** `front-ct/documentation/breaking-news-test-report.md` · `custom-back-ct/documentation/breaking-news-field-mapping.md` (API publique §11)  
+> **Référence détaillée :** `next-journal-numerique/documentation/breaking-news-test-report.md` · `react-dashboard-journal-numerique/documentation/breaking-news-field-mapping.md` (API publique §11)  
 > **Gate déploiement :** échec **bloquant** si `BN-01` à `BN-06` KO. Le ticker défilant (`animate-ticker`) ne doit jamais disparaître en prod.
 
 **Environnements & flags :**
@@ -116,7 +116,7 @@ Pour chaque module : **Lister · Créer · Modifier · Supprimer/Publier · Rech
 | `BREAKING_WEBSOCKET_ENABLED` / `NEXT_PUBLIC_*` | back + front | SSE `/api/breaking-news/stream` + refetch ticker |
 | `BREAKING_LIFECYCLE_CRON_ENABLED` | back | Expiration auto `active → expired` |
 
-#### 2.7.1 Ticker public (front-ct — bloquant)
+#### 2.7.1 Ticker public (next-journal-numerique — bloquant)
 
 | ID | Scénario | Étapes | Résultat attendu | Statut |
 |----|----------|--------|------------------|--------|
@@ -131,7 +131,7 @@ Pour chaque module : **Lister · Créer · Modifier · Supprimer/Publier · Rech
 | BN-09 | Expiration automatique | Alerte active avec `expiresAt` passé + cron lifecycle | Disparition du ticker sans action manuelle | ☐ |
 | BN-10 | Flag v2 OFF — legacy | `NEXT_PUBLIC_BREAKING_NEWS_V2_ENABLED=false` | `GET /breaking-news-items?isActive=true` ; ticker inchangé visuellement | ☐ |
 
-#### 2.7.2 Admin hub (custom-back-ct)
+#### 2.7.2 Admin hub (react-dashboard-journal-numerique)
 
 | ID | Scénario | Étapes | Résultat attendu | Statut |
 |----|----------|--------|------------------|--------|
@@ -143,7 +143,7 @@ Pour chaque module : **Lister · Créer · Modifier · Supprimer/Publier · Rech
 | BN-16 | Archiver + redirect legacy | Archiver une alerte ; ouvrir `/admin/breaking-news` | Retirée du ticker ; redirect 308 → `/admin/actualite-chaude/breaking-news` | ☐ |
 | BN-17 | Menu Actualité chaude | Sidebar « Actualité chaude » → Breaking News | Hub accessible, badge compteur alertes actives si applicable | ☐ |
 
-#### 2.7.3 Canaux additionnels & temps réel (front-ct v2)
+#### 2.7.3 Canaux additionnels & temps réel (next-journal-numerique v2)
 
 | ID | Scénario | Étapes | Résultat attendu | Statut |
 |----|----------|--------|------------------|--------|
@@ -157,19 +157,19 @@ Pour chaque module : **Lister · Créer · Modifier · Supprimer/Publier · Rech
 | ID | Scénario | Étapes | Résultat attendu | Statut |
 |----|----------|--------|------------------|--------|
 | BN-22 | API publique v2 | `GET /api/breaking-news/active?channel=ticker` | 200, payload legacy + v2 (`text`, `ctaUrl`, `priority`) | ☐ |
-| BN-23 | Smoke script ticker | `node front-ct/scripts/ticker-smoke-test.mjs` | Exit 0, ≥1 breaking actif, tri priorité logué | ☐ |
+| BN-23 | Smoke script ticker | `node next-journal-numerique/scripts/ticker-smoke-test.mjs` | Exit 0, ≥1 breaking actif, tri priorité logué | ☐ |
 | BN-24 | E2E admin → front | Créer breaking actif admin → `:444` sans refresh manuel | Texte visible dans ticker (SSE ou refresh page) | ☐ |
 
 **Script smoke ticker :**
 
 ```bash
-cd ct/front-ct
+cd ct/next-journal-numerique
 NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 node scripts/ticker-smoke-test.mjs
 ```
 
 ---
 
-## 3. front-ct — Pages & parcours public
+## 3. next-journal-numerique — Pages & parcours public
 
 ### 3.1 Accueil & navigation
 
@@ -211,7 +211,7 @@ NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 node scripts/ticker-s
 | Multimédia | `/multimedia` | ☐ |
 | Rubrique générique | `/rubrique` | ☐ |
 
-### 3.4 Kiosque & abonnement (front CT)
+### 3.4 Kiosque & abonnement (next-journal-numerique)
 
 | ID | Route | Tests | Statut |
 |----|-------|-------|--------|
@@ -245,7 +245,7 @@ NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 node scripts/ticker-s
 | `/sitemap` | ☐ |
 | `/accueil-2` (variante) | ☐ |
 
-### 3.7 API front-ct
+### 3.7 API next-journal-numerique
 
 | ID | Route | Test | Statut |
 |----|-------|------|--------|
@@ -256,7 +256,7 @@ NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 node scripts/ticker-s
 
 ---
 
-## 4. Intégration custom-back-ct → front-ct (E2E contenu)
+## 4. Intégration react-dashboard-journal-numerique → next-journal-numerique (E2E contenu)
 
 | ID | Scénario | Statut |
 |----|----------|--------|

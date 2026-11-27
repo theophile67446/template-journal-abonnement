@@ -1,7 +1,7 @@
 # Prompts — Landing SOPECAM « Abonnement Cameroon Tribune »
 
 > **Fichier** : `ct/documentation/prompts-landing-sopecam-abonnement.md`  
-> **Objectif** : landing **belle et fidèle** au document SOPECAM sur **front-ct** (`/promote`), **orientée conversion** (clic → souscription), collecte de demandes, persistance **back-abonnement**, emails via **mailer Strapi**, admin **abonnement**.  
+> **Objectif** : landing **belle et fidèle** au document SOPECAM sur **next-journal-numerique** (`/promote`), **orientée conversion** (clic → souscription), collecte de demandes, persistance **strapi-abonnement-numerique**, emails via **mailer Strapi**, admin **abonnement**.  
 > **Règle d'usage** : exécuter **un seul prompt à la fois**. Ne passer au suivant qu'après validation du livrable.
 
 ---
@@ -12,7 +12,7 @@
 |---|---|
 | **Un prompt = une micro-tâche** | Ne pas fusionner deux prompts |
 | **Lire avant d'agir** | Chaque prompt liste les fichiers à lire obligatoirement |
-| **Ne pas inventer** | Emails **uniquement** via `back-abonnement/src/utils/mailer.ts` — jamais de SMTP côté front-ct ou abonnement |
+| **Ne pas inventer** | Emails **uniquement** via `strapi-abonnement-numerique/src/utils/mailer.ts` — jamais de SMTP côté next-journal-numerique ou abonnement |
 | **Page orpheline** | `/promote` accessible **par URL directe uniquement** — aucun lien depuis Home, Header, Footer, sitemap |
 | **Minimiser le scope** | Pas de paiement en ligne, pas de création auto d'abonné — demande manuelle uniquement |
 | **Valider** | Chaque prompt a une checklist à cocher avant de continuer |
@@ -71,8 +71,8 @@ RÔLE → CONTEXTE → RÉFÉRENCES → TÂCHE → CONTRAINTES → LIVRABLE → 
 
 | Alias | Chemin | Rôle |
 |---|---|---|
-| **front-ct** | `ct/front-ct/` | Landing publique, formulaire, proxy API |
-| **back-abonnement** | `back-abonnement/` | Strapi — entité demandes, route submit, **envoi emails (mailer)** |
+| **next-journal-numerique** | `ct/next-journal-numerique/` | Landing publique, formulaire, proxy API |
+| **strapi-abonnement-numerique** | `strapi-abonnement-numerique/` | Strapi — entité demandes, route submit, **envoi emails (mailer)** |
 | **abonnement** | `abonnement/` | Admin Next.js — liste et traitement manuel (pas d'envoi mail) |
 
 ### URL & visibilité (figé)
@@ -80,7 +80,7 @@ RÔLE → CONTEXTE → RÉFÉRENCES → TÂCHE → CONTRAINTES → LIVRABLE → 
 | Surface | URL |
 |---|---|
 | Landing publique | `https://…:444/promote` |
-| API collecte | `POST /api/promote/subscription-lead` (front-ct) → `POST /api/subscription-leads/submit` (back-abonnement) |
+| API collecte | `POST /api/promote/subscription-lead` (next-journal-numerique) → `POST /api/subscription-leads/submit` (strapi-abonnement-numerique) |
 | Admin demandes | `https://…/admin/demandes-sopecam` (app abonnement) |
 
 **Règle d'isolation `/promote`** :
@@ -90,14 +90,14 @@ RÔLE → CONTEXTE → RÉFÉRENCES → TÂCHE → CONTRAINTES → LIVRABLE → 
 - Accès uniquement via URL partagée (QR code, email commercial, réseaux sociaux, etc.)
 - La page n'utilise **pas** le layout racine avec Header/Footer si celui-ci les injecte — layout dédié `app/promote/layout.tsx`
 
-### Système email — back-abonnement (source de vérité)
+### Système email — strapi-abonnement-numerique (source de vérité)
 
 > **Tous les emails** (notification interne + accusé client) passent par le service mailer Strapi.  
-> **Interdit** : envoyer depuis front-ct, depuis l'app abonnement, ou via `fetch('/api/email/...')` depuis le navigateur.
+> **Interdit** : envoyer depuis next-journal-numerique, depuis l'app abonnement, ou via `fetch('/api/email/...')` depuis le navigateur.
 
 | Élément | Chemin | Rôle |
 |---|---|---|
-| **Mailer principal** | `back-abonnement/src/utils/mailer.ts` | `sendTransactionalEmail`, `dispatchEmail`, layout HTML CT |
+| **Mailer principal** | `strapi-abonnement-numerique/src/utils/mailer.ts` | `sendTransactionalEmail`, `dispatchEmail`, layout HTML CT |
 | **Config provider** | `getMailConfig()` dans `mailer.ts` | Lit `platform-setting` (DB) puis fallback `.env` |
 | **Providers supportés** | gmail (SMTP), mailersend, resend | Choix via `platform-setting.mailProvider` |
 | **Variables env** | `SMTP_EMAIL`, `SMTP_PASSWORD`, `MAILERSEND_*`, `RESEND_*` | Voir `platform-setting` schema |
@@ -119,21 +119,21 @@ await sendTransactionalEmail({
 });
 ```
 
-**Fichier dédié à créer** : `back-abonnement/src/api/subscription-lead/services/subscription-lead-email.ts`
+**Fichier dédié à créer** : `strapi-abonnement-numerique/src/api/subscription-lead/services/subscription-lead-email.ts`
 - `sendAdminLeadNotification(lead)` → `mimb.nout@gmail.com`
 - `sendLeadAcknowledgment(lead)` → email du demandeur
 - Appelé depuis `subscription-lead` service **après** persistance BD
 - Erreurs : `strapi.log.warn` — **ne pas annuler** le lead (pattern `organization-invite`)
 
 **Références d'implémentation existantes** (lire avant PROMPT 1.3) :
-- `back-abonnement/src/api/organization-invite/services/organization-invite.ts` (l.248)
-- `back-abonnement/src/api/auth/controllers/auth.ts` (l.625)
-- `back-abonnement/config/cron-tasks.ts` (notifications batch)
-- `back-abonnement/src/utils/notification-service.ts`
+- `strapi-abonnement-numerique/src/api/organization-invite/services/organization-invite.ts` (l.248)
+- `strapi-abonnement-numerique/src/api/auth/controllers/auth.ts` (l.625)
+- `strapi-abonnement-numerique/config/cron-tasks.ts` (notifications batch)
+- `strapi-abonnement-numerique/src/utils/notification-service.ts`
 
 **Non utilisé pour cette feature** :
 - `abonnement/lib/welcome-email.ts` — proxy HTTP client → réservé à l'app abonnement connectée
-- `back-abonnement/src/api/email/controllers/email.ts` — routes HTTP `/email/welcome`, `/email/subscriber-notification` ; ne pas appeler depuis la landing
+- `strapi-abonnement-numerique/src/api/email/controllers/email.ts` — routes HTTP `/email/welcome`, `/email/subscriber-notification` ; ne pas appeler depuis la landing
 
 **Test email en dev/prod** : route existante `POST /api/email-tester/test` (admin) ou paramètres plateforme dans abonnement admin.
 
@@ -160,14 +160,14 @@ await sendTransactionalEmail({
 Tu es un architecte produit / lead dev. Tu produis un CDC concis et actionnable.
 
 **CONTEXTE**  
-Avant toute implémentation, formaliser le périmètre : page **orpheline** `/promote` (URL seule), sans en-tête site CT, logo CT, parcours produit → formulaire, persistance, emails via mailer back-abonnement, admin.
+Avant toute implémentation, formaliser le périmètre : page **orpheline** `/promote` (URL seule), sans en-tête site CT, logo CT, parcours produit → formulaire, persistance, emails via mailer strapi-abonnement-numerique, admin.
 
 **RÉFÉRENCES (lire obligatoirement)**
 - Ce fichier (contenu métier + § système email + § isolation `/promote`)
-- `ct/front-ct/app/welcome/page.tsx` (landing existante **avec** Header — **ne pas** réutiliser ce pattern)
-- `ct/front-ct/components/Header.tsx`, `Footer.tsx` (vérifier qu'aucun lien `/promote` n'y sera ajouté)
-- `back-abonnement/src/utils/mailer.ts` — **`sendTransactionalEmail`**
-- `back-abonnement/src/api/organization-invite/services/organization-invite.ts` (pattern email post-action)
+- `ct/next-journal-numerique/app/welcome/page.tsx` (landing existante **avec** Header — **ne pas** réutiliser ce pattern)
+- `ct/next-journal-numerique/components/Header.tsx`, `Footer.tsx` (vérifier qu'aucun lien `/promote` n'y sera ajouté)
+- `strapi-abonnement-numerique/src/utils/mailer.ts` — **`sendTransactionalEmail`**
+- `strapi-abonnement-numerique/src/api/organization-invite/services/organization-invite.ts` (pattern email post-action)
 - `abonnement/app/admin/` (structure admin)
 
 **TÂCHE**  
@@ -180,7 +180,7 @@ Créer `ct/documentation/cahier-charges-landing-sopecam.md` contenant :
 5. **Politique page orpheline** : grep de non-régression
 6. **Modèle de données** `subscription-lead`
 7. **Catalogue produits** et règles CTA par catégorie
-8. **Emails** via mailer back-abonnement
+8. **Emails** via mailer strapi-abonnement-numerique
 9. **Sécurité** + **`noindex`**
 10. **Checklist recette** incluant critères **contenu exact** et **conversion UX**
 
@@ -200,22 +200,22 @@ Créer `ct/documentation/cahier-charges-landing-sopecam.md` contenant :
 
 ---
 
-### PROMPT 0.2 — Auditer mailer back-abonnement, proxy API et admin
+### PROMPT 0.2 — Auditer mailer strapi-abonnement-numerique, proxy API et admin
 
 **RÔLE**  
 Développeur senior — audit lecture seule.
 
 **CONTEXTE**  
-Documenter comment brancher la collecte et l'envoi d'emails **exclusivement** via le mailer Strapi intégré à back-abonnement.
+Documenter comment brancher la collecte et l'envoi d'emails **exclusivement** via le mailer Strapi intégré à strapi-abonnement-numerique.
 
 **RÉFÉRENCES (lire obligatoirement)**
-- `back-abonnement/src/utils/mailer.ts` — **`sendTransactionalEmail`**, `getMailConfig`, `dispatchEmail`, layout HTML
-- `back-abonnement/src/api/organization-invite/services/organization-invite.ts` — appel direct mailer après action métier
-- `back-abonnement/src/api/auth/controllers/auth.ts` — OTP email
-- `back-abonnement/src/api/platform-setting/content-types/platform-setting/schema.json` — champs SMTP / MailerSend / Resend
-- `ct/front-ct/lib/strapi.ts` — `fetchAbonnementAPI`
+- `strapi-abonnement-numerique/src/utils/mailer.ts` — **`sendTransactionalEmail`**, `getMailConfig`, `dispatchEmail`, layout HTML
+- `strapi-abonnement-numerique/src/api/organization-invite/services/organization-invite.ts` — appel direct mailer après action métier
+- `strapi-abonnement-numerique/src/api/auth/controllers/auth.ts` — OTP email
+- `strapi-abonnement-numerique/src/api/platform-setting/content-types/platform-setting/schema.json` — champs SMTP / MailerSend / Resend
+- `ct/next-journal-numerique/lib/strapi.ts` — `fetchAbonnementAPI`
 - `abonnement/components/AdminSidebar.tsx`
-- `ct/front-ct/app/layout.tsx` — vérifier si Header/Footer sont globaux
+- `ct/next-journal-numerique/app/layout.tsx` — vérifier si Header/Footer sont globaux
 
 **TÂCHE**  
 Produire `ct/documentation/sopecam-landing-audit-baseline.md` :
@@ -223,10 +223,10 @@ Produire `ct/documentation/sopecam-landing-audit-baseline.md` :
 1. **Mailer** : signature `sendTransactionalEmail`, providers, config DB vs `.env`, gestion erreurs
 2. **Pattern recommandé** : service `subscription-lead-email.ts` importe mailer — **pas** d'appel HTTP interne à `/api/email/subscriber-notification`
 3. Entité « lead » : existe ou à créer
-4. Proxy front-ct → back-abonnement (route API Next server-side)
+4. Proxy next-journal-numerique → strapi-abonnement-numerique (route API Next server-side)
 5. Pattern admin liste (ex. `abonnements/page.tsx`)
-6. **Isolation `/promote`** : fichiers front-ct où un lien serait interdit ; layout à utiliser
-7. Variables `.env` : front-ct (`ABONNEMENT_API_URL`), back-abonnement (SMTP déjà configuré pour abonnement)
+6. **Isolation `/promote`** : fichiers next-journal-numerique où un lien serait interdit ; layout à utiliser
+7. Variables `.env` : next-journal-numerique (`ABONNEMENT_API_URL`), strapi-abonnement-numerique (SMTP déjà configuré pour abonnement)
 
 **LIVRABLE**  
 `ct/documentation/sopecam-landing-audit-baseline.md`
@@ -239,7 +239,7 @@ Produire `ct/documentation/sopecam-landing-audit-baseline.md` :
 
 ---
 
-## Phase 1 — Données & backend (back-abonnement)
+## Phase 1 — Données & backend (strapi-abonnement-numerique)
 
 ### PROMPT 1.1 — Créer l'entité Strapi `subscription-lead`
 
@@ -251,7 +251,7 @@ Persister chaque demande de souscription / devis dans la BD abonnement.
 
 **RÉFÉRENCES**
 - `ct/documentation/cahier-charges-landing-sopecam.md` § modèle de données
-- `back-abonnement/src/api/renewal-intent/content-types/renewal-intent/schema.json` (référence enum / statuts)
+- `strapi-abonnement-numerique/src/api/renewal-intent/content-types/renewal-intent/schema.json` (référence enum / statuts)
 - Conventions UID : `api::subscription-lead.subscription-lead`
 
 **TÂCHE**  
@@ -297,11 +297,11 @@ Schema + registration Strapi ; build `npm run build` OK.
 Développeur Strapi — API custom.
 
 **CONTEXTE**  
-Point d'entrée unique pour la landing front-ct. Validation stricte, insertion, déclenchement emails (prompt suivant).
+Point d'entrée unique pour la landing next-journal-numerique. Validation stricte, insertion, déclenchement emails (prompt suivant).
 
 **RÉFÉRENCES**
-- `back-abonnement/src/api/email/controllers/email.ts` (validation body)
-- `back-abonnement/src/api/signup-otp/` ou routes custom similaires (pattern auth: false)
+- `strapi-abonnement-numerique/src/api/email/controllers/email.ts` (validation body)
+- `strapi-abonnement-numerique/src/api/signup-otp/` ou routes custom similaires (pattern auth: false)
 - CDC § sécurité
 
 **TÂCHE**  
@@ -345,7 +345,7 @@ Route testable via curl/Postman.
 
 ---
 
-### PROMPT 1.3 — Service email via mailer back-abonnement
+### PROMPT 1.3 — Service email via mailer strapi-abonnement-numerique
 
 **RÔLE**  
 Développeur Strapi — intégration mailer **native** (pas de route HTTP email intermédiaire).
@@ -355,23 +355,23 @@ Développeur Strapi — intégration mailer **native** (pas de route HTTP email 
 1. Email à **`mimb.nout@gmail.com`** (hardcodé v1)
 2. Accusé de réception à l'email du demandeur
 
-Les deux emails utilisent **`sendTransactionalEmail`** de `back-abonnement/src/utils/mailer.ts` — même layout HTML que les mails abonnement existants (header vert CT, footer SOPECAM).
+Les deux emails utilisent **`sendTransactionalEmail`** de `strapi-abonnement-numerique/src/utils/mailer.ts` — même layout HTML que les mails abonnement existants (header vert CT, footer SOPECAM).
 
 **RÉFÉRENCES**
-- § **Système email — back-abonnement** (ce fichier)
-- `back-abonnement/src/utils/mailer.ts` — `sendTransactionalEmail`
-- `back-abonnement/src/api/organization-invite/services/organization-invite.ts` — try/catch + log warn sans rollback
+- § **Système email — strapi-abonnement-numerique** (ce fichier)
+- `strapi-abonnement-numerique/src/utils/mailer.ts` — `sendTransactionalEmail`
+- `strapi-abonnement-numerique/src/api/organization-invite/services/organization-invite.ts` — try/catch + log warn sans rollback
 - Annexe B (brouillon accusé client)
 
 **TÂCHE**  
-1. Créer `back-abonnement/src/config/sopecam-leads.ts` :
+1. Créer `strapi-abonnement-numerique/src/config/sopecam-leads.ts` :
 ```ts
 export const SOPECAM_LEAD_NOTIFY_EMAIL = 'mimb.nout@gmail.com';
 export const ABONNEMENT_ADMIN_LEADS_URL =
   process.env.ABONNEMENT_ADMIN_URL?.replace(/\/$/, '') + '/admin/demandes-sopecam'
   || 'https://srv1603650.hstgr.cloud/admin/demandes-sopecam';
 ```
-2. Créer `back-abonnement/src/api/subscription-lead/services/subscription-lead-email.ts` :
+2. Créer `strapi-abonnement-numerique/src/api/subscription-lead/services/subscription-lead-email.ts` :
    - `export async function notifyLeadEmails(strapi, lead: SubscriptionLeadRecord): Promise<void>`
    - Import : `import { sendTransactionalEmail } from '../../../utils/mailer';`
    - **Email admin** — `to: SOPECAM_LEAD_NOTIFY_EMAIL`, sujet `[Promote] Nouvelle demande — {productLabel}`, body récap (nom, email, tel, produit, prix, date, référence documentId), CTA optionnel vers admin
@@ -380,7 +380,7 @@ export const ABONNEMENT_ADMIN_LEADS_URL =
 4. Échec email : `strapi.log.warn('[subscription-lead] email failed: …')` — **ne pas** supprimer le lead ni retourner 500 au client si seul l'email échoue (lead prioritaire ; le client voit quand même succès)
 
 **CONTRAINTES**  
-- **Interdit** : `fetch` vers `/api/email/subscriber-notification`, nodemailer direct hors mailer, envoi depuis front-ct ou abonnement
+- **Interdit** : `fetch` vers `/api/email/subscriber-notification`, nodemailer direct hors mailer, envoi depuis next-journal-numerique ou abonnement
 - Hardcoder `mimb.nout@gmail.com` uniquement dans `sopecam-leads.ts`
 - Réutiliser le gabarit `sendTransactionalEmail` — pas de HTML custom parallèle
 
@@ -406,10 +406,10 @@ Empêcher l'injection de productCode arbitraires ; single source of truth align�
 
 **RÉFÉRENCES**
 - Contenu métier § grilles tarifaires (ce document, Annexe A)
-- `back-abonnement/src/api/subscription-lead/services/subscription-lead.ts`
+- `strapi-abonnement-numerique/src/api/subscription-lead/services/subscription-lead.ts`
 
 **TÂCHE**  
-Créer `back-abonnement/src/config/sopecam-product-catalog.ts` exportant un tableau :
+Créer `strapi-abonnement-numerique/src/config/sopecam-product-catalog.ts` exportant un tableau :
 
 ```ts
 export type SopecamProduct = {
@@ -439,12 +439,12 @@ Catalogue complet + tests unitaires légers (`findSopecamProduct`).
 
 ---
 
-## Phase 2 — Contenu & structure front-ct
+## Phase 2 — Contenu & structure next-journal-numerique
 
 ### PROMPT 2.1 — Fichier de contenu statique SOPECAM
 
 **RÔLE**  
-Développeur front-ct.
+Développeur next-journal-numerique.
 
 **CONTEXTE**  
 Externaliser tout le texte et les tableaux pour une page maintenable.
@@ -452,10 +452,10 @@ Externaliser tout le texte et les tableaux pour une page maintenable.
 **RÉFÉRENCES**
 - Annexe A (contenu intégral)
 - Description mise en forme HTML/CSS fournie par le client
-- `ct/front-ct/lib/landing/landing-content.ts` (pattern data séparée)
+- `ct/next-journal-numerique/lib/landing/landing-content.ts` (pattern data séparée)
 
 **TÂCHE**  
-Créer `ct/front-ct/lib/sopecam-offer/content.ts` exportant :
+Créer `ct/next-journal-numerique/lib/sopecam-offer/content.ts` exportant :
 
 ```ts
 export const SOPECAM_PRESENTATION = { title, paragraphs, ... };
@@ -500,7 +500,7 @@ Page autonome `/promote` : pas de Header/Footer CT. Dès l'arrivée, l'utilisate
 
 **RÉFÉRENCES**
 - § **Double contrainte** (ce fichier)
-- `ct/front-ct/app/layout.tsx`
+- `ct/next-journal-numerique/app/layout.tsx`
 - Logo CT, charte vert `#066833`
 
 **TÂCHE**  
@@ -530,7 +530,7 @@ Page autonome `/promote` : pas de Header/Footer CT. Dès l'arrivée, l'utilisate
 ### PROMPT 2.3 — Sections statiques : contenu exact + mise en forme conversion
 
 **RÔLE**  
-Développeur front-ct / intégrateur — **document officiel rendu cliquable**.
+Développeur next-journal-numerique / intégrateur — **document officiel rendu cliquable**.
 
 **CONTEXTE**  
 Reproduire **exactement** la structure et le style du document client (Annexe D), **tout en intégrant des CTA** sur chaque offre tarifaire. La section **Tarifaire abonnement numérique** est la zone de conversion n°1.
@@ -539,11 +539,11 @@ Reproduire **exactement** la structure et le style du document client (Annexe D)
 - Annexe D — description technique mise en forme (h1/h2, tableaux, stats grid, contact)
 - Annexe A — contenu intégral
 - § Double contrainte — patterns CTA
-- `ct/front-ct/lib/sopecam-offer/content.ts`
+- `ct/next-journal-numerique/lib/sopecam-offer/content.ts`
 - Charte : vert `#066833` / `#0A8A43`, anthracite `#1D2939`, gris `#667085`
 
 **TÂCHE**  
-Créer `ct/front-ct/components/sopecam-offer/` :
+Créer `ct/next-journal-numerique/components/sopecam-offer/` :
 
 | Composant | Rôle |
 |---|---|
@@ -595,13 +595,13 @@ Page complète, belle, contenu exact, CTA visibles sur toutes les lignes produit
 ### PROMPT 2.4 — Vérifier l'isolation URL `/promote` (non-régression)
 
 **RÔLE**  
-Développeur front-ct — contrôle qualité.
+Développeur next-journal-numerique — contrôle qualité.
 
 **CONTEXTE**  
 La page doit rester accessible **uniquement par URL directe**. Aucune découverte via navigation interne.
 
 **TÂCHE**  
-1. Exécuter grep sur `ct/front-ct` :
+1. Exécuter grep sur `ct/next-journal-numerique` :
    - `href="/promote"`, `href='/promote'`, `` `/promote` ``, `router.push("/promote")`
    - Exclure `app/promote/**` et la doc
 2. Vérifier absence de `/promote` dans :
@@ -622,12 +622,12 @@ La page doit rester accessible **uniquement par URL directe**. Aucune découvert
 
 ---
 
-## Phase 3 — Sélection produit & formulaire (front-ct)
+## Phase 3 — Sélection produit & formulaire (next-journal-numerique)
 
 ### PROMPT 3.1 — Parcours clic → souscription (sélection produit)
 
 **RÔLE**  
-Développeur front-ct UX — **optimiser le tunnel conversion**.
+Développeur next-journal-numerique UX — **optimiser le tunnel conversion**.
 
 **CONTEXTE**  
 Objectif : en **1 clic** sur « Souscrire » / « Demander cette offre », l'utilisateur passe à l'étape formulaire sans friction.
@@ -670,7 +670,7 @@ Objectif : en **1 clic** sur « Souscrire » / « Demander cette offre », l'uti
 ### PROMPT 3.2 — Formulaire conversion (nom, email, téléphone)
 
 **RÔLE**  
-Développeur front-ct — formulaire **court, rassurant, orienté envoi**.
+Développeur next-journal-numerique — formulaire **court, rassurant, orienté envoi**.
 
 **CONTEXTE**  
 Dernière étape du tunnel. Minimiser les champs, maximiser la clarté et le taux de complétion.
@@ -712,7 +712,7 @@ Créer `PromoteLeadForm.tsx` dans modal (`PromoteLeadModal`) :
 
 ---
 
-### PROMPT 3.3 — Route API front-ct + branchement submit
+### PROMPT 3.3 — Route API next-journal-numerique + branchement submit
 
 **RÔLE**  
 Développeur fullstack.
@@ -721,12 +721,12 @@ Développeur fullstack.
 Le navigateur ne appelle pas Strapi directement ; proxy server-side avec token si nécessaire.
 
 **RÉFÉRENCES**
-- `ct/front-ct/lib/strapi.ts` — `fetchAbonnementAPI`
-- `back-abonnement` route `POST /api/subscription-leads/submit`
-- `abonnement/app/api/strapi/[...path]/route.ts` (alternative — **préférer route dédiée front-ct**)
+- `ct/next-journal-numerique/lib/strapi.ts` — `fetchAbonnementAPI`
+- `strapi-abonnement-numerique` route `POST /api/subscription-leads/submit`
+- `abonnement/app/api/strapi/[...path]/route.ts` (alternative — **préférer route dédiée next-journal-numerique**)
 
 **TÂCHE**  
-1. Créer `ct/front-ct/app/api/promote/subscription-lead/route.ts` :
+1. Créer `ct/next-journal-numerique/app/api/promote/subscription-lead/route.ts` :
    - POST only
    - Valide body (zod)
    - Forward vers `${ABONNEMENT_API_URL}/api/subscription-leads/submit`
@@ -746,7 +746,7 @@ Parcours complet front → Strapi → BD.
 
 **VALIDATION**
 - [ ] Demande visible dans Strapi admin
-- [ ] Emails partent via mailer back-abonnement (prompt 1.3)
+- [ ] Emails partent via mailer strapi-abonnement-numerique (prompt 1.3)
 - [ ] Erreurs API affichées proprement
 
 ---
@@ -754,7 +754,7 @@ Parcours complet front → Strapi → BD.
 ### PROMPT 3.4 — Finitions conversion & revue visuelle
 
 **RÔLE**  
-Développeur front-ct + revue UX — **beauté + clarté action**.
+Développeur next-journal-numerique + revue UX — **beauté + clarté action**.
 
 **CONTEXTE**  
 Dernière passe avant recette : la page doit être **belle**, fidèle au document, et **évidente** pour souscrire.
@@ -800,7 +800,7 @@ L'admin abonnement consomme Strapi via proxy existant.
 - Permissions Strapi : token admin read/update sur `subscription-lead`
 
 **TÂCHE**  
-**back-abonnement** :
+**strapi-abonnement-numerique** :
 - Route admin optionnelle `GET /subscription-leads` (pagination, filtre status) — **auth token Strapi admin uniquement**
 - Route `PATCH /subscription-leads/:documentId/status` — body `{ status, adminNotes? }`
 
@@ -880,7 +880,7 @@ Créer `abonnement/app/admin/demandes-sopecam/[documentId]/page.tsx` :
 ### PROMPT 5.1 — Metadata, noindex, performance, accessibilité
 
 **RÔLE**  
-Développeur front-ct.
+Développeur next-journal-numerique.
 
 **TÂCHE**  
 1. `metadata.robots` : `{ index: false, follow: false }` — page volontairement non référencée
@@ -891,7 +891,7 @@ Développeur front-ct.
 6. Re-grep isolation `/promote` (prompt 2.4)
 
 **VALIDATION**
-- [ ] `npm run build` front-ct OK
+- [ ] `npm run build` next-journal-numerique OK
 - [ ] Pas de régression ESLint
 
 ---
@@ -917,7 +917,7 @@ Créer `ct/documentation/sopecam-landing-test-report.md` :
 | SL-06 | Parcours complet ≤ 3 clics jusqu'à envoi |
 | SL-07 | Validation champs obligatoires |
 | SL-08 | Soumission OK → lead en BD |
-| SL-09 | Email admin `mimb.nout@gmail.com` (mailer back-abonnement) |
+| SL-09 | Email admin `mimb.nout@gmail.com` (mailer strapi-abonnement-numerique) |
 | SL-10 | Accusé client (format `sendTransactionalEmail`) |
 | SL-11 | Sticky bar mobile si produit sélectionné |
 | SL-12 | Admin liste + changement statut |
@@ -937,12 +937,12 @@ DevOps.
 
 **TÂCHE**  
 Mettre à jour :
-- `ct/front-ct/.env.example` — commentaire route sopecam (aucun flag requis si toujours actif)
-- `back-abonnement/.env.example` — `SOPECAM_LEAD_NOTIFY_EMAIL`, `ABONNEMENT_ADMIN_URL` (SMTP déjà documenté — réutiliser config abonnement existante)
-- `ct/DEPLOY.md` — section « Landing Promote `/promote` » (rebuild front-ct + back-abonnement)
+- `ct/next-journal-numerique/.env.example` — commentaire route sopecam (aucun flag requis si toujours actif)
+- `strapi-abonnement-numerique/.env.example` — `SOPECAM_LEAD_NOTIFY_EMAIL`, `ABONNEMENT_ADMIN_URL` (SMTP déjà documenté — réutiliser config abonnement existante)
+- `ct/DEPLOY.md` — section « Landing Promote `/promote` » (rebuild next-journal-numerique + strapi-abonnement-numerique)
 
 VPS :
-- Rebuild `nextjs-ct` et redémarrer `strapi` (back-abonnement)
+- Rebuild `next-journal-numerique` et redémarrer `strapi` (strapi-abonnement-numerique)
 - Vérifier mailer opérationnel : config `platform-setting` ou test via abonnement admin (paramètres email / `POST /api/email-tester/test`)
 
 **VALIDATION**
@@ -1108,7 +1108,7 @@ SOPECAM — Cameroon Tribune
 0.1 → 0.2 → 1.1 → 1.4 → 1.2 → 1.3 → 2.1 → 2.2 → 2.3 → 2.4 → 3.1 → 3.2 → 3.3 → 3.4 → 4.1 → 4.2 → 4.3 → 5.1 → 5.2 → 5.3
 ```
 
-**Critère de done global** : page **`/promote`** belle et **strictement conforme** au document SOPECAM (contenu + style Annexe D) ; parcours **évident pour cliquer et souscrire** (CTA, modal, ≤3 clics) ; emails via mailer back-abonnement ; admin opérationnel ; **aucun lien** depuis la navigation CT.
+**Critère de done global** : page **`/promote`** belle et **strictement conforme** au document SOPECAM (contenu + style Annexe D) ; parcours **évident pour cliquer et souscrire** (CTA, modal, ≤3 clics) ; emails via mailer strapi-abonnement-numerique ; admin opérationnel ; **aucun lien** depuis la navigation CT.
 
 ---
 

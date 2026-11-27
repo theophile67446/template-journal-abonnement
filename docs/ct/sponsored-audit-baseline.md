@@ -9,7 +9,7 @@
 
 ## 1. Champs sponsoring dans `article/schema.json`
 
-**Fichier** : `ct/back-ct/src/api/article/content-types/article/schema.json`
+**Fichier** : `ct/strapi-journal-numerique/src/api/article/content-types/article/schema.json`
 
 | Champ | Type Strapi | Valeur par défaut | Ligne | Notes |
 |-------|-------------|-------------------|-------|-------|
@@ -35,7 +35,7 @@
 
 ## 2. Entité `ad-package` — état réel
 
-**Fichier** : `ct/back-ct/src/api/ad-package/content-types/ad-package/schema.json`  
+**Fichier** : `ct/strapi-journal-numerique/src/api/ad-package/content-types/ad-package/schema.json`  
 **Statut** : ✅ **Existe** — entité déjà en base
 
 ### Champs actuels
@@ -93,7 +93,7 @@
 
 ## 3. Entité `advertiser` — état réel
 
-**Fichier** : `ct/back-ct/src/api/advertiser/content-types/advertiser/schema.json`
+**Fichier** : `ct/strapi-journal-numerique/src/api/advertiser/content-types/advertiser/schema.json`
 
 | Champ | Type | Notes |
 |-------|------|-------|
@@ -121,9 +121,9 @@
 
 ## 4. Usages de `isSponsored` dans le projet
 
-### 4.1 `custom-back-ct` — ArticleForm.tsx
+### 4.1 `react-dashboard-journal-numerique` — ArticleForm.tsx
 
-**Fichier** : `ct/custom-back-ct/components/pages/ArticleForm.tsx`
+**Fichier** : `ct/react-dashboard-journal-numerique/components/pages/ArticleForm.tsx`
 
 | Ligne | Usage | Type |
 |-------|-------|------|
@@ -134,17 +134,17 @@
 
 **Comportement actuel** : switch simple dans la Metabox "Options", sans lien annonceur, sans forfait, sans dates. Validé visuellement identique aux autres switches (isPremium, isBreaking, etc.).
 
-### 4.2 `front-ct` — Composants et pages
+### 4.2 `next-journal-numerique` — Composants et pages
 
 | Fichier | Ligne(s) | Usage |
 |---------|----------|-------|
-| `front-ct/src-pages/Home.tsx` | L.58 | Définition locale `function SponsoredBadge()` |
-| `front-ct/src-pages/Home.tsx` | L.232-235 | `{item.isSponsored && <SponsoredBadge />}` — badge dans la grille homepage |
-| `front-ct/src-pages/Article.tsx` | L.68 | Définition locale `function SponsoredBadge()` (dupliquée) |
-| `front-ct/src-pages/Article.tsx` | L.229 | `{article.isSponsored && <SponsoredBadge size="md" />}` — badge page article |
-| `front-ct/lib/article.ts` | L.70 | `isSponsored: !!item.isSponsored` dans le mapper Strapi → TypeScript |
-| `front-ct/lib/mockArticles.ts` | L.9, L.38, L.65, L.90, L.114, L.138, L.162, L.186, L.210, L.234 | Champ dans l'interface + données de mock (1 article sponsorisé sur 9) |
-| `front-ct/src-pages/Advertising.tsx` | L.62, L.68, L.120, L.175, L.836 | Mentions commerciales "Articles Sponsorisés" — UI vitrine régie (hors scope) |
+| `next-journal-numerique/src-pages/Home.tsx` | L.58 | Définition locale `function SponsoredBadge()` |
+| `next-journal-numerique/src-pages/Home.tsx` | L.232-235 | `{item.isSponsored && <SponsoredBadge />}` — badge dans la grille homepage |
+| `next-journal-numerique/src-pages/Article.tsx` | L.68 | Définition locale `function SponsoredBadge()` (dupliquée) |
+| `next-journal-numerique/src-pages/Article.tsx` | L.229 | `{article.isSponsored && <SponsoredBadge size="md" />}` — badge page article |
+| `next-journal-numerique/lib/article.ts` | L.70 | `isSponsored: !!item.isSponsored` dans le mapper Strapi → TypeScript |
+| `next-journal-numerique/lib/mockArticles.ts` | L.9, L.38, L.65, L.90, L.114, L.138, L.162, L.186, L.210, L.234 | Champ dans l'interface + données de mock (1 article sponsorisé sur 9) |
+| `next-journal-numerique/src-pages/Advertising.tsx` | L.62, L.68, L.120, L.175, L.836 | Mentions commerciales "Articles Sponsorisés" — UI vitrine régie (hors scope) |
 
 **Observations critiques** :
 - `SponsoredBadge` est **dupliqué** dans `Home.tsx` (L.58) et `Article.tsx` (L.68) — à unifier dans `components/SponsoredBadge.tsx` (PROMPT 9.1).
@@ -159,7 +159,7 @@
 |---|-----------|-------------|-------------|-------------------|
 | **E1** | Pas de relation Article ↔ Annonceur | `article.schema.json` n'a aucune relation vers `advertiser` | ❌ **Confirmé absent** | M1 (PROMPT 1.1, 1.3) |
 | **E2** | Pas de modèle de forfait / dates de campagne | `sponsored-campaign` n'existe pas | ❌ **Confirmé absent** | M2 (PROMPT 1.1, 2.1) |
-| **E3** | Pas de job automatique fin de campagne | Aucun cron sponsoring dans `back-ct/src/index.ts` | ❌ **Confirmé absent** | M3 (PROMPT 3.1, 3.2) |
+| **E3** | Pas de job automatique fin de campagne | Aucun cron sponsoring dans `strapi-journal-numerique/src/index.ts` | ❌ **Confirmé absent** | M3 (PROMPT 3.1, 3.2) |
 | **E4** | Pas de tracking événementiel | Aucun `sponsored-analytics-event` | ❌ **Confirmé absent** | M4 (PROMPT 4.1, 4.2) |
 | **E5** | Pas d'agrégats + cache stats | Aucun `sponsored-analytics-daily` | ❌ **Confirmé absent** | M5 (PROMPT 5.1, 5.2) |
 | **E6** | Pas de Dashboard dédié | Aucune page `/admin/articles-sponsorises` | ❌ **Confirmé absent** | M6 (PROMPT 6.1→6.6) |

@@ -107,7 +107,7 @@ export default function AdPlaceholder({
   const height = dimensions[1];
   const placementKey = placement || inferPlacement(format, variant) || "header-leaderboard";
   const { data: reservations } = useActiveReservations();
-  // Only use reservations programmed via custom-back-ct.
+  // Only use reservations programmed via react-dashboard-journal-numerique.
   // Legacy ad-packages (which may contain old/unmanaged creative content like "Port Autonome de Kribi")
   // are no longer used as ad sources to prevent ghost ads from showing.
   // If no active reservation matches the slot, the placeholder "Espace Publicitaire" is shown.

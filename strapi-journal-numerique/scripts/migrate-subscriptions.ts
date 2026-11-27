@@ -70,7 +70,7 @@ async function run() {
   }
   console.log(`[migration-sub] ${allCtSubscribers.length} ct-subscribers trouvés.`);
 
-  // 2. Pour chacun, récupérer les données abonnement depuis back-abonnement
+  // 2. Pour chacun, récupérer les données abonnement depuis strapi-abonnement-numerique
   let created = 0, skipped = 0, errors = 0;
 
   for (let i = 0; i < allCtSubscribers.length; i++) {
@@ -119,7 +119,7 @@ async function run() {
             coversDigital,
             coversPdf,
             endDate: expiry || null,
-            notes: `Migré depuis back-abonnement (abonnementId: ${ctSub.abonnementId})`,
+            notes: `Migré depuis strapi-abonnement-numerique (abonnementId: ${ctSub.abonnementId})`,
           },
         }),
       });

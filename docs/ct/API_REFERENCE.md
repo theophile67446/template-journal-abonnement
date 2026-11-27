@@ -4,7 +4,7 @@
 
 | Environnement | Frontend | Backend | Admin |
 |----------------|----------|---------|-------|
-| **Local dev** | http://localhost:3000 | http://localhost:1337 | http://localhost:3001 (custom-back-ct) |
+| **Local dev** | http://localhost:3000 | http://localhost:1337 | http://localhost:3001 (react-dashboard-journal-numerique) |
 | **Production** | https://srv1603650.hstgr.cloud:444 | https://srv1603650.hstgr.cloud:1338 | https://srv1603650.hstgr.cloud:446 |
 
 ---
@@ -382,10 +382,10 @@ Files: [file]
 Internet
   ↓ HTTPS
 Nginx (reverse proxy)
-  ├─ :444 → nextjs-ct (front-ct)
-  ├─ :445 → admin-ct (old admin)
-  ├─ :446 → custom-back-ct (new admin)
-  └─ :1338 → strapi-ct (back-ct API)
+  ├─ :444 → next-journal-numerique (next-journal-numerique)
+  ├─ :445 → admin-journal-numerique (old admin)
+  ├─ :446 → react-dashboard-journal-numerique (new admin)
+  └─ :1338 → strapi-journal-numerique (strapi-journal-numerique API)
        ↓ HTTP (internal)
     MySQL 8.0
 ```
@@ -440,7 +440,7 @@ const { results, loading, error } = useConsolidatedSearch("cameroon");
 - Strapi sensible à la casse en certains cas
 
 ### Erreur 500 Server Error
-- Vérifier les logs Strapi : `docker logs strapi-ct`
+- Vérifier les logs Strapi : `docker logs strapi-journal-numerique`
 - Vérifier la BDD : `docker logs mysql`
 
 ### Slow requests

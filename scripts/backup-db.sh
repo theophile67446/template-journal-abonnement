@@ -86,7 +86,7 @@ log "Conteneur MySQL    : $MYSQL_CONTAINER"
 log "Conteneur Postgres : $POSTGRES_CONTAINER"
 
 # =============================================================================
-# 1. DUMP MySQL (back-ct)
+# 1. DUMP MySQL (strapi-journal-numerique)
 # =============================================================================
 MYSQL_DUMP_FILE="$TMP_DIR/mysql_${MYSQL_DATABASE}_${TIMESTAMP}.sql.gz"
 
@@ -108,7 +108,7 @@ MYSQL_SIZE=$(du -sh "$MYSQL_DUMP_FILE" | cut -f1)
 log "Dump MySQL terminé : $MYSQL_SIZE"
 
 # =============================================================================
-# 2. DUMP PostgreSQL (back-abonnement)
+# 2. DUMP PostgreSQL (strapi-abonnement-numerique)
 # =============================================================================
 POSTGRES_DUMP_FILE="$TMP_DIR/postgres_${POSTGRES_DB}_${TIMESTAMP}.sql.gz"
 

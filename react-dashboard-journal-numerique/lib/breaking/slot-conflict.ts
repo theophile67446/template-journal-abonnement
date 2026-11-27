@@ -1,5 +1,5 @@
 /**
- * Exclusivité emplacements breaking — miroir back-ct slot-conflict.ts (logique pure).
+ * Exclusivité emplacements breaking — miroir strapi-journal-numerique slot-conflict.ts (logique pure).
  */
 import {
   ALL_DISPLAY_MODES,

@@ -66,7 +66,7 @@ grep -E '^(SESSION_SECRET|SSO_SHARED_SECRET|NEXT_PUBLIC_CT_URL|ABONNEMENT_URL|NE
   | sed 's/=.*$/=***masked***/'
 
 echo ""
-echo "=== Mise à jour docker-compose.yml (section nextjs / nextjs-ct) ==="
+echo "=== Mise à jour docker-compose.yml (section nextjs / next-journal-numerique) ==="
 
 # Backup
 cp "$COMPOSE_FILE" "${COMPOSE_FILE}.bak.$(date +%Y%m%d%H%M%S)"
@@ -88,12 +88,12 @@ sso_vars = {
         "      SSO_CORS_ORIGINS: ${SSO_CORS_ORIGINS}",
         "      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}",
     ],
-    "nextjs-ct": [
+    "next-journal-numerique": [
         "      SESSION_SECRET: ${SESSION_SECRET}",
         "      SSO_SHARED_SECRET: ${SSO_SHARED_SECRET}",
-        "      ABONNEMENT_URL: http://nextjs:3000",
+        "      ABONNEMENT_URL: http://next-abonnement-numerique:3000",
         "      NEXT_PUBLIC_ABONNEMENT_URL: ${NEXT_PUBLIC_ABONNEMENT_URL}",
-        "      ABONNEMENT_API_URL: http://nextjs:3000",
+        "      ABONNEMENT_API_URL: http://next-abonnement-numerique:3000",
     ],
 }
 
@@ -107,7 +107,7 @@ if not m:
 env_block = m.group(2)
 lines = [ln for ln in env_block.splitlines(keepends=True) if ln.strip()]
 force_keys = {
-    "nextjs-ct": {"ABONNEMENT_URL", "ABONNEMENT_API_URL"},
+    "next-journal-numerique": {"ABONNEMENT_URL", "ABONNEMENT_API_URL"},
 }
 forced = force_keys.get(service, set())
 
@@ -137,21 +137,21 @@ PY
 }
 
 patch_nextjs_block "nextjs"
-patch_nextjs_block "nextjs-ct"
+patch_nextjs_block "next-journal-numerique"
 
 echo ""
-echo "=== Pull images récentes (front-ct / abonnement) ==="
+echo "=== Pull images récentes (next-journal-numerique / abonnement) ==="
 cd "$CT_DIR"
-docker compose pull nextjs nextjs-ct || true
+docker compose pull nextjs next-journal-numerique || true
 
 echo ""
-echo "=== Redémarrage nextjs + nextjs-ct + nginx (DNS upstream) ==="
-docker compose up -d --no-deps --force-recreate nextjs nextjs-ct
+echo "=== Redémarrage nextjs + next-journal-numerique + nginx (DNS upstream) ==="
+docker compose up -d --no-deps --force-recreate nextjs next-journal-numerique
 docker compose restart nginx
 
 echo ""
 echo "=== Vérification runtime (noms de variables) ==="
-for c in ct-nextjs-1 ct-nextjs-ct-1; do
+for c in ct-nextjs-1 ct-next-journal-numerique-1; do
   if docker exec "$c" sh -c 'test -n "$SESSION_SECRET" && test -n "$SSO_SHARED_SECRET"' 2>/dev/null; then
     echo "  $c: SESSION_SECRET + SSO_SHARED_SECRET présents"
   else

@@ -1,10 +1,10 @@
-# CONTEXT IA — mobile-ab-ct
+# CONTEXT IA — expo-abonnement-numerique
 # CT-DIGITAL-2026 — Application Mobile Cameroon Tribune
 
 ## PROJET
 Application mobile React Native / Expo — portail abonné mobile de Cameroon Tribune (SOPECAM).
 Authentification, lecture d'articles, kiosque PDF, gestion d'abonnement, notifications push.
-Données via back-abonnement (Strapi v5, :1337) et back-ct (:1338).
+Données via strapi-abonnement-numerique (Strapi v5, :1337) et strapi-journal-numerique (:1338).
 
 ## STACK
 - Expo SDK 52 — Expo Router (file-based routing)
@@ -78,7 +78,7 @@ constants/
 contexts/               → AuthContext, ThemeContext
 hooks/                  → useAuth, useSession, useEditions, useNotifications...
 lib/
-  api.ts                → fetch helpers vers back-abonnement
+  api.ts                → fetch helpers vers strapi-abonnement-numerique
   session.ts            → gestion token SecureStore
   utils.ts
 ```
@@ -138,7 +138,7 @@ const token = await SecureStore.getItemAsync("ct-token");
 await SecureStore.deleteItemAsync("ct-token");
 ```
 
-### Appels API back-abonnement
+### Appels API strapi-abonnement-numerique
 ```typescript
 const token = await SecureStore.getItemAsync("ct-token");
 const res = await fetch(`${process.env.EXPO_PUBLIC_BACK_URL}/api/[endpoint]`, {
@@ -207,8 +207,8 @@ await fetch(`${BACK_URL}/api/devices`, {
 ```
 
 ## VARIABLES D'ENVIRONNEMENT
-- `EXPO_PUBLIC_BACK_URL` — URL back-abonnement (ex: https://srv1603650.hstgr.cloud:1337)
-- `EXPO_PUBLIC_STRAPI_URL` — URL back-ct (ex: https://srv1603650.hstgr.cloud:1338)
+- `EXPO_PUBLIC_BACK_URL` — URL strapi-abonnement-numerique (ex: https://srv1603650.hstgr.cloud:1337)
+- `EXPO_PUBLIC_STRAPI_URL` — URL strapi-journal-numerique (ex: https://srv1603650.hstgr.cloud:1338)
 
 ## IDENTITÉ VISUELLE MOBILE
 - CT Green : #0A8A43 (primaire, boutons, accents)
@@ -232,10 +232,10 @@ await fetch(`${BACK_URL}/api/devices`, {
 - ❌ Stocker des données sensibles hors SecureStore
 
 ## RELATIONS INTER-PROJETS
-- back-abonnement (../back-abonnement) : source de données principale, :1337
-- back-ct (../ct/back-ct) : données éditoriales (articles), :1338
+- strapi-abonnement-numerique (../strapi-abonnement-numerique) : source de données principale, :1337
+- strapi-journal-numerique (../ct/strapi-journal-numerique) : données éditoriales (articles), :1338
 - abonnement (../abonnement) : portail web équivalent, :443
-- VPS : srv1603650.hstgr.cloud, Docker ct-net
+- VPS : srv1603650.hstgr.cloud, Docker journal-numerique-net
 
 ## DOCUMENTATION COMPLÈTE
 Voir ct/documentation/ :

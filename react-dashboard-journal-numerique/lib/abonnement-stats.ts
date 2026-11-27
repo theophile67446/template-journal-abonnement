@@ -1,4 +1,4 @@
-const ABONNEMENT_URL = process.env.BACK_ABONNEMENT_URL ?? "http://strapi:1337";
+const ABONNEMENT_URL = process.env.STRAPI_ABONNEMENT_NUMERIQUE_URL ?? "http://strapi-abonnement-numerique:1337";
 const STATS_TOKEN = process.env.ANALYTICS_STATS_TOKEN ?? "";
 
 const HEADERS = {

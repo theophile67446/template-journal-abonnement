@@ -46,18 +46,18 @@ export type { BreakingNewsItem };
 const STRAPI_URL =
   process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
 
-// Back-abonnement Strapi for real daily digital editions (kiosque/numérique)
-// Set NEXT_PUBLIC_ABONNEMENT_API_URL in .env (e.g. http://localhost:1339 or the public Strapi URL for back-abonnement)
+// strapi-abonnement-numerique Strapi for real daily digital editions (kiosque/numérique)
+// Set NEXT_PUBLIC_ABONNEMENT_API_URL in .env (e.g. http://localhost:1339 or the public Strapi URL for strapi-abonnement-numerique)
 const ABONNEMENT_API_URL =
   process.env.NEXT_PUBLIC_ABONNEMENT_API_URL ||
-  process.env.BACK_ABONNEMENT_URL ||
+  process.env.STRAPI_ABONNEMENT_NUMERIQUE_URL ||
   process.env.ABONNEMENT_API_URL ||
-  "http://localhost:1337"; // back-abonnement Strapi (public for published editions). Aligns with project convention (port 1337 per docs). back-ct is 1338.
+  "http://localhost:1337"; // strapi-abonnement-numerique Strapi (public for published editions). Aligns with project convention (port 1337 per docs). strapi-journal-numerique is 1338.
 
 export const ABONNEMENT_BASE_URL =
   (typeof process !== "undefined" &&
     (process.env.NEXT_PUBLIC_ABONNEMENT_URL ||
-     process.env.BACK_ABONNEMENT_FRONT_URL ||
+     process.env.STRAPI_ABONNEMENT_NUMERIQUE_FRONT_URL ||
      process.env.ABONNEMENT_URL)) ||
   "http://localhost:3001"; // abonnement frontend base URL for deep links (e.g. /espace-abonne/lecture/{id} or /espace-abonne/kiosque). Set NEXT_PUBLIC_ABONNEMENT_URL for client bundles.
 
@@ -70,8 +70,8 @@ async function api<T = any>(path: string): Promise<T> {
   return res.json();
 }
 
-// Separate fetcher for back-abonnement (éditions numériques)
-// Aligns with project convention: use BACK_ABONNEMENT_URL (server/internal) or NEXT_PUBLIC_ABONNEMENT_API_URL (client/public for published content).
+// Separate fetcher for strapi-abonnement-numerique (éditions numériques)
+// Aligns with project convention: use STRAPI_ABONNEMENT_NUMERIQUE_URL (server/internal) or NEXT_PUBLIC_ABONNEMENT_API_URL (client/public for published content).
 // Editions listing for "Édition du jour" etc. is public (no token needed for published).
 async function apiAbonnement<T = any>(path: string): Promise<T> {
   const res = await fetch(`${ABONNEMENT_API_URL}/api${path}`, {
@@ -163,10 +163,10 @@ export function useJob(jobCode: string) {
 }
 
 // ============================================================================
-// KIOSQUE EDITIONS (source : back-abonnement via apiAbonnement)
+// KIOSQUE EDITIONS (source : strapi-abonnement-numerique via apiAbonnement)
 // ============================================================================
 
-// Résout l'URL de couverture depuis les champs back-abonnement
+// Résout l'URL de couverture depuis les champs strapi-abonnement-numerique
 // coverUrl est déjà une URL absolue (R2 ou Strapi Cloud) — ne pas préfixer
 function resolveAbonnementCover(root: any, baseUrl: string): string {
   // 1. coverUrl direct (string) — souvent une URL R2 absolue
@@ -228,9 +228,9 @@ function formatEditionNumDisplay(raw: string): string {
   return `N° ${formatted}`;
 }
 
-// Mappe une réponse back-abonnement vers Edition (interface kiosqueData)
+// Mappe une réponse strapi-abonnement-numerique vers Edition (interface kiosqueData)
 function mapEdition(item: any): Edition {
-  // back-abonnement fields: documentId, title, date, type, typeLabel,
+  // strapi-abonnement-numerique fields: documentId, title, date, type, typeLabel,
   // pageCount, pages, coverUrl, cover (media), pdfUrl, pdf, deletedAt
   const root = item.attributes || item;
 
@@ -240,7 +240,7 @@ function mapEdition(item: any): Edition {
   // Numéro d'édition affiché — priorité: champ num Strapi > extraction du titre > fallback
   const num = formatEditionNum(root);
 
-  // Date de parution — back-abonnement retourne "DD/MM/YYYY" ou ISO
+  // Date de parution — strapi-abonnement-numerique retourne "DD/MM/YYYY" ou ISO
   let dateStr = root.date || root.publishDate || root.createdAt || new Date().toISOString();
   // Convertir "DD/MM/YYYY" → "YYYY-MM-DD" pour que new Date() parse correctement
   if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)) {
@@ -252,7 +252,7 @@ function mapEdition(item: any): Edition {
   // Couverture
   const cover = resolveAbonnementCover(root, ABONNEMENT_API_URL);
 
-  // Type → publication label (back-abonnement retourne "CT", "NYANGA", "CT WEEKEND" etc.)
+  // Type → publication label (strapi-abonnement-numerique retourne "CT", "NYANGA", "CT WEEKEND" etc.)
   const typeMap: Record<string, Edition["publication"]> = {
     "ct": "Cameroon Tribune",
     "cameroon-tribune": "Cameroon Tribune",
@@ -283,7 +283,7 @@ function mapEdition(item: any): Edition {
 
 export function useEditions(publication?: string) {
   return useResource<Edition[]>(async () => {
-    // Filtre optionnel par type (Strapi v5 back-abonnement utilise "type" pas "publication")
+    // Filtre optionnel par type (Strapi v5 strapi-abonnement-numerique utilise "type" pas "publication")
     const typeMap: Record<string, string> = {
       "Cameroon Tribune": "ct",
       "Nyanga": "ny",
@@ -303,7 +303,7 @@ export function useEditions(publication?: string) {
 export function useEdition(editionId: string) {
   return useResource<Edition | null>(async () => {
     if (!editionId) return null;
-    // Cherche par documentId dans back-abonnement
+    // Cherche par documentId dans strapi-abonnement-numerique
     const r = await apiAbonnement<{ data: any[] }>(
       `/editions?filters[documentId][$eq]=${encodeURIComponent(editionId)}&populate[0]=cover&pagination[limit]=1`
     );

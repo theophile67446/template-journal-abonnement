@@ -1,4 +1,4 @@
-# 🔍 Intégration Recherche Consolidée — Front-CT
+# 🔍 Intégration Recherche Consolidée — next-journal-numerique
 
 ## Vue d'ensemble
 
@@ -133,7 +133,7 @@ const { results, loading } = useConsolidatedSearch(query);
 
 **GET** `/api/search?q=terme&limit=30`
 
-Voir `back-ct/src/api/search/SEARCH_API.md` pour la documentation complète.
+Voir `strapi-journal-numerique/src/api/search/SEARCH_API.md` pour la documentation complète.
 
 ## Points importants
 

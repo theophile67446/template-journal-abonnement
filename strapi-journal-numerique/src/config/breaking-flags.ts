@@ -1,5 +1,5 @@
 /**
- * CT-DOC-BREAKING-001 — Breaking news (back-ct)
+ * CT-DOC-BREAKING-001 — Breaking news (strapi-journal-numerique)
  * Cron lifecycle toujours actif.
  */
 

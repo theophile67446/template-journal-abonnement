@@ -335,7 +335,7 @@ export default function AbonneDetailClient({ id }: { id: string }) {
                     <td className="py-3 text-[12px] text-gray-500 space-y-0.5">
                       <p>Inscrit le {fmtDate(sub.registeredAt)}</p>
                       <p>Dernier accès : {fmtDate(sub.lastAccess)}</p>
-                      {sub.migratedFromAbonnement && <p>Migré depuis back-abonnement{sub.abonnementId ? ` (ID ${sub.abonnementId})` : ""}</p>}
+                      {sub.migratedFromAbonnement && <p>Migré depuis strapi-abonnement-numerique{sub.abonnementId ? ` (ID ${sub.abonnementId})` : ""}</p>}
                       {sub.deletedAt && <p className="text-red-500">Compte désactivé le {fmtDate(sub.deletedAt)}</p>}
                     </td>
                   </tr>

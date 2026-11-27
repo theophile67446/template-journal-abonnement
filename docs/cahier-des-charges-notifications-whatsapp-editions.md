@@ -306,7 +306,7 @@ Le lien de lecture doit pointer vers :
 Créer un service backend dédié, par exemple :
 
 ```text
-back-abonnement/src/utils/whatsapp.ts
+strapi-abonnement-numerique/src/utils/whatsapp.ts
 ```
 
 Le service doit exposer une fonction d’envoi transactionnel, par exemple :

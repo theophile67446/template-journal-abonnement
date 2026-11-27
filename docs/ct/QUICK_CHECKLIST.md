@@ -65,8 +65,8 @@ curl "https://srv1603650.hstgr.cloud:1338/api/search?q=test"
 
 | Chemin | Type | Lignes |
 |--------|------|--------|
-| `back-ct/src/api/search/` | Code | 150 |
-| `front-ct/lib/hooks.ts` | Code | 50 |
+| `strapi-journal-numerique/src/api/search/` | Code | 150 |
+| `next-journal-numerique/lib/hooks.ts` | Code | 50 |
 | `SEARCH_IMPLEMENTATION.md` | Doc | 220 |
 | `SEARCH_API_TEST_GUIDE.md` | Doc | 280 |
 | `IMPLEMENTATION_STATUS.md` | Doc | 200 |
@@ -80,9 +80,9 @@ Aucune configuration requise.
 
 Pour mettre à jour en production :
 ```bash
-cd /tmp/back-ct && git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps strapi-ct
+cd /tmp/strapi-journal-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps strapi-journal-numerique
 ```
 
 ---

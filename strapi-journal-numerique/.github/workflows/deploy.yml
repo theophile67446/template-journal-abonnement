@@ -6,7 +6,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: theophile67446/back-blog-ct
+  IMAGE_NAME: theophile67446/strapi-journal-numerique
 
 jobs:
   build-and-push:
@@ -56,8 +56,8 @@ jobs:
               sed -i 's/^SPONSORED_ARTICLES_ENABLED=.*/SPONSORED_ARTICLES_ENABLED=true/' .env
             fi
             if ! grep -q 'SPONSORED_ARTICLES_ENABLED' docker-compose.yml; then
-              sed -i '/STRAPI_API_TOKEN: \${CT_STRAPI_API_TOKEN}/a\      SPONSORED_ARTICLES_ENABLED: ${SPONSORED_ARTICLES_ENABLED:-true}\n      SPONSORED_LIFECYCLE_CRON_ENABLED: ${SPONSORED_LIFECYCLE_CRON_ENABLED:-true}\n      NEXT_PUBLIC_FRONT_URL: https://srv1603650.hstgr.cloud:444' docker-compose.yml
+              sed -i '/STRAPI_API_TOKEN: \${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}/a\      SPONSORED_ARTICLES_ENABLED: ${SPONSORED_ARTICLES_ENABLED:-true}\n      SPONSORED_LIFECYCLE_CRON_ENABLED: ${SPONSORED_LIFECYCLE_CRON_ENABLED:-true}\n      NEXT_PUBLIC_FRONT_URL: https://srv1603650.hstgr.cloud:444' docker-compose.yml
             fi
-            docker compose pull strapi-ct
-            docker compose up -d --no-deps strapi-ct
+            docker compose pull strapi-journal-numerique
+            docker compose up -d --no-deps strapi-journal-numerique
             docker image prune -f

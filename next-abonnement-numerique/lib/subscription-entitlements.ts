@@ -26,7 +26,7 @@ function normalizeDay(date: Date): Date {
   return d;
 }
 
-/** Aligné sur mobile-ab-ct/lib/helpers.ts — deriveEffectiveSubscriptionStatus */
+/** Aligné sur expo-abonnement-numerique/lib/helpers.ts — deriveEffectiveSubscriptionStatus */
 export function deriveEffectiveSubscriptionStatus(
   subscription: RawSubscription,
   today = new Date()
@@ -108,7 +108,7 @@ export function buildSubscriptionEntitlements(
   };
 }
 
-/** Mappe vers le contrat public `entitlements` (front-ct / mobile). */
+/** Mappe vers le contrat public `entitlements` (next-journal-numerique / mobile). */
 export function toPublicEntitlements(
   subscription: SsoSubscriptionEntitlements
 ): SubscriberEntitlements {

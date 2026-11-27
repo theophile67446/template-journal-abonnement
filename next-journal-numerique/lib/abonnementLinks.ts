@@ -39,7 +39,7 @@ function resolveReturnTarget(returnPath?: string): string | null {
   return null;
 }
 
-/** URL de connexion front-ct avec `returnUrl` encodé. */
+/** URL de connexion next-journal-numerique avec `returnUrl` encodé. */
 export function buildLoginUrl(returnPath?: string): string {
   const base = `${getCtBaseUrl()}/connexion`;
   const returnUrl = resolveReturnTarget(returnPath);
@@ -47,7 +47,7 @@ export function buildLoginUrl(returnPath?: string): string {
   return `${base}?returnUrl=${encodeURIComponent(returnUrl)}`;
 }
 
-/** Catalogue / landing abonnement sur front-ct (intégrée). */
+/** Catalogue / landing abonnement sur next-journal-numerique (intégrée). */
 export function buildSubscriptionUrl(anchor?: string): string {
   const base = `${getCtBaseUrl()}/welcome`;
   if (!anchor?.trim()) return base;
@@ -86,7 +86,7 @@ export function buildAccountUrl(): string {
   return `${getCtBaseUrl()}/mon-compte`;
 }
 
-/** Réinitialisation mot de passe (front-ct). */
+/** Réinitialisation mot de passe (next-journal-numerique). */
 export function buildForgotPasswordUrl(): string {
   return `${getCtBaseUrl()}/reinitialiser-mot-de-passe`;
 }

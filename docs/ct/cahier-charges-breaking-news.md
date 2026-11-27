@@ -6,7 +6,7 @@
 | **Version** | 1.0.0 |
 | **Date** | 2026-06-11 |
 | **Statut** | 📋 Spécification — prêt pour implémentation pas à pas |
-| **Périmètre** | `back-ct` · `custom-back-ct` · `front-ct` · intégrations push (abonnement / Firebase) · app mobile (contrat API) |
+| **Périmètre** | `strapi-journal-numerique` · `react-dashboard-journal-numerique` · `next-journal-numerique` · intégrations push (abonnement / Firebase) · app mobile (contrat API) |
 | **Document lié** | `CT-DOC-SPONSOR-001` (articles sponsorisés — module distinct) |
 
 ---
@@ -54,7 +54,7 @@ Aucune intervention technique ne doit être requise pour publier ou retirer une 
 
 ### 1.3 Menu CMS cible
 
-Restructuration du menu admin `custom-back-ct` :
+Restructuration du menu admin `react-dashboard-journal-numerique` :
 
 ```
 Actualité chaude
@@ -69,11 +69,11 @@ Actualité chaude
 
 | Couche | Projet | Rôle |
 |--------|--------|------|
-| CMS | `ct/back-ct` | Schéma, API publique + admin, cron expiration |
-| Admin | `ct/custom-back-ct` | CRUD, programmation, duplication, historique |
-| Public web | `ct/front-ct` | Ticker, bandeau, Hero, popup, Web Push client |
+| CMS | `ct/strapi-journal-numerique` | Schéma, API publique + admin, cron expiration |
+| Admin | `ct/react-dashboard-journal-numerique` | CRUD, programmation, duplication, historique |
+| Public web | `ct/next-journal-numerique` | Ticker, bandeau, Hero, popup, Web Push client |
 | Push mobile | `abonnement` (Firebase existant) ou micro-service dédié | FCM Android/iOS |
-| Temps réel | `back-ct` WebSocket/SSE + contrat mobile | Canal `breaking-news` |
+| Temps réel | `strapi-journal-numerique` WebSocket/SSE + contrat mobile | Canal `breaking-news` |
 
 ---
 
@@ -83,17 +83,17 @@ Actualité chaude
 
 | Composant | Fichier / emplacement | État |
 |-----------|----------------------|------|
-| **Schéma Strapi** | `back-ct/src/api/breaking-news/.../schema.json` | Minimal : `text`, `link`, `level`, `isActive`, `order`, `publishedDate` |
+| **Schéma Strapi** | `strapi-journal-numerique/src/api/breaking-news/.../schema.json` | Minimal : `text`, `link`, `level`, `isActive`, `order`, `publishedDate` |
 | **API REST** | Route Strapi standard `/api/breaking-news-items` | CRUD basique, pas de routes admin dédiées |
-| **Admin liste** | `custom-back-ct/app/admin/breaking-news/page.tsx` | Liste + création rapide |
+| **Admin liste** | `react-dashboard-journal-numerique/app/admin/breaking-news/page.tsx` | Liste + création rapide |
 | **Admin formulaire** | `BreakingNewsForm.tsx` | 3 champs : texte, url, actif |
 | **Admin client** | `BreakingNewsClient.tsx` | Toggle actif, edit, delete |
 | **Menu sidebar** | `AdminSidebar.tsx` → « Breaking News » sous Éditorial | Pas de hub « Actualité chaude » |
 | **Badge sidebar** | `admin/layout.tsx` | Compte des breaking actifs |
-| **Front ticker** | `front-ct/components/BreakingNews.tsx` | Ticker défilant sous header uniquement |
-| **Hook front** | `front-ct/lib/hooks.ts` → `useBreakingNews()` | Filtre `isActive=true`, tri `order` |
+| **Front ticker** | `next-journal-numerique/components/BreakingNews.tsx` | Ticker défilant sous header uniquement |
+| **Hook front** | `next-journal-numerique/lib/hooks.ts` → `useBreakingNews()` | Filtre `isActive=true`, tri `order` |
 | **Articles breaking** | `useBreakingArticles()` | Fusionne articles `isBreaking=true` dans le ticker |
-| **Hero homepage** | `front-ct/src-pages/Home.tsx` | Basé sur `isFeatured`, **pas** sur breaking |
+| **Hero homepage** | `next-journal-numerique/src-pages/Home.tsx` | Basé sur `isFeatured`, **pas** sur breaking |
 | **Badge article** | `Article.tsx` | Badge si `article.isBreaking` (contenu éditorial) |
 
 ### 2.2 Bugs & incohérences détectés (à corriger en M1)
@@ -180,7 +180,7 @@ Actualité chaude
 | ID | Règle |
 |----|-------|
 | **T-BN-01** | API publique `/api/breaking-news` ne retourne que `status=active` dans fenêtre temporelle |
-| **T-BN-02** | Routes admin protégées par session `custom-back-ct` |
+| **T-BN-02** | Routes admin protégées par session `react-dashboard-journal-numerique` |
 | **T-BN-03** | Cache CDN public TTL **≤ 60 s** ou invalidation à chaque mutation |
 | **T-BN-04** | WebSocket/SSE authentification optionnelle côté mobile ; canal public lecture seule |
 | **T-BN-05** | Image breaking : formats jpg/png/webp, max 2 Mo, CDN Strapi uploads |
@@ -202,14 +202,14 @@ Actualité chaude
 
 ```mermaid
 flowchart TB
-  subgraph Admin["custom-back-ct"]
+  subgraph Admin["react-dashboard-journal-numerique"]
     Menu["Actualité chaude"]
     Form["Formulaire breaking"]
     Sched["Alertes programmées"]
     Hist["Historique"]
   end
 
-  subgraph Strapi["back-ct"]
+  subgraph Strapi["strapi-journal-numerique"]
     BN["breaking-news (enrichi)"]
     Log["breaking-news-audit-log"]
     CRON["Expiration cron"]
@@ -217,7 +217,7 @@ flowchart TB
     PushJob["Push dispatch job"]
   end
 
-  subgraph Web["front-ct"]
+  subgraph Web["next-journal-numerique"]
     Ticker["BreakingTicker"]
     Banner["BreakingBanner"]
     Hero["BreakingHero"]
@@ -296,7 +296,7 @@ expiresAt atteint
 
 ### 7.1 Content-type `breaking-news` (enrichissement)
 
-**Fichier :** `back-ct/src/api/breaking-news/content-types/breaking-news/schema.json`
+**Fichier :** `strapi-journal-numerique/src/api/breaking-news/content-types/breaking-news/schema.json`
 
 #### Migration depuis schéma actuel
 
@@ -456,7 +456,7 @@ L'admin peut **décocher** des canaux autorisés ; il ne peut **pas** cocher un 
 #### Notification Web (§11 spec)
 
 - Permission `Notification.requestPermission()` (opt-in).
-- Service Worker enregistré (`front-ct/public/sw-breaking.js` ou extension SW existant).
+- Service Worker enregistré (`next-journal-numerique/public/sw-breaking.js` ou extension SW existant).
 - Payload : titre + summary + icône CT.
 
 #### Notification Mobile (§12 spec)
@@ -495,10 +495,10 @@ L'admin peut **décocher** des canaux autorisés ; il ne peut **pas** cocher un 
 **Fichiers :**
 
 ```
-back-ct/src/api/breaking-news/content-types/breaking-news/schema.json
-back-ct/src/api/breaking-news/services/breaking-news.ts  (validations)
-back-ct/scripts/migrate-breaking-news-v2.js
-back-ct/src/api/breaking-news-audit-log/...
+strapi-journal-numerique/src/api/breaking-news/content-types/breaking-news/schema.json
+strapi-journal-numerique/src/api/breaking-news/services/breaking-news.ts  (validations)
+strapi-journal-numerique/scripts/migrate-breaking-news-v2.js
+strapi-journal-numerique/src/api/breaking-news-audit-log/...
 ```
 
 #### M1.1 Script migration
@@ -518,7 +518,7 @@ back-ct/src/api/breaking-news-audit-log/...
 
 ### M2 — Priorités & matrice canaux
 
-**Fichier :** `back-ct/src/api/breaking-news/services/display-rules.ts`
+**Fichier :** `strapi-journal-numerique/src/api/breaking-news/services/display-rules.ts`
 
 ```typescript
 export function allowedDisplayModes(priority: Priority): DisplayMode[]
@@ -542,9 +542,9 @@ active + expiresAt ≤ now → expired, expiredAt=now, WS BREAKING_EXPIRED
 **Fichiers :**
 
 ```
-back-ct/src/api/breaking-news/services/lifecycle-runner.ts
-back-ct/src/index.ts  (register cron)
-custom-back-ct/.../programmees/page.tsx  (liste status=scheduled)
+strapi-journal-numerique/src/api/breaking-news/services/lifecycle-runner.ts
+strapi-journal-numerique/src/index.ts  (register cron)
+react-dashboard-journal-numerique/.../programmees/page.tsx  (liste status=scheduled)
 ```
 
 **Activation manuelle admin :** bouton « Activer maintenant » → force `startAt=now`, `status=active`.
@@ -569,7 +569,7 @@ Chaque mutation admin → entrée `breaking-news-audit-log`.
 
 ### M5 — Menu « Actualité chaude »
 
-**Fichier :** `custom-back-ct/components/AdminSidebar.tsx`
+**Fichier :** `react-dashboard-journal-numerique/components/AdminSidebar.tsx`
 
 Remplacer entrée isolée par section :
 
@@ -624,19 +624,19 @@ Remplacer entrée isolée par section :
 #### M6.3 Fichiers cibles
 
 ```
-custom-back-ct/app/admin/actualite-chaude/breaking-news/...
-custom-back-ct/components/pages/breaking/BreakingNewsForm.tsx
-custom-back-ct/components/pages/breaking/BreakingNewsTable.tsx
-custom-back-ct/components/pages/breaking/BreakingPrioritySelect.tsx
-custom-back-ct/components/pages/breaking/DisplayModesCheckboxes.tsx
-custom-back-ct/components/pages/breaking/ArticlePicker.tsx
+react-dashboard-journal-numerique/app/admin/actualite-chaude/breaking-news/...
+react-dashboard-journal-numerique/components/pages/breaking/BreakingNewsForm.tsx
+react-dashboard-journal-numerique/components/pages/breaking/BreakingNewsTable.tsx
+react-dashboard-journal-numerique/components/pages/breaking/BreakingPrioritySelect.tsx
+react-dashboard-journal-numerique/components/pages/breaking/DisplayModesCheckboxes.tsx
+react-dashboard-journal-numerique/components/pages/breaking/ArticlePicker.tsx
 ```
 
 ---
 
 ### M7 — Front Ticker v2
 
-**Fichier :** `front-ct/components/BreakingNews.tsx` (refactor)
+**Fichier :** `next-journal-numerique/components/BreakingNews.tsx` (refactor)
 
 - Source : `GET /api/breaking-news?channel=ticker` (ou hook enrichi)
 - Filtre : `displayModes` contient `ticker`, `status=active`, fenêtre dates
@@ -650,7 +650,7 @@ custom-back-ct/components/pages/breaking/ArticlePicker.tsx
 
 ### M8 — Front Bandeau fixe
 
-**Nouveau :** `front-ct/components/BreakingBanner.tsx`
+**Nouveau :** `next-journal-numerique/components/BreakingBanner.tsx`
 
 Intégration : entre `<Header />` et contenu page (ou dans Header niveau 2).
 
@@ -666,9 +666,9 @@ Règle une seule alerte (§8.2).
 
 ### M9 — Front Hero breaking
 
-**Nouveau :** `front-ct/components/BreakingHero.tsx`
+**Nouveau :** `next-journal-numerique/components/BreakingHero.tsx`
 
-**Fichier :** `front-ct/src-pages/Home.tsx`
+**Fichier :** `next-journal-numerique/src-pages/Home.tsx`
 
 ```typescript
 const breakingHero = useBreakingHero(); // critical + hero mode
@@ -681,7 +681,7 @@ UI spec §9 : encadré rouge, titre, sous-titre, CTA « Lire l'article ».
 
 ### M10 — Front Popup urgence
 
-**Nouveau :** `front-ct/components/BreakingPopup.tsx`
+**Nouveau :** `next-journal-numerique/components/BreakingPopup.tsx`
 
 - Portail React (`createPortal`)
 - Timer auto-close sauf `permanent`
@@ -697,10 +697,10 @@ UI spec §9 : encadré rouge, titre, sous-titre, CTA « Lire l'article ».
 **Fichiers :**
 
 ```
-front-ct/public/sw-breaking.js
-front-ct/lib/breakingWebPush.ts
-front-ct/components/BreakingPushPrompt.tsx  (opt-in discret)
-custom-back-ct → déclenchement côté serveur à activation
+next-journal-numerique/public/sw-breaking.js
+next-journal-numerique/lib/breakingWebPush.ts
+next-journal-numerique/components/BreakingPushPrompt.tsx  (opt-in discret)
+react-dashboard-journal-numerique → déclenchement côté serveur à activation
 ```
 
 **Flow :**
@@ -718,13 +718,13 @@ custom-back-ct → déclenchement côté serveur à activation
 **Réutilisation infra abonnement :**
 
 - Config Firebase dans `platform-setting` (`pushNotificationsEnabled`, clés Firebase)
-- Nouveau job : `back-ct` ou `custom-back-ct` appelle FCM HTTP v1
+- Nouveau job : `strapi-journal-numerique` ou `react-dashboard-journal-numerique` appelle FCM HTTP v1
 
 **Fichiers :**
 
 ```
-back-ct/src/services/fcm-breaking-push.ts
-back-ct/src/api/breaking-news/services/push-dispatch.ts
+strapi-journal-numerique/src/services/fcm-breaking-push.ts
+strapi-journal-numerique/src/api/breaking-news/services/push-dispatch.ts
 ```
 
 **Payload FCM :**
@@ -754,7 +754,7 @@ Voir [§10](#10-api-backend-contrat) pour détail routes.
 
 **Cache :** route publique avec header `Cache-Control: public, max-age=60` + tag invalidation.
 
-**Proxy admin :** `custom-back-ct/app/api/breaking-news/[...path]/route.ts` — validation session admin.
+**Proxy admin :** `react-dashboard-journal-numerique/app/api/breaking-news/[...path]/route.ts` — validation session admin.
 
 ---
 
@@ -779,8 +779,8 @@ Voir [§10](#10-api-backend-contrat) pour détail routes.
 **Fichiers :**
 
 ```
-back-ct/src/api/breaking-news/controllers/stream.ts
-front-ct/lib/breakingStream.ts
+strapi-journal-numerique/src/api/breaking-news/controllers/stream.ts
+next-journal-numerique/lib/breakingStream.ts
 ```
 
 ---
@@ -808,7 +808,7 @@ Voir [§13](#13-plan-de-tests--critères-dacceptation).
 - `priority` — filtre optionnel
 - `limit` — default 20
 
-### 10.2 Routes admin (custom-back-ct proxy)
+### 10.2 Routes admin (react-dashboard-journal-numerique proxy)
 
 | Méthode | Route | Description |
 |---------|-------|-------------|
@@ -837,7 +837,7 @@ Pendant transition :
 
 ### 11.1 État actuel
 
-- Pas d'app mobile native dans le monorepo CT (`front-ct/app/mobile` = page institutionnelle).
+- Pas d'app mobile native dans le monorepo CT (`next-journal-numerique/app/mobile` = page institutionnelle).
 - Firebase configuré côté **abonnement** (notifications éditions / abonnés).
 - **Contrat API** ci-dessous pour équipe mobile externe.
 
@@ -966,22 +966,22 @@ M15 transversal
 
 | Fichier | Rôle |
 |---------|------|
-| `back-ct/.../breaking-news/schema.json` | Schéma actuel à migrer |
-| `custom-back-ct/app/admin/breaking-news/*` | Admin actuel |
-| `front-ct/components/BreakingNews.tsx` | Ticker actuel |
-| `front-ct/lib/hooks.ts` | `useBreakingNews`, `useBreakingArticles` |
-| `front-ct/components/Header.tsx` | Intègre `<BreakingNews />` |
-| `custom-back-ct/components/AdminSidebar.tsx` | Menu à restructurer |
+| `strapi-journal-numerique/.../breaking-news/schema.json` | Schéma actuel à migrer |
+| `react-dashboard-journal-numerique/app/admin/breaking-news/*` | Admin actuel |
+| `next-journal-numerique/components/BreakingNews.tsx` | Ticker actuel |
+| `next-journal-numerique/lib/hooks.ts` | `useBreakingNews`, `useBreakingArticles` |
+| `next-journal-numerique/components/Header.tsx` | Intègre `<BreakingNews />` |
+| `react-dashboard-journal-numerique/components/AdminSidebar.tsx` | Menu à restructurer |
 
 ### Annexe B — Variables d'environnement
 
 | Variable | Projet | Description |
 |----------|--------|-------------|
 | `BREAKING_NEWS_V2_ENABLED` | tous | Feature flag principal |
-| `BREAKING_LEGACY_ARTICLE_MERGE` | front-ct | Fusion articles isBreaking |
-| `BREAKING_PUSH_ENABLED` | back-ct | Active FCM |
-| `BREAKING_WEBSOCKET_ENABLED` | back-ct | Active SSE |
-| `FIREBASE_*` | back-ct / abonnement | Réutiliser clés platform-setting |
+| `BREAKING_LEGACY_ARTICLE_MERGE` | next-journal-numerique | Fusion articles isBreaking |
+| `BREAKING_PUSH_ENABLED` | strapi-journal-numerique | Active FCM |
+| `BREAKING_WEBSOCKET_ENABLED` | strapi-journal-numerique | Active SSE |
+| `FIREBASE_*` | strapi-journal-numerique / abonnement | Réutiliser clés platform-setting |
 
 ### Annexe C — Mapping UI admin ↔ spec utilisateur
 
@@ -1001,10 +1001,10 @@ M15 transversal
 ### Annexe D — Prompts d'implémentation IA (par module)
 
 **Prompt M1 :**
-> Implémente M1 du CDC `CT-DOC-BREAKING-001` : migre le content-type `breaking-news` dans `back-ct` selon §7, script migration `text→title`, `link→externalUrl`, corrige BUG-BN-01, ajoute `breaking-news-audit-log`.
+> Implémente M1 du CDC `CT-DOC-BREAKING-001` : migre le content-type `breaking-news` dans `strapi-journal-numerique` selon §7, script migration `text→title`, `link→externalUrl`, corrige BUG-BN-01, ajoute `breaking-news-audit-log`.
 
 **Prompt M6 :**
-> Implémente M6 : hub Actualité chaude dans `custom-back-ct` avec formulaire complet (§6.2), liste colonnes §4.1, actions dupliquer/archiver, redirects depuis `/admin/breaking-news`.
+> Implémente M6 : hub Actualité chaude dans `react-dashboard-journal-numerique` avec formulaire complet (§6.2), liste colonnes §4.1, actions dupliquer/archiver, redirects depuis `/admin/breaking-news`.
 
 **Prompt M7-M10 :**
 > Implémente affichages front breaking selon CDC BREAKING-001 §8.3 : refactor ticker, ajoute BreakingBanner, BreakingHero (override Home), BreakingPopup.
@@ -1018,8 +1018,8 @@ M15 transversal
 |----------|--------|
 | Plan test CT | `ct/documentation/plan-test-ct-complet.md` |
 | Articles sponsorisés | `ct/documentation/cahier-charges-articles-sponsorises.md` |
-| Architecture CT | `ct/front-ct/documentation/ARCHITECTURE_TECHNIQUE.md` |
-| Spec admin (modèle) | `ct/custom-back-ct/documentation/multimedia-form-spec.md` |
+| Architecture CT | `ct/next-journal-numerique/documentation/ARCHITECTURE_TECHNIQUE.md` |
+| Spec admin (modèle) | `ct/react-dashboard-journal-numerique/documentation/multimedia-form-spec.md` |
 
 ### Annexe F — Extension plan test CT
 

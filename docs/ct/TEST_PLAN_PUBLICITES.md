@@ -1,7 +1,7 @@
 # Plan de test — Module Publicités
 
 > **Date** : 2026-06-01  
-> **Application** : custom-back-ct (admin) + front-ct (site public) + back-ct (Strapi 5)  
+> **Application** : react-dashboard-journal-numerique (admin) + next-journal-numerique (site public) + strapi-journal-numerique (Strapi 5)  
 > **Objectif** : Valider le cycle de vie complet des espaces publicitaires, des annonceurs et des réservations.
 
 ---
@@ -10,8 +10,8 @@
 
 - [ ] Le back-end Strapi est buildé et démarré (`npm run build && npm run develop`)
 - [ ] Le seed a été exécuté (`npm run seed`)
-- [ ] Le front-end est démarré (`npm run dev` dans `front-ct/`)
-- [ ] L'admin custom est démarré (`npm run dev` dans `custom-back-ct/`)
+- [ ] Le front-end est démarré (`npm run dev` dans `next-journal-numerique/`)
+- [ ] L'admin custom est démarré (`npm run dev` dans `react-dashboard-journal-numerique/`)
 - [ ] L'URL Strapi est accessible : `http://localhost:1337`
 
 ---
@@ -68,7 +68,7 @@
 
 ---
 
-## 3. Scénarios de test Admin (custom-back-ct)
+## 3. Scénarios de test Admin (react-dashboard-journal-numerique)
 
 ### 3.1 Navigation
 
@@ -118,7 +118,7 @@
 
 ---
 
-## 4. Scénarios de test Front-end (front-ct)
+## 4. Scénarios de test Front-end (next-journal-numerique)
 
 ### 4.1 Affichage des publicités
 
@@ -203,18 +203,18 @@ curl "http://localhost:1337/api/advertisers?filters[is_active][$eq]=true"
 ```bash
 # Sur le VPS
 ssh root@srv1603650.hstgr.cloud
-cd /tmp/custom-back-ct
+cd /tmp/react-dashboard-journal-numerique
 git pull origin main
-cd back-ct
+cd strapi-journal-numerique
 npm run build
 
 # Redémarrer le conteneur
-cd /tmp/custom-back-ct
-docker compose -f custom-back-ct.docker-compose.yml up -d --force-recreate custom-back-ct
+cd /tmp/react-dashboard-journal-numerique
+docker compose -f react-dashboard-journal-numerique.docker-compose.yml up -d --force-recreate react-dashboard-journal-numerique
 
 # Exécuter le seed (depuis le conteneur)
-docker exec -it custom-back-ct sh
-cd /app/back-ct
+docker exec -it react-dashboard-journal-numerique sh
+cd /app/strapi-journal-numerique
 npm run seed
 exit
 ```
@@ -225,4 +225,4 @@ exit
 
 - **Idempotence** : le seed peut être relancé sans créer de doublons (upsert par `company_name`, `code`, `reference`).
 - **Images** : les réservations utilisent les images existantes du seed (`IMAGES.douala`, `IMAGES.yaounde`, `IMAGES.bamileke`).
-- **Dates** : les réservations sont calées sur **juin 2026** pour la démo. Pour une démo future, ajuster les `start_date` / `end_date` dans `back-ct/scripts/data/ad-reservations.js`.
+- **Dates** : les réservations sont calées sur **juin 2026** pour la démo. Pour une démo future, ajuster les `start_date` / `end_date` dans `strapi-journal-numerique/scripts/data/ad-reservations.js`.

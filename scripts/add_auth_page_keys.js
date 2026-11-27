@@ -1,6 +1,6 @@
 const fs = require('fs');
-const frPath = 'C:/app/cameroun tribune/ct/front-ct/messages/fr.json';
-const enPath = 'C:/app/cameroun tribune/ct/front-ct/messages/en.json';
+const frPath = 'C:/app/cameroun tribune/ct/next-journal-numerique/messages/fr.json';
+const enPath = 'C:/app/cameroun tribune/ct/next-journal-numerique/messages/en.json';
 const fr = JSON.parse(fs.readFileSync(frPath, 'utf8'));
 const en = JSON.parse(fs.readFileSync(enPath, 'utf8'));
 

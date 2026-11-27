@@ -10,19 +10,19 @@
 
 | Environnement | Service | URL |
 |---|---|---|
-| **Local** | Admin (custom-back-ct) | `http://localhost:3001/admin/multimedia` |
-| **Local** | Strapi (back-ct) | `http://localhost:1337` |
-| **Local** | Front (front-ct) | `http://localhost:3000` |
-| **Production** | Admin (custom-back-ct) | `https://srv1603650.hstgr.cloud:446/admin/multimedia` |
-| **Production** | Strapi (back-ct) | `https://srv1603650.hstgr.cloud:1338` |
-| **Production** | Front (front-ct) | `https://srv1603650.hstgr.cloud:445` |
+| **Local** | Admin (react-dashboard-journal-numerique) | `http://localhost:3001/admin/multimedia` |
+| **Local** | Strapi (strapi-journal-numerique) | `http://localhost:1337` |
+| **Local** | Front (next-journal-numerique) | `http://localhost:3000` |
+| **Production** | Admin (react-dashboard-journal-numerique) | `https://srv1603650.hstgr.cloud:446/admin/multimedia` |
+| **Production** | Strapi (strapi-journal-numerique) | `https://srv1603650.hstgr.cloud:1338` |
+| **Production** | Front (next-journal-numerique) | `https://srv1603650.hstgr.cloud:445` |
 
 ---
 
 ## Prérequis avant tests
 
-- [ ] `back-ct` (Strapi) démarré et accessible
-- [ ] `custom-back-ct` démarré sur port 3001
+- [ ] `strapi-journal-numerique` (Strapi) démarré et accessible
+- [ ] `react-dashboard-journal-numerique` démarré sur port 3001
 - [ ] Session admin active (connexion sur `/admin`)
 - [ ] Au moins 2 images présentes dans la médiathèque Strapi
 
@@ -192,7 +192,7 @@
 | 1 | Galerie : images stockées dans `tags` (fallback) — pas dans `galleryImages` | `GalleryForm.tsx`, `schema.json` | Migration Strapi requise |
 | 2 | Podcast : épisode/saison encodé dans `category` | `PodcastForm.tsx`, `schema.json` | Migration optionnelle |
 | 3 | Live : statut encodé dans `category` avec préfixe `__status__` | `LiveForm.tsx`, `schema.json` | Migration optionnelle |
-| 4 | Lien "Voir sur le site" pointe vers `/multimedia?id=xxx` — pas de page détail | `front-ct/app/` — routes manquantes | Créer routes front-ct |
+| 4 | Lien "Voir sur le site" pointe vers `/multimedia?id=xxx` — pas de page détail | `next-journal-numerique/app/` — routes manquantes | Créer routes next-journal-numerique |
 
 ---
 
@@ -200,12 +200,12 @@
 
 ```bash
 # Sur le VPS après merge
-cd /tmp/custom-back-ct
+cd /tmp/react-dashboard-journal-numerique
 git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/custom-back-ct:latest .
-docker compose up -d custom-back-ct
+  -t ghcr.io/theophile67446/react-dashboard-journal-numerique:latest .
+docker compose up -d react-dashboard-journal-numerique
 ```
 
 **Vérification post-deploy** :

@@ -2,7 +2,7 @@
 
 **Prompt** : PROMPT 8.1 — Tests E2E parcours critiques  
 **Date** : 2026-06-09  
-**Méthode** : checklist manuelle + smoke HTTP (`curl`) — **pas de suite Playwright** dans les projets `front-ct` / `abonnement` / `mobile-ab-ct`.
+**Méthode** : checklist manuelle + smoke HTTP (`curl`) — **pas de suite Playwright** dans les projets `next-journal-numerique` / `abonnement` / `expo-abonnement-numerique`.
 
 ---
 
@@ -16,7 +16,7 @@
 | 4 | `/subscription` CT → landing abonnement | **BLOQUÉ** | **PASS** (308) |
 | 5 | Mobile `returnUrl` → navigateur CT | **BLOQUÉ** | **PASS** (logique) |
 
-**Blocage dev (2026-06-09)** : les ports `3000` et `3001` hébergent d’autres applications Next.js (Binder, CT Admin), pas `front-ct` ni `abonnement`. Les smoke tests ci-dessous retournent `404` au lieu des redirects / pages attendues.
+**Blocage dev (2026-06-09)** : les ports `3000` et `3001` hébergent d’autres applications Next.js (Binder, CT Admin), pas `next-journal-numerique` ni `abonnement`. Les smoke tests ci-dessous retournent `404` au lieu des redirects / pages attendues.
 
 ```text
 curl -sI http://localhost:3000/subscription  → HTTP/1.1 404 (Binder)
@@ -38,14 +38,14 @@ curl -s  http://localhost:3000/api/auth/session → 404 HTML Next.js
 | Abonné expiré | `m.fouda@yahoo.fr` | `Marie123!` | 6 mois expiré | Contrôle négatif paywall |
 | Non abonné | — | — | — | Parcours 1 (avant login) |
 
-Source : `back-abonnement/data/cameroon-tribune-seed.json`.
+Source : `strapi-abonnement-numerique/data/cameroon-tribune-seed.json`.
 
-**Article premium de référence (CT)** : slug `premium-vatican` (seed `ct/back-ct/scripts/seed-ct.js`).
+**Article premium de référence (CT)** : slug `premium-vatican` (seed `ct/strapi-journal-numerique/scripts/seed-ct.js`).
 
 ### 1.2 Seed Strapi abonnement
 
 ```bash
-cd back-abonnement
+cd strapi-abonnement-numerique
 npm run dev          # ou npm run start en prod-like
 # Dans un autre terminal, une fois Strapi up :
 npm run seed
@@ -56,7 +56,7 @@ Vérifier dans l’admin Strapi que le subscriber `jp.kamga@gmail.com` existe et
 ### 1.3 Seed Strapi CT (articles)
 
 ```bash
-cd ct/back-ct
+cd ct/strapi-journal-numerique
 node scripts/seed-ct.js
 ```
 
@@ -66,7 +66,7 @@ Confirmer que `/article/premium-vatican` (ou route équivalente du front) existe
 
 Les deux apps Next **doivent partager le même `SESSION_SECRET`** (cookie `ct-session`).
 
-| Variable | `ct/front-ct` | `abonnement` |
+| Variable | `ct/next-journal-numerique` | `abonnement` |
 |----------|---------------|--------------|
 | `SESSION_SECRET` | identique | identique |
 | `NEXT_PUBLIC_CT_URL` | `http://localhost:3000` | `http://localhost:3000` |
@@ -76,19 +76,19 @@ Les deux apps Next **doivent partager le même `SESSION_SECRET`** (cookie `ct-se
 | `NEXT_PUBLIC_STRAPI_URL` | `http://localhost:1338` (CT Strapi articles) | — |
 | `SSO_SHARED_SECRET` | identique (bootstrap SSO) | identique |
 
-**Conflit de ports Strapi** : `back-abonnement` et `ct/back-ct` utilisent tous deux `PORT=1337` par défaut. En dev local :
+**Conflit de ports Strapi** : `strapi-abonnement-numerique` et `ct/strapi-journal-numerique` utilisent tous deux `PORT=1337` par défaut. En dev local :
 
-- `back-abonnement` → `:1337`
-- `ct/back-ct` → `PORT=1338` dans `.env`
-- `front-ct` → `NEXT_PUBLIC_STRAPI_URL=http://localhost:1338`
+- `strapi-abonnement-numerique` → `:1337`
+- `ct/strapi-journal-numerique` → `PORT=1338` dans `.env`
+- `next-journal-numerique` → `NEXT_PUBLIC_STRAPI_URL=http://localhost:1338`
 
-Fichiers modèles : `ct/front-ct/.env.example`, `abonnement/.env.example`.
+Fichiers modèles : `ct/next-journal-numerique/.env.example`, `abonnement/.env.example`.
 
 ### 1.5 Staging / production (VPS)
 
 | Service | URL |
 |---------|-----|
-| Front CT | `https://srv1603650.hstgr.cloud:444` |
+| next-journal-numerique | `https://srv1603650.hstgr.cloud:444` |
 | Front abonnement | `https://srv1603650.hstgr.cloud` |
 | Strapi abonnement | `https://srv1603650.hstgr.cloud:1337` |
 | Strapi CT | `https://srv1603650.hstgr.cloud:1338` |
@@ -105,15 +105,15 @@ Ouvrir **5 terminaux** (ou adapter les ports si `3000`/`3001` occupés) :
 
 ```bash
 # T1 — Strapi abonnement (:1337)
-cd back-abonnement && npm run dev
+cd strapi-abonnement-numerique && npm run dev
 
 # T2 — Strapi CT articles (:1338)
-cd ct/back-ct
+cd ct/strapi-journal-numerique
 # PORT=1338 dans .env
 npm run dev
 
-# T3 — Front CT (:3000)
-cd ct/front-ct
+# T3 — next-journal-numerique (:3000)
+cd ct/next-journal-numerique
 npm run dev
 # Si 3000 occupé : npx next dev -p 3010
 # → ajuster NEXT_PUBLIC_CT_URL dans les deux apps
@@ -124,7 +124,7 @@ npx next dev -p 3001
 # Si 3001 occupé : -p 3011 → ajuster NEXT_PUBLIC_ABONNEMENT_URL
 
 # T5 (optionnel) — App mobile
-cd mobile-ab-ct
+cd expo-abonnement-numerique
 npx expo start
 # EXPO_PUBLIC_CT_PUBLIC_URL=http://localhost:3000
 # EXPO_PUBLIC_ABONNEMENT_WEB_URL=http://localhost:3001
@@ -176,7 +176,7 @@ curl -s "http://localhost:3000/api/auth/session" \
 
 **Contrôle négatif** : login `m.fouda@yahoo.fr` → paywall ou CTA renouvellement (`entitlements.digitalArticles: false`).
 
-**Fichiers** : `ct/front-ct/components/PremiumPaywall.tsx`, `ct/front-ct/lib/abonnementLinks.ts`, `abonnement/app/connexion/page.tsx`.
+**Fichiers** : `ct/next-journal-numerique/components/PremiumPaywall.tsx`, `ct/next-journal-numerique/lib/abonnementLinks.ts`, `abonnement/app/connexion/page.tsx`.
 
 ---
 
@@ -206,7 +206,7 @@ curl -s "http://localhost:3001/api/auth/session" \
 # Attendu : non authentifié
 ```
 
-**Fichiers** : `ct/front-ct/app/api/auth/logout/route.ts`, `ct/front-ct/lib/auth-client.ts`, `abonnement/app/api/auth/logout/route.ts`.
+**Fichiers** : `ct/next-journal-numerique/app/api/auth/logout/route.ts`, `ct/next-journal-numerique/lib/auth-client.ts`, `abonnement/app/api/auth/logout/route.ts`.
 
 **Note** : seuls les comptes `accountType === subscriber` propagent le logout vers abonnement ; un admin abonnement connecté depuis CT ne doit pas être déconnecté côté admin.
 
@@ -235,7 +235,7 @@ curl -s "http://localhost:3001/api/reader/favorites" \
 # Attendu : { ok: true, items: [{ articleSlug: "premium-vatican", ... }] }
 ```
 
-**Fichiers** : `ct/front-ct/hooks/useFavorites.ts`, `ct/front-ct/lib/reader-api.ts`, `abonnement/components/pages/user/EditionNumeriqueFavoris.tsx`.
+**Fichiers** : `ct/next-journal-numerique/hooks/useFavorites.ts`, `ct/next-journal-numerique/lib/reader-api.ts`, `abonnement/components/pages/user/EditionNumeriqueFavoris.tsx`.
 
 ---
 
@@ -257,7 +257,7 @@ curl -sI "http://localhost:3000/subscription" | findstr /i "HTTP Location"
 curl -sI "http://localhost:3000/abonnement" | findstr /i "HTTP Location"
 ```
 
-**Fichiers** : `ct/front-ct/app/subscription/page.tsx`, `ct/front-ct/lib/abonnementLinks.ts`, `abonnement/app/abonnement/page.tsx`.
+**Fichiers** : `ct/next-journal-numerique/app/subscription/page.tsx`, `ct/next-journal-numerique/lib/abonnementLinks.ts`, `abonnement/app/abonnement/page.tsx`.
 
 ---
 
@@ -273,14 +273,14 @@ curl -sI "http://localhost:3000/abonnement" | findstr /i "HTTP Location"
 | 5.4 | `returnUrl` invalide (`https://evil.com`) | Fallback in-app `/(subscriber)/(tabs)`, log `[returnUrl] rejected` |
 | 5.5 | `returnUrl` interne abonnement `/espace-abonne/kiosque` | Navigation in-app, pas le navigateur |
 
-**Deep link landing** : `mobile-ab-ct/app/abonnement.tsx` → bouton connexion avec `returnUrl` optionnel.
+**Deep link landing** : `expo-abonnement-numerique/app/abonnement.tsx` → bouton connexion avec `returnUrl` optionnel.
 
-**Fichiers** : `mobile-ab-ct/lib/returnUrl.ts`, `mobile-ab-ct/app/connexion.tsx`, `mobile-ab-ct/lib/config.ts`.
+**Fichiers** : `expo-abonnement-numerique/lib/returnUrl.ts`, `expo-abonnement-numerique/app/connexion.tsx`, `expo-abonnement-numerique/lib/config.ts`.
 
 **Prérequis mobile dev** :
 
 ```bash
-# mobile-ab-ct/.env ou app.config — à adapter aux ports réels
+# expo-abonnement-numerique/.env ou app.config — à adapter aux ports réels
 EXPO_PUBLIC_CT_PUBLIC_URL=http://localhost:3000
 EXPO_PUBLIC_ABONNEMENT_WEB_URL=http://localhost:3001
 EXPO_PUBLIC_STRAPI_BASE_URL=http://localhost:1337
@@ -324,7 +324,7 @@ Nommage suggéré : `docs/e2e-artifacts/parcours-N-YYYYMMDD-HHMM.png`.
 ```powershell
 $env:CT_URL="https://srv1603650.hstgr.cloud:444"
 $env:ABO_URL="https://srv1603650.hstgr.cloud"
-node ct/front-ct/scripts/sync-e2e-smoke.mjs
+node ct/next-journal-numerique/scripts/sync-e2e-smoke.mjs
 ```
 
 **Résultat** : `10 pass, 0 fail, 0 skip`
@@ -340,7 +340,7 @@ node ct/front-ct/scripts/sync-e2e-smoke.mjs
 **Prérequis VPS appliqués** :
 
 - Variables SSO dans `/opt/ct/.env` + `docker-compose.yml` (`scripts/update-vps-sso-env.ps1`)
-- `ABONNEMENT_URL=http://nextjs:3000` côté `nextjs-ct` (server-to-server Docker)
+- `ABONNEMENT_URL=http://next-abonnement-numerique:3000` côté `next-journal-numerique` (server-to-server Docker)
 - **`docker compose restart nginx`** après recreate des conteneurs Next (DNS upstream nginx)
 - Abonné test `jp.kamga@gmail.com` + subscription active seedée sur Strapi abonnement
 - Image abonnement rebuildée avec correctif `sso-bootstrap` (headers `X-Account-Id`)
@@ -368,11 +368,11 @@ Référence : `promp-synchronisation.md` — PROMPT 8.1.
 
 | Domaine | Fichiers clés |
 |---------|---------------|
-| Liens & redirect | `ct/front-ct/lib/abonnementLinks.ts`, `app/subscription/page.tsx` |
-| Session / entitlements | `ct/front-ct/app/api/auth/session/route.ts`, `lib/premiumAuth.ts` |
-| Logout bidirectionnel | `ct/front-ct/app/api/auth/logout/route.ts` |
-| Favoris sync | `ct/front-ct/hooks/useFavorites.ts`, `abonnement/app/api/reader/favorites/route.ts` |
+| Liens & redirect | `ct/next-journal-numerique/lib/abonnementLinks.ts`, `app/subscription/page.tsx` |
+| Session / entitlements | `ct/next-journal-numerique/app/api/auth/session/route.ts`, `lib/premiumAuth.ts` |
+| Logout bidirectionnel | `ct/next-journal-numerique/app/api/auth/logout/route.ts` |
+| Favoris sync | `ct/next-journal-numerique/hooks/useFavorites.ts`, `abonnement/app/api/reader/favorites/route.ts` |
 | Landing abonnement | `abonnement/app/abonnement/page.tsx` |
-| Mobile returnUrl | `mobile-ab-ct/lib/returnUrl.ts`, `app/connexion.tsx` |
-| Seed abonné test | `back-abonnement/data/cameroon-tribune-seed.json` |
-| Article premium test | `ct/back-ct/scripts/seed-ct.js` (slug `premium-vatican`) |
+| Mobile returnUrl | `expo-abonnement-numerique/lib/returnUrl.ts`, `app/connexion.tsx` |
+| Seed abonné test | `strapi-abonnement-numerique/data/cameroon-tribune-seed.json` |
+| Article premium test | `ct/strapi-journal-numerique/scripts/seed-ct.js` (slug `premium-vatican`) |

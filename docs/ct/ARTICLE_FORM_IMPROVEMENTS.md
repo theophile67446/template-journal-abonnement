@@ -6,7 +6,7 @@ Le formulaire de modification d'article a été **amélioré avec des composants
 
 **Status** : ✅ **COMPLÉTÉ**  
 **Files** : ArticleForm + SearchSelect (new) + MediaPicker (existant, optimisé)  
-**Commit** : `ba94fa4` (custom-back-ct)
+**Commit** : `ba94fa4` (react-dashboard-journal-numerique)
 
 ---
 
@@ -279,15 +279,15 @@ http://localhost:3001/admin/articles/[id]/modifier
 
 ## 🚀 Déploiement
 
-Automatique lors du redéploiement de `custom-back-ct` :
+Automatique lors du redéploiement de `react-dashboard-journal-numerique` :
 
 ```bash
-cd /tmp/custom-back-ct && git pull
+cd /tmp/react-dashboard-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/custom-back-ct:latest .
+  -t ghcr.io/theophile67446/react-dashboard-journal-numerique:latest .
 cd /opt/ct
-docker compose up -d --no-deps --force-recreate custom-back-ct
+docker compose up -d --no-deps --force-recreate react-dashboard-journal-numerique
 ```
 
 Aucune configuration requise (components auto-importés).
@@ -298,7 +298,7 @@ Aucune configuration requise (components auto-importés).
 
 - **Code** : `components/SearchSelect.tsx` (comments + JSDoc)
 - **Usage** : `components/pages/ArticleForm.tsx` (inline exemples)
-- **Details** : `custom-back-ct/UI_IMPROVEMENTS.md` (complet)
+- **Details** : `react-dashboard-journal-numerique/UI_IMPROVEMENTS.md` (complet)
 - **This file** : `ARTICLE_FORM_IMPROVEMENTS.md` (session summary)
 
 ---

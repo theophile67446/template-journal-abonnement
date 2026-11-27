@@ -168,7 +168,7 @@ export default async function AnalyticsPage() {
     listEntries(token, UID.article, {
       pageSize: 600, sort: "updatedAt:desc",
     }).catch(authCatch({ results: [] })),
-    // ── Abonnés (back-abonnement) ──
+    // ── Abonnés (strapi-abonnement-numerique) ──
     fetchSubscriberStats(),
     fetchTopReadArticles(10, 30),
   ]);

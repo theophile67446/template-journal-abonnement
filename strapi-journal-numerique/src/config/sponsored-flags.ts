@@ -1,5 +1,5 @@
 /**
- * CT-DOC-SPONSOR-001 — Articles sponsorisés (back-ct)
+ * CT-DOC-SPONSOR-001 — Articles sponsorisés (strapi-journal-numerique)
  * Activer en prod : SPONSORED_ARTICLES_ENABLED=true
  */
 

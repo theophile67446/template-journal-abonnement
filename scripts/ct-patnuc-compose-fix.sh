@@ -45,7 +45,7 @@ service = """  strapi-patnuc:
     volumes:
       - patnuc_strapi_uploads:/app/public/uploads
     networks:
-      - ct-net
+      - journal-numerique-net
       - traefik-net
 
 """

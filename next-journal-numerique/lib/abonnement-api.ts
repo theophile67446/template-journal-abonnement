@@ -8,7 +8,7 @@ const NO_STORE = { "Cache-Control": "no-store" };
 
 function abonnementApiUrl(): string {
   return (
-    process.env.BACK_ABONNEMENT_URL ||
+    process.env.STRAPI_ABONNEMENT_NUMERIQUE_URL ||
     process.env.ABONNEMENT_API_URL ||
     process.env.NEXT_PUBLIC_ABONNEMENT_API_URL ||
     "http://localhost:1339"
@@ -17,7 +17,7 @@ function abonnementApiUrl(): string {
 
 function abonnementApiToken(): string {
   return (
-    process.env.BACK_ABONNEMENT_API_TOKEN ||
+    process.env.STRAPI_ABONNEMENT_NUMERIQUE_API_TOKEN ||
     process.env.ABONNEMENT_API_TOKEN ||
     process.env.STRAPI_API_TOKEN ||
     ""
@@ -69,7 +69,7 @@ export async function abonnementGet<T = unknown>(
   });
 
   if (!res.ok) {
-    const text = await res.text().catch(() => "Erreur back-abonnement");
+    const text = await res.text().catch(() => "Erreur strapi-abonnement-numerique");
     return { ok: false, status: res.status, error: text };
   }
 
@@ -91,7 +91,7 @@ export async function abonnementPut<T = unknown>(
   });
 
   if (!res.ok) {
-    const text = await res.text().catch(() => "Erreur back-abonnement");
+    const text = await res.text().catch(() => "Erreur strapi-abonnement-numerique");
     return { ok: false, status: res.status, error: text };
   }
 
@@ -113,7 +113,7 @@ export async function abonnementPost<T = unknown>(
   });
 
   if (!res.ok) {
-    const text = await res.text().catch(() => "Erreur back-abonnement");
+    const text = await res.text().catch(() => "Erreur strapi-abonnement-numerique");
     return { ok: false, status: res.status, error: text };
   }
 

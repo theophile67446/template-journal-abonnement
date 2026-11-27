@@ -33,7 +33,7 @@ La Société de Presse et d'Éditions du Cameroun (SOPECAM), organe de presse na
 
 La SOPECAM a engagé depuis 2025 un programme de transformation numérique structuré en deux volets complémentaires :
 
-1. **Plateforme d'abonnement** (`abonnement-cameroun-tribune`) — Gestion des abonnements, kiosque numérique, paiement en ligne. Déployée et opérationnelle depuis fin 2025.
+1. **Plateforme d'abonnement** (`next-abonnement-numerique`) — Gestion des abonnements, kiosque numérique, paiement en ligne. Déployée et opérationnelle depuis fin 2025.
 2. **Plateforme éditoriale CT** (le présent projet) — Site éditorial complet : articles, rubriques, multimédia, personnalités, gouvernement, emplois, fact-check.
 
 ### 1.2 Enjeux stratégiques
@@ -75,8 +75,8 @@ Le Cameroon Tribune ne dispose pas actuellement d'une plateforme éditoriale num
 
 ### 3.1 Inclus dans le projet
 
-- **Front-end éditorial** (`front-ct`) : Application Next.js — lecture d'articles, navigation, profils, kiosque, recherche
-- **Back-end éditorial** (`back-ct`) : CMS Strapi v5 — gestion de tous les contenus éditoriaux
+- **Front-end éditorial** (`next-journal-numerique`) : Application Next.js — lecture d'articles, navigation, profils, kiosque, recherche
+- **Back-end éditorial** (`strapi-journal-numerique`) : CMS Strapi v5 — gestion de tous les contenus éditoriaux
 - **Intégration avec la plateforme d'abonnement** : Session partagée, vérification des droits, redirection abonnement
 - **Nginx** : Reverse proxy — routage des requêtes, SSL, ports dédiés (444 front, 1338 back)
 - **Infrastructure VPS** : Configuration, déploiement Docker, backup, monitoring
@@ -107,12 +107,12 @@ Le Cameroon Tribune ne dispose pas actuellement d'une plateforme éditoriale num
 | Livrable | Phase | Statut |
 |---|---|---|
 | Infrastructure VPS configurée | Phase 0 | ✅ Terminé |
-| CMS back-ct opérationnel (Strapi) | Phase 1 | ✅ Terminé |
+| CMS strapi-journal-numerique opérationnel (Strapi) | Phase 1 | ✅ Terminé |
 | Modèle de données complet (21 types) | Phase 1 | ✅ Terminé |
-| Front-ct — pages principales (Accueil, Rubrique, Article) | Phase 2-3 | ✅ Terminé |
-| Front-ct — Kiosque numérique | Phase 3 | ✅ Terminé |
-| Front-ct — Gouvernement & Personnalités | Phase 4 | ✅ Terminé |
-| Front-ct — Emplois & Appels d'offres | Phase 5 | 🔄 En cours |
+| next-journal-numerique — pages principales (Accueil, Rubrique, Article) | Phase 2-3 | ✅ Terminé |
+| next-journal-numerique — Kiosque numérique | Phase 3 | ✅ Terminé |
+| next-journal-numerique — Gouvernement & Personnalités | Phase 4 | ✅ Terminé |
+| next-journal-numerique — Emplois & Appels d'offres | Phase 5 | 🔄 En cours |
 | Intégration session partagée CT ↔ Abonnement | Phase 6 | 📅 Planifié |
 | Régie publicitaire | Phase 7 | 📅 Planifié |
 | Optimisation SEO & performance | Phase 8 | 📅 Planifié |
@@ -148,7 +148,7 @@ Le Cameroon Tribune ne dispose pas actuellement d'une plateforme éditoriale num
 | Outil | Usage |
 |---|---|
 | **Jira** | Backlog, sprints, tickets, suivi |
-| **GitHub** | Versioning du code (repos front-blog-ct, back-blog-ct) |
+| **GitHub** | Versioning du code (repos next-journal-numerique, strapi-journal-numerique) |
 | **Docker / VPS** | Déploiement et infrastructure |
 | **Strapi** | CMS de publication éditoriale |
 
@@ -159,7 +159,7 @@ Le Cameroon Tribune ne dispose pas actuellement d'une plateforme éditoriale num
 ```
 Phase 0 — Infrastructure          ✅  Sem.  1- 2
 Phase 1 — CMS & Modèle données    ✅  Sem.  3- 6
-Phase 2 — Front-ct Base           ✅  Sem.  7-10
+Phase 2 — next-journal-numerique Base           ✅  Sem.  7-10
 Phase 3 — Kiosque & Multimédia    ✅  Sem. 11-13
 Phase 4 — Gouvernement & Person.  ✅  Sem. 14-16
 Phase 5 — Emplois & Appels offres 🔄  Sem. 17-18

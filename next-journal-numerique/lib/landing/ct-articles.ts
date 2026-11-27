@@ -12,7 +12,7 @@ export type CtArticleMeta = {
 function ctStrapiBaseUrl(): string {
   return (
     process.env.NEXT_PUBLIC_STRAPI_URL ||
-    process.env.CT_STRAPI_URL ||
+    process.env.STRAPI_JOURNAL_NUMERIQUE_URL ||
     "http://localhost:1338"
   ).replace(/\/$/, "");
 }
@@ -55,15 +55,15 @@ function mapArticleRow(base: string, item: Record<string, unknown>): CtArticleMe
 }
 
 /**
- * Métadonnées articles back-ct par slugs (titre, image, rubrique).
- * Retourne un map slug → meta ; vide si back-ct indisponible.
+ * Métadonnées articles strapi-journal-numerique par slugs (titre, image, rubrique).
+ * Retourne un map slug → meta ; vide si strapi-journal-numerique indisponible.
  */
 /** Teasers articles premium pour la landing abonnement (server-side). */
 export async function fetchCtPremiumArticleTeasers(
   limit = 6
 ): Promise<CtArticleMeta[]> {
   const base = ctStrapiBaseUrl();
-  const token = process.env.CT_STRAPI_API_TOKEN?.trim();
+  const token = process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN?.trim();
   const params = new URLSearchParams({
     "filters[isPremium][$eq]": "true",
     "filters[isArchived][$ne]": "true",
@@ -108,7 +108,7 @@ export async function fetchCtArticleMetaBySlugs(
   if (unique.length === 0) return {};
 
   const base = ctStrapiBaseUrl();
-  const token = process.env.CT_STRAPI_API_TOKEN?.trim();
+  const token = process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN?.trim();
   const params = new URLSearchParams();
 
   unique.forEach((slug, index) => {

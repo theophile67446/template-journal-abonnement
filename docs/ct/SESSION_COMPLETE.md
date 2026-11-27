@@ -16,7 +16,7 @@
 
 **Commits** :
 1. `762fc91` — feat: implement consolidated search API
-2. `4a9acc8` — feat: add useConsolidatedSearch hook (front-ct)
+2. `4a9acc8` — feat: add useConsolidatedSearch hook (next-journal-numerique)
 3. `748bcaa` — fix: resolve TypeScript errors in search controller
 
 **Documentation** (4 fichiers) :
@@ -103,7 +103,7 @@ http://localhost:3001/admin/articles/[id]/modifier
 Fichiers créés      : 10 code + 15 doc = 25
 Lignes de code      : +350
 Lignes de doc       : +2500
-Commits             : 4 repos (back-ct × 2, front-ct, custom-back-ct)
+Commits             : 4 repos (strapi-journal-numerique × 2, next-journal-numerique, react-dashboard-journal-numerique)
 Temps total         : 4 heures
 Status              : ✅ PRODUCTION READY
 ```
@@ -112,7 +112,7 @@ Status              : ✅ PRODUCTION READY
 
 ## 🗂️ Fichiers créés/modifiés
 
-### Back-ct
+### strapi-journal-numerique
 ```
 src/api/search/
 ├── routes/search.ts              ✨ NEW
@@ -123,7 +123,7 @@ src/index.ts                       ✏️ MODIFIED (perms)
 SEARCH_API_FIXES.md               📄 NEW (fixes)
 ```
 
-### Front-ct
+### next-journal-numerique
 ```
 lib/hooks.ts                       ✏️ MODIFIED (hook)
 documentation/
@@ -131,7 +131,7 @@ documentation/
 └── MODULES.md                     ✏️ MODIFIED (section 14)
 ```
 
-### Custom-back-ct
+### Custom-strapi-journal-numerique
 ```
 components/
 ├── SearchSelect.tsx               ✨ NEW
@@ -158,21 +158,21 @@ SESSION_COMPLETE.md                📄 THIS FILE
 
 ## 🚀 Déploiement
 
-### Recherche API (back-ct)
+### Recherche API (strapi-journal-numerique)
 ```bash
-cd /tmp/back-ct && git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps strapi-ct
+cd /tmp/strapi-journal-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps strapi-journal-numerique
 ```
 
-### Formulaire article (custom-back-ct)
+### Formulaire article (react-dashboard-journal-numerique)
 ```bash
-cd /tmp/custom-back-ct && git pull
+cd /tmp/react-dashboard-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/custom-back-ct:latest .
+  -t ghcr.io/theophile67446/react-dashboard-journal-numerique:latest .
 cd /opt/ct
-docker compose up -d --no-deps --force-recreate custom-back-ct
+docker compose up -d --no-deps --force-recreate react-dashboard-journal-numerique
 ```
 
 ---
@@ -275,10 +275,10 @@ OVERALL STATUS            : 🟢 95% FUNCTIONAL
 
 | Repo | Commit | Message |
 |------|--------|---------|
-| back-ct | 762fc91 | feat: implement consolidated search API |
-| front-ct | 4a9acc8 | feat: add useConsolidatedSearch hook |
-| back-ct | 748bcaa | fix: resolve TypeScript errors |
-| custom-back-ct | ba94fa4 | refactor: improve article form UI |
+| strapi-journal-numerique | 762fc91 | feat: implement consolidated search API |
+| next-journal-numerique | 4a9acc8 | feat: add useConsolidatedSearch hook |
+| strapi-journal-numerique | 748bcaa | fix: resolve TypeScript errors |
+| react-dashboard-journal-numerique | ba94fa4 | refactor: improve article form UI |
 
 ---
 

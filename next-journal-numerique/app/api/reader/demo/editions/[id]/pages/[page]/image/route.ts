@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 const ABONNEMENT_INTERNAL_URL =
-  process.env.ABONNEMENT_URL ?? process.env.ABONNEMENT_INTERNAL_URL ?? "http://nextjs:3000";
+  process.env.ABONNEMENT_URL ?? process.env.ABONNEMENT_INTERNAL_URL ?? "http://next-abonnement-numerique:3000";
 
 export async function GET(
   _req: NextRequest,

@@ -3,7 +3,7 @@
 > **Version** : 1.0  
 > **Date** : 2026-06-12  
 > **Rôle** : QA / Lead dev  
-> **Périmètre** : `front-ct` `/promote`, proxy `back-abonnement`, admin `abonnement`  
+> **Périmètre** : `next-journal-numerique` `/promote`, proxy `strapi-abonnement-numerique`, admin `abonnement`  
 > **Contact admin de référence** : mimb.nout@gmail.com  
 >
 > **Légende résultats** : ✅ PASS · ❌ FAIL · ⚠️ PARTIAL · ⏳ À TESTER
@@ -42,7 +42,7 @@
 Exécuter depuis la racine du repo :
 
 ```bash
-grep -r "/promote" ct/front-ct/components ct/front-ct/src-pages ct/front-ct/lib \
+grep -r "/promote" ct/next-journal-numerique/components ct/next-journal-numerique/src-pages ct/next-journal-numerique/lib \
   --include="*.ts" --include="*.tsx" -n
 ```
 
@@ -257,7 +257,7 @@ Tester les cas suivants depuis la modale ouverte (produit quelconque) :
 
 ## SL-08 — Soumission OK → lead enregistré en base
 
-> Après soumission réussie, un lead doit être créé dans Strapi `back-abonnement`.
+> Après soumission réussie, un lead doit être créé dans Strapi `strapi-abonnement-numerique`.
 
 ### Procédure
 
@@ -281,7 +281,7 @@ Tester les cas suivants depuis la modale ouverte (produit quelconque) :
 
 ### Prérequis
 
-- Mailer `back-abonnement` configuré (SMTP ou service transactionnel).
+- Mailer `strapi-abonnement-numerique` configuré (SMTP ou service transactionnel).
 - Destinataire : `mimb.nout@gmail.com`.
 
 ### Procédure
@@ -290,7 +290,7 @@ Tester les cas suivants depuis la modale ouverte (produit quelconque) :
 2. Vérifier la réception d'un email sur `mimb.nout@gmail.com` dans les 5 minutes.
 3. Contrôler le contenu : nom, email, téléphone, produit sélectionné.
 
-> ⚠️ **Note** : Ce scénario requiert que le service `sendTransactionalEmail` (ou équivalent) soit configuré dans `back-abonnement`. Si le mailer n'est pas encore branché, noter **⏳ PAS IMPLÉMENTÉ** et créer une issue.
+> ⚠️ **Note** : Ce scénario requiert que le service `sendTransactionalEmail` (ou équivalent) soit configuré dans `strapi-abonnement-numerique`. Si le mailer n'est pas encore branché, noter **⏳ PAS IMPLÉMENTÉ** et créer une issue.
 
 | Sous-test | Résultat | Erreur / Observation |
 |---|---|---|
@@ -490,8 +490,8 @@ Réponse attendue : HTTP 400, corps `{ "ok": false, "error": "validation_error" 
 | SL-06 | Parcours ≤ 3 clics | ⏳ | Attendu : 2 clics |
 | SL-07 | Validation champs obligatoires | ⏳ | |
 | SL-08 | Soumission → lead en base | ⏳ | |
-| SL-09 | Email admin mimb.nout@gmail.com | ⏳ | Dépend du mailer back-abonnement |
-| SL-10 | Accusé réception client | ⏳ | Dépend du mailer back-abonnement |
+| SL-09 | Email admin mimb.nout@gmail.com | ⏳ | Dépend du mailer strapi-abonnement-numerique |
+| SL-10 | Accusé réception client | ⏳ | Dépend du mailer strapi-abonnement-numerique |
 | SL-11 | Sticky bar mobile | ⏳ | |
 | SL-12 | Admin liste + changement statut | ⏳ | |
 | SL-13 | Rate limit + honeypot | ⏳ | |
@@ -506,12 +506,12 @@ Ces scénarios nécessitent les variables d'environnement suivantes sur le VPS :
 
 | Variable | Projet | Description |
 |---|---|---|
-| `CT_URL` | `nextjs-ct` | URL publique du front CT (runtime, non baked) |
-| `NEXT_PUBLIC_BACK_ABONNEMENT_URL` | `nextjs-ct` | URL interne `back-abonnement` pour le proxy lead |
-| `SMTP_*` ou équivalent | `back-abonnement` | Mailer pour SL-09 et SL-10 |
-| `ADMIN_NOTIFICATION_EMAIL` | `back-abonnement` | Destinataire des alertes lead (mimb.nout@gmail.com) |
+| `CT_URL` | `next-journal-numerique` | URL publique du next-journal-numerique (runtime, non baked) |
+| `NEXT_PUBLIC_STRAPI_ABONNEMENT_NUMERIQUE_URL` | `next-journal-numerique` | URL interne `strapi-abonnement-numerique` pour le proxy lead |
+| `SMTP_*` ou équivalent | `strapi-abonnement-numerique` | Mailer pour SL-09 et SL-10 |
+| `ADMIN_NOTIFICATION_EMAIL` | `strapi-abonnement-numerique` | Destinataire des alertes lead (mimb.nout@gmail.com) |
 
-> **Rappel sécurité** : ne redémarrer que `strapi-ct`, `nextjs-ct`, `custom-back-ct` — ne pas toucher aux 10+ autres projets du VPS.
+> **Rappel sécurité** : ne redémarrer que `strapi-journal-numerique`, `next-journal-numerique`, `react-dashboard-journal-numerique` — ne pas toucher aux 10+ autres projets du VPS.
 
 ---
 

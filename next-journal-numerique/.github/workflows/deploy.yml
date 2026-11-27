@@ -6,7 +6,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: theophile67446/front-blog-ct
+  IMAGE_NAME: theophile67446/next-journal-numerique
 
 jobs:
   build-and-push:
@@ -60,6 +60,6 @@ jobs:
             if ! grep -q 'NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED' docker-compose.yml; then
               sed -i '/NEXT_PUBLIC_CT_URL: \${NEXT_PUBLIC_CT_URL}/a\      NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED: ${NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED:-true}' docker-compose.yml
             fi
-            docker compose pull nextjs-ct
-            docker compose up -d --no-deps nextjs-ct
+            docker compose pull next-journal-numerique
+            docker compose up -d --no-deps next-journal-numerique
             docker image prune -f

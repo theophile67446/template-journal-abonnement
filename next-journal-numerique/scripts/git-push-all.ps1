@@ -9,12 +9,12 @@ $ErrorActionPreference = "Continue"
 $Root = Split-Path -Parent $PSScriptRoot
 
 $repos = @(
-    @{ Path = Join-Path $Root "back-abonnement"; Label = "back-abonnement" },
-    @{ Path = Join-Path $Root "abonnement"; Label = "abonnement" },
-    @{ Path = Join-Path $Root "ct\back-ct"; Label = "back-ct" },
-    @{ Path = Join-Path $Root "ct\front-ct"; Label = "front-ct" },
-    @{ Path = Join-Path $Root "ct\custom-back-ct"; Label = "custom-back-ct" },
-    @{ Path = Join-Path $Root "mobile-ab-ct"; Label = "mobile-ab-ct" }
+    @{ Path = Join-Path $Root "strapi-abonnement-numerique"; Label = "strapi-abonnement-numerique" },
+    @{ Path = Join-Path $Root "next-abonnement-numerique"; Label = "abonnement" },
+    @{ Path = Join-Path $Root "strapi-journal-numerique"; Label = "strapi-journal-numerique" },
+    @{ Path = Join-Path $Root "next-journal-numerique"; Label = "next-journal-numerique" },
+    @{ Path = Join-Path $Root "react-dashboard-journal-numerique"; Label = "react-dashboard-journal-numerique" },
+    @{ Path = Join-Path $Root "expo-abonnement-numerique"; Label = "expo-abonnement-numerique" }
 )
 
 $failed = @()

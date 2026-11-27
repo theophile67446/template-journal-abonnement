@@ -34,7 +34,7 @@ const config: Core.Config.Middlewares = [
     config: {
       origin: [
         process.env.FRONTEND_URL || 'http://localhost:3000',
-        'https://abonnement-cameroun-tribune-rknl.vercel.app',
+        'https://next-abonnement-numerique-rknl.vercel.app',
         'https://srv1603650.hstgr.cloud',
         'https://srv1603650.hstgr.cloud:444',
         'https://srv1603650.hstgr.cloud:446',

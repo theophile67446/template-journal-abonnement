@@ -6,8 +6,8 @@ Une API de recherche **consolidée** a été implémentée pour unifier la reche
 
 **Statut** : ✅ Implémentation complète  
 **Date** : 2026-05-29  
-**Backend** : Strapi v5 (back-ct)  
-**Frontend** : Next.js 15 (front-ct)
+**Backend** : Strapi v5 (strapi-journal-numerique)  
+**Frontend** : Next.js 15 (next-journal-numerique)
 
 ---
 
@@ -79,7 +79,7 @@ curl "http://localhost:1337/api/search?q=cameroon&limit=30"
 #### Permissions
 
 - **Public** : ✅ Oui (pas d'authentification requise)
-- Configuré dans `back-ct/src/index.ts` : `"api::search.search.find"`
+- Configuré dans `strapi-journal-numerique/src/index.ts` : `"api::search.search.find"`
 
 ---
 
@@ -122,7 +122,7 @@ export default function SearchExample() {
 
 ## Fichiers créés / modifiés
 
-### Backend (back-ct)
+### Backend (strapi-journal-numerique)
 
 **Créés :**
 - ✅ `src/api/search/routes/search.ts` — Route API
@@ -132,7 +132,7 @@ export default function SearchExample() {
 **Modifiés :**
 - ✅ `src/index.ts` — Ajout permission publique pour `api::search.search.find`
 
-### Frontend (front-ct)
+### Frontend (next-journal-numerique)
 
 **Créés :**
 - ✅ `documentation/SEARCH_API_INTEGRATION.md` — Guide intégration frontend
@@ -234,7 +234,7 @@ const { results } = useConsolidatedSearch(query);
 
 1. **Strapi doit tourner** :
 ```bash
-cd back-ct && npm run develop
+cd strapi-journal-numerique && npm run develop
 ```
 
 2. **Tester l'endpoint** :
@@ -244,7 +244,7 @@ curl "http://localhost:1337/api/search?q=cameroon&limit=30"
 
 3. **Frontend test** (optionnel) :
 ```bash
-cd front-ct && npm run dev
+cd next-journal-numerique && npm run dev
 # Ouvrir http://localhost:3000/recherche
 # Taper une recherche
 ```
@@ -264,11 +264,11 @@ curl -s "https://srv1603650.hstgr.cloud:1338/api/search?q=test&limit=20" | jq .
 L'API est déployée automatiquement lors du build Docker :
 
 ```bash
-cd /tmp/back-ct
+cd /tmp/strapi-journal-numerique
 git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
 cd /opt/ct
-docker compose up -d --no-deps strapi-ct
+docker compose up -d --no-deps strapi-journal-numerique
 ```
 
 La route `/api/search` est publique et ne nécessite pas de permissions supplémentaires.
@@ -294,8 +294,8 @@ La route `/api/search` est publique et ne nécessite pas de permissions supplém
 
 ## Documentation
 
-- **Backend** : `back-ct/src/api/search/SEARCH_API.md`
-- **Frontend** : `front-ct/documentation/SEARCH_API_INTEGRATION.md`
+- **Backend** : `strapi-journal-numerique/src/api/search/SEARCH_API.md`
+- **Frontend** : `next-journal-numerique/documentation/SEARCH_API_INTEGRATION.md`
 - **Ce fichier** : `SEARCH_IMPLEMENTATION.md`
 
 ---

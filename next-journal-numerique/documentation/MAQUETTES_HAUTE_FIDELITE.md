@@ -4,7 +4,7 @@
 **Référence** : CT-DOC-DESIGN-002  
 **Version** : 1.0  
 **Date** : Mai 2026  
-**Statut** : Document de référence UI — basé sur le code front-ct, abonnement et mobile-ab-ct  
+**Statut** : Document de référence UI — basé sur le code next-journal-numerique, abonnement et expo-abonnement-numerique  
 **Complément** : [CHARTE_UX_UI_DESIGN_SYSTEM.md](CHARTE_UX_UI_DESIGN_SYSTEM.md) (tokens, typographie, composants)
 
 > Toutes les maquettes utilisent les tokens réels : `#0A8A43` (vert CT), `#F21F26` (rouge CT),  
@@ -925,5 +925,5 @@ DESKTOP (≥1024px)           TABLET (768–1023px)         MOBILE (<768px)
 ---
 
 *CT-DOC-DESIGN-002 — Maquettes Haute Fidélité — Mai 2026*  
-*Basé sur le code source front-ct, abonnement et mobile-ab-ct*  
+*Basé sur le code source next-journal-numerique, abonnement et expo-abonnement-numerique*  
 *Tokens de design : [CHARTE_UX_UI_DESIGN_SYSTEM.md](CHARTE_UX_UI_DESIGN_SYSTEM.md)*

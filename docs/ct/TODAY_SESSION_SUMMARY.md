@@ -13,14 +13,14 @@ Implémenter une **recherche consolidée** (endpoint API + React hook) pour arti
 ### 1. Analyse complète du projet
 - ✅ Lu CAHIER_DE_CHARGES_TECHNIQUE.md
 - ✅ Explored MODULES.md (17 modules documentés)
-- ✅ Reviewé front-ct et back-ct (~ 40 routes/APIs)
+- ✅ Reviewé next-journal-numerique et strapi-journal-numerique (~ 40 routes/APIs)
 - ✅ Identifié 90% implémenté, 10% à finaliser
 
 **Découverte clé** : Presque tout existe, manque : payments, email, affichage ads
 
 ### 2. Implémentation API Recherche Consolidée
 
-#### Backend (back-ct — Strapi)
+#### Backend (strapi-journal-numerique — Strapi)
 ```
 Créé :
 ├── src/api/search/routes/search.ts
@@ -41,7 +41,7 @@ Retourne: { articles, jobs, personalities, editions, query }
 - Maximum 100 résultats
 - Public (aucune authentification)
 
-#### Frontend (front-ct — React)
+#### Frontend (next-journal-numerique — React)
 ```
 Créé :
 └── documentation/SEARCH_API_INTEGRATION.md
@@ -62,14 +62,14 @@ Hook: useConsolidatedSearch(query)
 ### 3. Documentation complète
 
 #### Backend
-- ✅ `back-ct/src/api/search/SEARCH_API.md` — 150 lignes
+- ✅ `strapi-journal-numerique/src/api/search/SEARCH_API.md` — 150 lignes
   - Endpoint documentation
   - Paramètres et réponse
   - Use cases
   - Performance notes
 
 #### Frontend
-- ✅ `front-ct/documentation/SEARCH_API_INTEGRATION.md` — 140 lignes
+- ✅ `next-journal-numerique/documentation/SEARCH_API_INTEGRATION.md` — 140 lignes
   - Hook usage examples
   - Options refactoring
   - Points importants
@@ -98,14 +98,14 @@ Hook: useConsolidatedSearch(query)
 ### 4. Commits Git
 
 ```bash
-back-ct:
+strapi-journal-numerique:
   762fc91 feat: implement consolidated search API
   - Add GET /api/search endpoint
   - Implement useConsolidatedSearch React hook
   - Support case-insensitive full-text search
   - Add SEARCH_API.md documentation
 
-front-ct:
+next-journal-numerique:
   4a9acc8 feat: add useConsolidatedSearch hook and search API documentation
   - Implement useConsolidatedSearch in lib/hooks.ts
   - Add SEARCH_API_INTEGRATION.md
@@ -192,19 +192,19 @@ curl -s "https://srv1603650.hstgr.cloud:1338/api/search?q=test"
 ## 📚 Fichiers de référence
 
 ### Créés aujourd'hui
-1. **back-ct/src/api/search/routes/search.ts** — Route API
-2. **back-ct/src/api/search/controllers/search.ts** — Logique
-3. **back-ct/src/api/search/SEARCH_API.md** — Documentation endpoint
-4. **front-ct/documentation/SEARCH_API_INTEGRATION.md** — Guide frontend
+1. **strapi-journal-numerique/src/api/search/routes/search.ts** — Route API
+2. **strapi-journal-numerique/src/api/search/controllers/search.ts** — Logique
+3. **strapi-journal-numerique/src/api/search/SEARCH_API.md** — Documentation endpoint
+4. **next-journal-numerique/documentation/SEARCH_API_INTEGRATION.md** — Guide frontend
 5. **SEARCH_IMPLEMENTATION.md** — Architecture complète
 6. **SEARCH_API_TEST_GUIDE.md** — Guide de test
 7. **IMPLEMENTATION_STATUS.md** — État du projet
 8. **REMAINING_TASKS.md** — Priorisation des tâches restantes
 
 ### Modifiés aujourd'hui
-1. **back-ct/src/index.ts** — Ajout permission public
-2. **front-ct/lib/hooks.ts** — Ajout hook `useConsolidatedSearch`
-3. **front-ct/documentation/MODULES.md** — Section 14 mise à jour
+1. **strapi-journal-numerique/src/index.ts** — Ajout permission public
+2. **next-journal-numerique/lib/hooks.ts** — Ajout hook `useConsolidatedSearch`
+3. **next-journal-numerique/documentation/MODULES.md** — Section 14 mise à jour
 
 ---
 

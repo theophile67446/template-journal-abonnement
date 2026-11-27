@@ -2,7 +2,7 @@
  * Catalogue produits SOPECAM — whitelist serveur (landing /promote).
  *
  * Sync manuelle avec le front :
- *   `ct/front-ct/lib/sopecam-offer/content.ts` (prompts 2.1 / 3.1)
+ *   `ct/next-journal-numerique/lib/sopecam-offer/content.ts` (prompts 2.1 / 3.1)
  *
  * Source métier : `ct/documentation/prompts-landing-sopecam-abonnement.md` Annexe A
  */

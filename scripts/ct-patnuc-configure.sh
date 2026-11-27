@@ -58,7 +58,7 @@ else:
     volumes:
       - patnuc_strapi_uploads:/app/public/uploads
     networks:
-      - ct-net
+      - journal-numerique-net
       - traefik-net
 
 """
@@ -82,8 +82,8 @@ t = open(traefik_p, encoding='utf-8').read()
 if 'ct-strapi-patnuc:' in t:
     print("[traefik.yml] entrypoint deja present, skip")
 else:
-    anchor = '  ct-strapi-ct:\n    address: ":1338"\n'
-    assert anchor in t, "ancre entrypoint ct-strapi-ct introuvable"
+    anchor = '  ct-strapi-journal-numerique:\n    address: ":1338"\n'
+    assert anchor in t, "ancre entrypoint ct-strapi-journal-numerique introuvable"
     t = t.replace(anchor, anchor + '  ct-strapi-patnuc:\n    address: ":1339"\n', 1)
     print("[traefik.yml] entrypoint ct-strapi-patnuc:1339 ajoute")
 open(traefik_p, 'w', encoding='utf-8').write(t)

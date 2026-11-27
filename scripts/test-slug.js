@@ -1,1 +1,1 @@
-fetch("http://strapi-ct:1337/api/articles?filters[isPremium][$eq]=true&pagination[pageSize]=3&fields[0]=slug&fields[1]=title").then(r=>r.json()).then(j=>j.data.forEach(a=>console.log(a.slug, "|", a.title))).catch(e=>console.error(e));
+fetch("http://strapi-journal-numerique:1337/api/articles?filters[isPremium][$eq]=true&pagination[pageSize]=3&fields[0]=slug&fields[1]=title").then(r=>r.json()).then(j=>j.data.forEach(a=>console.log(a.slug, "|", a.title))).catch(e=>console.error(e));

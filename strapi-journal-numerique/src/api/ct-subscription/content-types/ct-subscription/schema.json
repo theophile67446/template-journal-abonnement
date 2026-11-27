@@ -5,7 +5,7 @@
     "singularName": "ct-subscription",
     "pluralName": "ct-subscriptions",
     "displayName": "CT Subscription",
-    "description": "Abonnements des lecteurs front-ct"
+    "description": "Abonnements des lecteurs next-journal-numerique"
   },
   "options": {
     "draftAndPublish": false

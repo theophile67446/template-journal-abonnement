@@ -10,10 +10,10 @@
 
 | Zone | État actuel | Cible |
 |------|-------------|-------|
-| `ct/front-ct/src-pages/UserAccount.tsx` | **9 onglets, quasi tout en mock** (`userData`, `savedArticles`, `readHistory`, `invoices`…) | **Ne plus servir de hub** — `/account` redirige déjà vers abonnement (`app/account/page.tsx`) |
+| `ct/next-journal-numerique/src-pages/UserAccount.tsx` | **9 onglets, quasi tout en mock** (`userData`, `savedArticles`, `readHistory`, `invoices`…) | **Ne plus servir de hub** — `/account` redirige déjà vers abonnement (`app/account/page.tsx`) |
 | Favoris CT réels | **Fonctionnels** via `useFavorites` + `/favorites` (localStorage navigateur) | Persistance compte abonné (Phases 5.1 → 5.3) + menu Édition numérique (4.2) |
 | Historique CT réel | **Partiel** : `useReadingHistory` ne stocke que des **rubriques visitées**, pas des articles | Nouveau modèle article + UI (Phases 5.1 → 5.3) |
-| Espace abonné web | **Fonctionnel** (Strapi / `back-abonnement`, session `ct-session`) | Hub unique + section **Édition numérique** pour le reste |
+| Espace abonné web | **Fonctionnel** (Strapi / `strapi-abonnement-numerique`, session `ct-session`) | Hub unique + section **Édition numérique** pour le reste |
 
 ### Écart critique à corriger
 
@@ -36,8 +36,8 @@ Légende **État abonnement** : `OK` = implémenté et branché · `À créer` =
 | Option CT (`UserAccount`) | Sous-fonctionnalités | État CT | Destination abonnement | État abonnement | Source données cible | Priorité | Rendre fonctionnel (prompts) |
 |---|---|---|---|---|---|---|---|
 | **Tableau de bord** | Stats (articles lus, sauvegardés, abonnement, paiement) | Mock | `/espace-abonne` (`UserDashboard`) | OK | Strapi : `subscribers`, `subscriptions`, `editions`, `notifications`, `devices` | P0 | — (déjà fonctionnel côté abonnement) |
-| | Lectures récentes (liste articles) | Mock | `/espace-abonne/edition-numerique/historique` | À créer | `subscriber-activity` / `reading-history` (back-abonnement) | P1 | 5.1 → 5.2 → 5.3 |
-| | Articles sauvegardés (aperçu) | Mock | `/espace-abonne/edition-numerique/favoris` | À créer | `subscriber-activity` / `favorites` (back-abonnement) | P1 | 5.1 → 5.2 → 5.3 |
+| | Lectures récentes (liste articles) | Mock | `/espace-abonne/edition-numerique/historique` | À créer | `subscriber-activity` / `reading-history` (strapi-abonnement-numerique) | P1 | 5.1 → 5.2 → 5.3 |
+| | Articles sauvegardés (aperçu) | Mock | `/espace-abonne/edition-numerique/favoris` | À créer | `subscriber-activity` / `favorites` (strapi-abonnement-numerique) | P1 | 5.1 → 5.2 → 5.3 |
 | | Résumé abonnement | Mock | `/espace-abonne/abonnement` | OK | Strapi : `subscriptions`, `subscription-offers` | P0 | — |
 | **Mon Kiosque** (`library`) | Bibliothèque PDF / lecteur | Partiel (éditions Strapi + `localStorage` `ct_purchased_editions` + IDs par défaut hardcodés) | `/espace-abonne/kiosque` (+ `/kiosque/[type]`) | OK | Strapi : `editions`, `edition-types`, droits via `subscriptions` | P0 | — (abonnement = source de vérité) |
 | | Lien header « Kiosque » | Redirect externe | `/espace-abonne/kiosque` | OK | idem | P0 | — |
@@ -139,10 +139,10 @@ Ordre recommandé (aligné `promp-synchronisation.md`) :
 
 | Rôle | Chemin |
 |---|---|
-| Mock complet (à ne pas exposer) | `ct/front-ct/src-pages/UserAccount.tsx` |
-| Redirect compte | `ct/front-ct/app/account/page.tsx` |
-| Favoris fonctionnels CT | `ct/front-ct/hooks/useFavorites.ts`, `src-pages/Favorites.tsx` |
-| Historique partiel CT | `ct/front-ct/hooks/useReadingHistory.ts` |
+| Mock complet (à ne pas exposer) | `ct/next-journal-numerique/src-pages/UserAccount.tsx` |
+| Redirect compte | `ct/next-journal-numerique/app/account/page.tsx` |
+| Favoris fonctionnels CT | `ct/next-journal-numerique/hooks/useFavorites.ts`, `src-pages/Favorites.tsx` |
+| Historique partiel CT | `ct/next-journal-numerique/hooks/useReadingHistory.ts` |
 | Sidebar abonnement | `abonnement/components/UserSidebar.tsx` |
 | Pages abonné | `abonnement/app/(user)/espace-abonne/**` |
 | Données Strapi | `abonnement/lib/api.ts` (`fetchAppData`) |

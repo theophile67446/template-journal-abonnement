@@ -57,10 +57,10 @@ RÔLE → CONTEXTE → FICHIERS À LIRE → TÂCHE → CONTRAINTES → LIVRABLES
 
 | Variable | Usage | Exemple |
 |---|---|---|
-| `STRAPI_URL` | Backend Strapi abonnement | `http://strapi:1337` |
+| `STRAPI_URL` | Backend Strapi abonnement | `http://strapi-abonnement-numerique:1337` |
 | `STRAPI_API_TOKEN` | Token API Strapi | `...` |
 | `NEXT_PUBLIC_STRAPI_URL` | URL publique Strapi | `https://srv1603650.hstgr.cloud:1337` |
-| `NEXT_PUBLIC_CT_URL` | URL front-ct | `https://srv1603650.hstgr.cloud` |
+| `NEXT_PUBLIC_CT_URL` | URL next-journal-numerique | `https://srv1603650.hstgr.cloud` |
 | `NEXT_PUBLIC_R2_PUBLIC_URL` | URL publique R2/CloudFront **(existant)** | `https://d2xsxph8kpxj0f.cloudfront.net` |
 | `R2_ENDPOINT` | Endpoint S3 R2 **(nouveau)** | `https://<accountid>.r2.cloudflarestorage.com` |
 | `R2_ACCESS_KEY_ID` | Clé d'accès R2 **(nouveau)** | `...` |

@@ -1,4 +1,4 @@
-const u = "http://strapi-ct:1337/api/articles?filters[isPremium][$eq]=true&pagination[pageSize]=1";
+const u = "http://strapi-journal-numerique:1337/api/articles?filters[isPremium][$eq]=true&pagination[pageSize]=1";
 fetch(u).then(r=>r.json()).then(j=>{
   const a=j.data[0];
   if (!a) { console.log("No premium article found"); return; }

@@ -1,5 +1,5 @@
 /**
- * CT-DOC-SPONSOR-001 — Articles sponsorisés (front-ct)
+ * CT-DOC-SPONSOR-001 — Articles sponsorisés (next-journal-numerique)
  * Build-time : NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true
  */
 

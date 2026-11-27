@@ -34,7 +34,7 @@ const BRANCHES = [
 ];
 
 const INSTITUTIONS = [
-  // Exécutif — abréviations cohérentes avec governmentData.ts et les filtres front-ct
+  // Exécutif — abréviations cohérentes avec governmentData.ts et les filtres next-journal-numerique
   { value: "Présidence de la République", label: "Présidence de la République" },
   { value: "Primature",                  label: "Primature" },
   { value: "Exécutif",                  label: "Exécutif" },

@@ -3,7 +3,7 @@
 **Référence** : CT-DOC-SEC-001  
 **Version** : 1.0  
 **Date** : Mai 2026  
-**Périmètre** : back-abonnement · back-ct · front-abonnement · front-ct · mobile-ab-ct · infrastructure VPS
+**Périmètre** : strapi-abonnement-numerique · strapi-journal-numerique · front-abonnement · next-journal-numerique · expo-abonnement-numerique · infrastructure VPS
 
 ---
 
@@ -12,8 +12,8 @@
 1. [Architecture de sécurité globale](#1-architecture-de-sécurité-globale)
 2. [Authentification & Sessions](#2-authentification--sessions)
 3. [Gestion des mots de passe](#3-gestion-des-mots-de-passe)
-4. [Sécurité API — back-abonnement](#4-sécurité-api--back-abonnement)
-5. [Sécurité API — back-ct](#5-sécurité-api--back-ct)
+4. [Sécurité API — strapi-abonnement-numerique](#4-sécurité-api--strapi-abonnement-numerique)
+5. [Sécurité API — strapi-journal-numerique](#5-sécurité-api--strapi-journal-numerique)
 6. [Permissions par rôle](#6-permissions-par-rôle)
 7. [Sécurité réseau & infrastructure](#7-sécurité-réseau--infrastructure)
 8. [Protection des données](#8-protection-des-données)
@@ -40,11 +40,11 @@ Internet
 │  Ports publics : 443 (abonnement) · 444 (CT)     │
 │  Ports API    : 1337 (abonnement) · 1338 (CT)    │
 └─────────────────┬───────────────────────────────┘
-                  │ Réseau Docker ct-net (interne)
+                  │ Réseau Docker journal-numerique-net (interne)
     ┌─────────────┼─────────────────┐
     ▼             ▼                 ▼
 ┌────────┐  ┌──────────┐  ┌────────────┐
-│front-ct│  │back-ab   │  │back-ct     │
+│next-journal-numerique│  │back-ab   │  │strapi-journal-numerique     │
 │:3000   │  │:1337     │  │:1337       │
 └────────┘  └────┬─────┘  └─────┬──────┘
                  │               │
@@ -57,7 +57,7 @@ Internet
 
 **Principes appliqués :**
 - Les bases de données **ne publient aucun port** sur l'hôte VPS
-- Toute communication inter-conteneurs passe par `ct-net` (réseau Docker privé)
+- Toute communication inter-conteneurs passe par `journal-numerique-net` (réseau Docker privé)
 - La terminaison TLS est assurée par Nginx — les backends communiquent en HTTP simple en interne
 - Chaque backend a sa propre base de données isolée
 
@@ -66,9 +66,9 @@ Internet
 | Port VPS | Service | Exposition |
 |---|---|---|
 | 443 | Nginx → front-abonnement | Public |
-| 444 | Nginx → front-ct | Public |
-| 1337 | Nginx → back-abonnement API | Public (API) |
-| 1338 | Nginx → back-ct API | Public (API) |
+| 444 | Nginx → next-journal-numerique | Public |
+| 1337 | Nginx → strapi-abonnement-numerique API | Public (API) |
+| 1338 | Nginx → strapi-journal-numerique API | Public (API) |
 | 22 | SSH VPS | Restreint (clé SSH) |
 | 3306 | MySQL | ❌ Non exposé |
 
@@ -76,7 +76,7 @@ Internet
 
 ## 2. Authentification & Sessions
 
-### 2.1 Back-abonnement — Système custom JWT
+### 2.1 strapi-abonnement-numerique — Système custom JWT
 
 Le backend abonnement n'utilise **pas** le système d'authentification natif Strapi. Il implémente un système JWT maison via le frontend Next.js.
 
@@ -120,7 +120,7 @@ Set-Cookie: session (httpOnly, secure, sameSite: lax, maxAge: 30 jours)
 }
 ```
 
-#### Headers d'identification (back-abonnement)
+#### Headers d'identification (strapi-abonnement-numerique)
 
 Le frontend injecte l'identité dans chaque requête vers le backend via des headers HTTP :
 
@@ -132,7 +132,7 @@ X-Account-Email: {email} (optionnel, pour audit)
 
 Ces headers sont **vérifiés par le middleware `auth-check`** à chaque requête.
 
-### 2.2 Back-ct — Strapi Users & Permissions
+### 2.2 strapi-journal-numerique — Strapi Users & Permissions
 
 Le backend CT éditorial utilise le système natif Strapi :
 
@@ -184,7 +184,7 @@ Les anciens mots de passe en clair sont **migrés automatiquement** vers bcrypt 
 
 Le champ `tokenHash` des réinitialisations est aussi stocké en bcrypt — jamais en clair.
 
-### 3.2 Politique de mot de passe (back-abonnement)
+### 3.2 Politique de mot de passe (strapi-abonnement-numerique)
 
 Vérifiée côté backend dans `assertPasswordPolicy()` :
 
@@ -258,7 +258,7 @@ await strapi.documents(subscriberUid).update({
 
 ---
 
-## 4. Sécurité API — back-abonnement
+## 4. Sécurité API — strapi-abonnement-numerique
 
 ### 4.1 Stack middleware (ordre d'exécution)
 
@@ -355,7 +355,7 @@ Vérifié à chaque requête qui inclut `X-Account-Id` + `X-Account-Type` :
 ```typescript
 origin: [
   process.env.FRONTEND_URL || 'http://localhost:3000',
-  'https://abonnement-cameroun-tribune-rknl.vercel.app',
+  'https://next-abonnement-numerique-rknl.vercel.app',
   'https://srv1603650.hstgr.cloud',
 ],
 methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
@@ -363,7 +363,7 @@ headers: ['Content-Type', 'Authorization', 'Accept', 'Range',
           'X-Account-Id', 'X-Account-Type'],
 ```
 
-### 4.5 Content Security Policy (back-abonnement)
+### 4.5 Content Security Policy (strapi-abonnement-numerique)
 
 ```
 connect-src: 'self' https:
@@ -384,7 +384,7 @@ upgradeInsecureRequests: désactivé (null)
 
 ---
 
-## 5. Sécurité API — back-ct
+## 5. Sécurité API — strapi-journal-numerique
 
 ### 5.1 Middlewares actifs
 
@@ -396,7 +396,7 @@ strapi::favicon · strapi::public
 
 **Pas de middleware custom** : ni `auth-check`, ni `rate-limit`.
 
-### 5.2 Content Security Policy (back-ct)
+### 5.2 Content Security Policy (strapi-journal-numerique)
 
 Configurée pour autoriser CKEditor (éditeur de texte riche de l'admin Strapi) :
 
@@ -407,7 +407,7 @@ img-src:     'self' data: blob: market-assets.strapi.io
 media-src:   'self' data: blob:
 ```
 
-### 5.3 Modèle de permissions back-ct
+### 5.3 Modèle de permissions strapi-journal-numerique
 
 Basé sur le système natif **Strapi Users & Permissions** :
 
@@ -421,7 +421,7 @@ La logique paywall (`isPremium: true`) est **entièrement côté frontend Next.j
 
 ## 6. Permissions par rôle
 
-### 6.1 Back-abonnement
+### 6.1 strapi-abonnement-numerique
 
 | Rôle | Périmètre |
 |---|---|
@@ -429,7 +429,7 @@ La logique paywall (`isPremium: true`) est **entièrement côté frontend Next.j
 | **Abonné** (`subscriber`) | Lecture/mise à jour de son propre profil, gestion de ses appareils, ses notifications, ses tickets support, lecture du kiosque actif, renouvellement |
 | **Admin** (`admin`) | CRUD complet sur tous les content types, gestion des abonnés, envoi de notifications, reset de mots de passe, configuration plateforme |
 
-### 6.2 Back-ct
+### 6.2 strapi-journal-numerique
 
 | Rôle | Périmètre |
 |---|---|
@@ -451,25 +451,25 @@ Un abonné **ne peut pas accéder aux données d'un autre abonné**. L'isolation
 ### 7.1 Réseau Docker
 
 ```yaml
-# ct-net — réseau bridge interne
+# journal-numerique-net — réseau bridge interne
 networks:
-  ct-net:
+  journal-numerique-net:
     driver: bridge
 
 # MySQL : aucun port publié
 services:
   mysql-ab:
-    networks: [ct-net]
+    networks: [journal-numerique-net]
     # ports: non défini → inaccessible depuis l'hôte
 ```
 
-Les bases de données ne sont accessibles que depuis les conteneurs du même réseau `ct-net`.
+Les bases de données ne sont accessibles que depuis les conteneurs du même réseau `journal-numerique-net`.
 
 ### 7.2 TLS / HTTPS
 
 - Certificats gérés par Nginx (Let's Encrypt recommandé)
 - Tous les endpoints publics servis en HTTPS
-- `upgradeInsecureRequests` désactivé côté back-abonnement (Nginx gère la redirection)
+- `upgradeInsecureRequests` désactivé côté strapi-abonnement-numerique (Nginx gère la redirection)
 - Cookies session avec flag `Secure` (HTTPS uniquement en production)
 
 ### 7.3 Accès SSH au VPS
@@ -554,7 +554,7 @@ Chaque requête HTTP entrante est loguée automatiquement :
 
 Niveaux : `debug` · `info` · `warn` · `error`
 
-### 9.2 Table `activity-log` (back-abonnement)
+### 9.2 Table `activity-log` (strapi-abonnement-numerique)
 
 Les actions significatives des abonnés et admins sont enregistrées dans `activity-log` :
 
@@ -591,7 +591,7 @@ Les tâches planifiées produisent des logs structurés :
 
 ## 10. Tâches planifiées (Cron)
 
-Définies dans `back-abonnement/config/cron-tasks.ts` :
+Définies dans `strapi-abonnement-numerique/config/cron-tasks.ts` :
 
 ### 10.1 Toutes les heures — `0 * * * *`
 
@@ -690,8 +690,8 @@ Via `subscriber.deletedAt = datetime` :
 
 | Élément | Criticité | Fréquence recommandée |
 |---|---|---|
-| Base MySQL `strapi_ab` (back-abonnement) | **Critique** | Quotidien + avant chaque déploiement |
-| Base MySQL `strapi_ct` (back-ct) | **Critique** | Quotidien + avant chaque déploiement |
+| Base MySQL `strapi_ab` (strapi-abonnement-numerique) | **Critique** | Quotidien + avant chaque déploiement |
+| Base MySQL `strapi_ct` (strapi-journal-numerique) | **Critique** | Quotidien + avant chaque déploiement |
 | Uploads Strapi (`/public/uploads/`) | **Haute** | Quotidien ou synchronisation vers S3/R2 |
 | Fichiers `.env` de production | **Critique** | Stockage sécurisé hors VPS (coffre-fort) |
 | `docker-compose.vps.yml` + `nginx.vps.conf` | Moyenne | Dans le dépôt Git |
@@ -813,7 +813,7 @@ Le compteur est perdu à chaque redémarrage Strapi. Un redémarrage ciblé cont
 → **Action** : migrer vers un store Redis partagé (`ioredis` + `koa-ratelimit`).
 
 **3. Paywall côté frontend uniquement**  
-Les articles `isPremium: true` sont accessibles directement via l'API back-ct sans authentification. Un utilisateur averti peut lire le contenu premium via l'API.  
+Les articles `isPremium: true` sont accessibles directement via l'API strapi-journal-numerique sans authentification. Un utilisateur averti peut lire le contenu premium via l'API.  
 → **Action** : implémenter un contrôleur custom Strapi qui masque `body` si `isPremium: true` et JWT absent/invalide.
 
 ### 15.2 Lacunes importantes
@@ -826,9 +826,9 @@ Sur mobile, après un changement de mot de passe réussi, la session reste activ
 La page web indique "Aucune contrainte de complexité" alors que le backend impose majuscule + chiffre.  
 → **Action** : supprimer ce message trompeur et afficher les critères réels.
 
-**6. back-ct sans rate limiting**  
-Les endpoints `/api/auth/local` et `/api/auth/local/register` de back-ct ne sont pas protégés contre le brute-force.  
-→ **Action** : ajouter un middleware rate-limit similaire à back-abonnement.
+**6. strapi-journal-numerique sans rate limiting**  
+Les endpoints `/api/auth/local` et `/api/auth/local/register` de strapi-journal-numerique ne sont pas protégés contre le brute-force.  
+→ **Action** : ajouter un middleware rate-limit similaire à strapi-abonnement-numerique.
 
 **7. SMS et WhatsApp non implémentés**  
 Le schéma `password_resets.method` inclut `sms` et `whatsapp`, et `subscriber.preferredResetChannel` expose ces options. Appeler ces canaux lève une erreur.  
@@ -862,4 +862,4 @@ Le droit à la portabilité (RGPD Art. 20) n'est pas implémenté.
 ---
 
 *Référence* : CT-DOC-SEC-001 | *Dernière mise à jour* : Mai 2026  
-*Sources* : `back-abonnement/src/middlewares/`, `back-abonnement/config/`, `back-abonnement/src/api/password-reset/`, `abonnement/lib/session.ts`, `docker-compose.vps.yml`
+*Sources* : `strapi-abonnement-numerique/src/middlewares/`, `strapi-abonnement-numerique/config/`, `strapi-abonnement-numerique/src/api/password-reset/`, `abonnement/lib/session.ts`, `docker-compose.vps.yml`

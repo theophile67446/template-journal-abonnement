@@ -583,7 +583,7 @@ Depuis n'importe quelle page CT :
     │
     └── [Publier] → Article en ligne immédiatement
                     «API CT revalide le cache Next.js»
-                    → Article visible sur le site front-ct en < 60 secondes
+                    → Article visible sur le site next-journal-numerique en < 60 secondes
 ```
 
 ---
@@ -610,7 +610,7 @@ Si > 10s : message d'erreur + bouton "Réessayer"
 
 | Situation | Message affiché | Action proposée |
 |---|---|---|
-| API back-ct indisponible | "Contenu temporairement indisponible" | Bouton "Actualiser" |
+| API strapi-journal-numerique indisponible | "Contenu temporairement indisponible" | Bouton "Actualiser" |
 | Article non trouvé (404) | "Cet article n'existe plus ou a été déplacé" | Lien vers Accueil |
 | Accès non autorisé (401) | "Reconnectez-vous pour accéder à ce contenu" | Bouton "Se connecter" |
 | Erreur paiement | "Votre paiement n'a pas pu être traité" | "Réessayer" + contact support |
@@ -697,7 +697,7 @@ ENTRÉE UTILISATEUR
                     │
                     ▼
              ✦ Connecté ?
-             ├─ Oui → [Page Abonnement CT]
+             ├─ Oui → [Page next-abonnement-numerique]
              │              │
              │         [Redirection Paiement
              │          Plateforme Abonnement]

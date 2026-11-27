@@ -36,7 +36,7 @@
 
 | Environnement | URL |
 |---|---|
-| Production (interne Docker) | `http://strapi-ct:1337` |
+| Production (interne Docker) | `http://strapi-journal-numerique:1337` |
 | Production (externe HTTPS) | `https://srv1603650.hstgr.cloud:1338` |
 | Développement local | `http://localhost:1337` |
 

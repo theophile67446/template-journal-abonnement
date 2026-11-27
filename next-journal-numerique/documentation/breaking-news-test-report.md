@@ -2,9 +2,9 @@
 
 > **Livrable** : PROMPT 6.3 (gate ticker avant bandeau/hero/popup)  
 > **Date** : 2026-06-11  
-> **Périmètre** : `front-ct` — section **Ticker** uniquement  
+> **Périmètre** : `next-journal-numerique` — section **Ticker** uniquement  
 > **Environnements** :
-> - Build local : `ct/front-ct` (Node / Next.js 16.2.6)
+> - Build local : `ct/next-journal-numerique` (Node / Next.js 16.2.6)
 > - Runtime : `http://localhost:444` (dev, `NEXT_PUBLIC_STRAPI_URL` → staging Strapi)
 > - Données : `https://srv1603650.hstgr.cloud:1338` (4 breaking actifs, 1 article `isBreaking`)
 
@@ -14,7 +14,7 @@
 
 | Commande | Résultat | Notes |
 |----------|----------|-------|
-| `npm run build` (front-ct) | **OK** | Exit 0 — compilation Turbopack réussie, 19 routes générées |
+| `npm run build` (next-journal-numerique) | **OK** | Exit 0 — compilation Turbopack réussie, 19 routes générées |
 | `npx tsc --noEmit` | **Partiel** | Next build skip la validation TS (`next.config`) ; erreurs `.next/dev/types` artefacts dev — non bloquant prod build |
 
 Avertissements build (non bloquants) : config `eslint` deprecated, lockfiles multiples, fetch Strapi indisponible pendant SSG (`ECONNREFUSED` sur `/` en build offline).
@@ -60,7 +60,7 @@ Avertissements build (non bloquants) : config `eslint` deprecated, lockfiles mul
 ## Script de smoke test
 
 ```bash
-cd ct/front-ct
+cd ct/next-journal-numerique
 node scripts/ticker-smoke-test.mjs
 ```
 
@@ -72,7 +72,7 @@ Variables optionnelles : `NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:
 
 | Critère gate | Statut |
 |--------------|--------|
-| Build front-ct passe | **OK** |
+| Build next-journal-numerique passe | **OK** |
 | 10/10 tests ticker documentés | **OK** |
 | Prêt pour PROMPT 7.x (bandeau / hero / popup) | **OUI** |
 

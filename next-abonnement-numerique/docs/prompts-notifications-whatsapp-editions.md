@@ -2,7 +2,7 @@
 
 > **Fichier** : `abonnement/docs/prompts-notifications-whatsapp-editions.md`  
 > **Cahier des charges source** : [`../../cahier-des-charges-notifications-whatsapp-editions.md`](../../cahier-des-charges-notifications-whatsapp-editions.md)  
-> **Projet** : `abonnement/` (Next.js 16, App Router) + `back-abonnement/` (Strapi)  
+> **Projet** : `abonnement/` (Next.js 16, App Router) + `strapi-abonnement-numerique/` (Strapi)  
 > **Règle d'usage** : exécuter **un seul prompt à la fois**. Ne passer au suivant qu'après validation de la checklist du prompt courant.  
 > **Contrainte impérative** : l'email existant reste le canal par défaut. Aucune régression sur le lifecycle édition existant.
 
@@ -44,12 +44,12 @@ RÔLE → CONTEXTE → FICHIERS À LIRE → TÂCHE → CONTRAINTES → LIVRABLES
 
 | Surface | Fichier / route | Comportement à préserver |
 |---|---|---|
-| Lifecycle édition Strapi | `back-abonnement/src/api/edition/content-types/edition/lifecycles.ts` | Déclenchement création publiée + brouillon → publié |
+| Lifecycle édition Strapi | `strapi-abonnement-numerique/src/api/edition/content-types/edition/lifecycles.ts` | Déclenchement création publiée + brouillon → publié |
 | Envoi email existant | Fonction envoi template `new_edition_highlight` | Envoi batché aux abonnés actifs, template, lien de lecture |
 | Admin paramètres | `abonnement/app/admin/parametres/page.tsx` | Sections existantes (email, plateforme) intactes |
 | Admin abonnés | `abonnement/app/admin/abonnes/` | CRUD abonné existant non altéré |
 | Profil abonné | `abonnement/app/(user)/espace-abonne/profil/` | Informations personnelles intactes |
-| Modèle subscriber | `back-abonnement/src/api/subscriber/` | Champs existants inchangés |
+| Modèle subscriber | `strapi-abonnement-numerique/src/api/subscriber/` | Champs existants inchangés |
 | Publication édition | Aucun blocage de publication | Erreur WhatsApp → fallback email, jamais stop |
 
 ---
@@ -72,10 +72,10 @@ Tu dois confirmer le flux existant avant toute modification.
 
 FICHIERS À LIRE OBLIGATOIREMENT
 - C:/app/cameroun tribune/cahier-des-charges-notifications-whatsapp-editions.md (intégralité)
-- back-abonnement/src/api/edition/content-types/edition/lifecycles.ts
-- back-abonnement/src/api/subscriber/content-types/subscriber/schema.json
-- back-abonnement/src/api/platform-setting/content-types/platform-setting/schema.json
-- back-abonnement/src/api/platform-setting/services/platform-setting.ts
+- strapi-abonnement-numerique/src/api/edition/content-types/edition/lifecycles.ts
+- strapi-abonnement-numerique/src/api/subscriber/content-types/subscriber/schema.json
+- strapi-abonnement-numerique/src/api/platform-setting/content-types/platform-setting/schema.json
+- strapi-abonnement-numerique/src/api/platform-setting/services/platform-setting.ts
 - abonnement/components/pages/admin/AdminSettings.tsx (ou AdminParametres)
 - abonnement/components/pages/admin/AdminSubscriberForm.tsx
 - abonnement/app/admin/abonnes/nouveau/page.tsx
@@ -123,7 +123,7 @@ INTERDITS
 
 ## PROMPT 1 — Migration schéma `subscriber` (ajout `newEditionNotificationChannel`)
 
-**Fichier à modifier** : `back-abonnement/src/api/subscriber/content-types/subscriber/schema.json`
+**Fichier à modifier** : `strapi-abonnement-numerique/src/api/subscriber/content-types/subscriber/schema.json`
 
 ```
 RÔLE
@@ -138,7 +138,7 @@ Le cahier des charges exige un champ énumération sur le subscriber :
 - Non obligatoire (rétrocompatibilité)
 
 FICHIERS À LIRE OBLIGATOIREMENT
-- back-abonnement/src/api/subscriber/content-types/subscriber/schema.json
+- strapi-abonnement-numerique/src/api/subscriber/content-types/subscriber/schema.json
 - C:/app/cameroun tribune/cahier-des-charges-notifications-whatsapp-editions.md (section 4.1)
 
 TÂCHE
@@ -157,7 +157,7 @@ VALIDATION
 - [ ] Champ présent avec enum ["email", "whatsapp"]
 - [ ] default: "email", non requis
 - [ ] Aucun champ existant supprimé
-- [ ] npm run build back-abonnement sans erreur
+- [ ] npm run build strapi-abonnement-numerique sans erreur
 
 INTERDITS
 - Modifier d'autres champs du subscriber
@@ -168,7 +168,7 @@ INTERDITS
 
 ## PROMPT 2 — Service WhatsApp transactionnel (`whatsapp.ts`)
 
-**Fichier à créer** : `back-abonnement/src/utils/whatsapp.ts`
+**Fichier à créer** : `strapi-abonnement-numerique/src/utils/whatsapp.ts`
 
 ```
 RÔLE
@@ -186,12 +186,12 @@ Le service WhatsApp doit :
 
 FICHIERS À LIRE OBLIGATOIREMENT
 - C:/app/cameroun tribune/cahier-des-charges-notifications-whatsapp-editions.md (section 10)
-- back-abonnement/src/api/platform-setting/services/platform-setting.ts
-- back-abonnement/src/utils/ (utilitaires existants, style de code)
-- back-abonnement/package.json (node-fetch ou axios disponible ?)
+- strapi-abonnement-numerique/src/api/platform-setting/services/platform-setting.ts
+- strapi-abonnement-numerique/src/utils/ (utilitaires existants, style de code)
+- strapi-abonnement-numerique/package.json (node-fetch ou axios disponible ?)
 
 TÂCHE
-1. Créer back-abonnement/src/utils/whatsapp.ts.
+1. Créer strapi-abonnement-numerique/src/utils/whatsapp.ts.
 2. Exporter sendWhatsAppTemplateMessage(params):
 
 interface WhatsAppSendParams {
@@ -231,7 +231,7 @@ CONTRAINTES
 - Ne jamais crasher le processus appelant.
 
 LIVRABLES
-- back-abonnement/src/utils/whatsapp.ts
+- strapi-abonnement-numerique/src/utils/whatsapp.ts
 
 VALIDATION
 - [ ] sendWhatsAppTemplateMessage exportée
@@ -252,7 +252,7 @@ INTERDITS
 
 ## PROMPT 3 — Route backend test WhatsApp admin
 
-**Fichier à créer** : `back-abonnement/src/api/whatsapp-test/`
+**Fichier à créer** : `strapi-abonnement-numerique/src/api/whatsapp-test/`
 
 ```
 RÔLE
@@ -266,8 +266,8 @@ de test, afficher succès/erreur, ne jamais exposer le token.
 
 FICHIERS À LIRE OBLIGATOIREMENT
 - C:/app/cameroun tribune/cahier-des-charges-notifications-whatsapp-editions.md (section 5.3)
-- back-abonnement/src/utils/whatsapp.ts (PROMPT 2)
-- back-abonnement/src/api/platform-setting/services/platform-setting.ts
+- strapi-abonnement-numerique/src/utils/whatsapp.ts (PROMPT 2)
+- strapi-abonnement-numerique/src/api/platform-setting/services/platform-setting.ts
 
 TÂCHE
 1. Créer une route Strapi personnalisée : POST /api/whatsapp/test (admin uniquement).
@@ -308,7 +308,7 @@ INTERDITS
 
 ## PROMPT 4 — Modification du lifecycle édition (canal dual)
 
-**Fichier à modifier** : `back-abonnement/src/api/edition/content-types/edition/lifecycles.ts`
+**Fichier à modifier** : `strapi-abonnement-numerique/src/api/edition/content-types/edition/lifecycles.ts`
 
 ```
 RÔLE
@@ -321,9 +321,9 @@ Pour chaque abonné actif, il envoie un email via le template new_edition_highli
 Tu ajoutes la branche WhatsApp SANS casser le flux email existant.
 
 FICHIERS À LIRE OBLIGATOIREMENT
-- back-abonnement/src/api/edition/content-types/edition/lifecycles.ts
-- back-abonnement/src/utils/whatsapp.ts (PROMPT 2)
-- back-abonnement/src/api/platform-setting/services/platform-setting.ts
+- strapi-abonnement-numerique/src/api/edition/content-types/edition/lifecycles.ts
+- strapi-abonnement-numerique/src/utils/whatsapp.ts (PROMPT 2)
+- strapi-abonnement-numerique/src/api/platform-setting/services/platform-setting.ts
 - C:/app/cameroun tribune/cahier-des-charges-notifications-whatsapp-editions.md (sections 8, 12)
 
 TÂCHE
@@ -395,7 +395,7 @@ API Meta, et tester l'envoi.
 FICHIERS À LIRE OBLIGATOIREMENT
 - abonnement/app/admin/parametres/page.tsx (ou AdminSettings)
 - C:/app/cameroun tribune/cahier-des-charges-notifications-whatsapp-editions.md (sections 5, 5.1, 5.2, 5.3)
-- back-abonnement/src/api/platform-setting/content-types/platform-setting/schema.json
+- strapi-abonnement-numerique/src/api/platform-setting/content-types/platform-setting/schema.json
 - abonnement/lib/api-client.ts (appels API admin)
 
 TÂCHE
@@ -648,7 +648,7 @@ Statuts : sent, failed, fallback_email_sent, fallback_email_failed, skipped.
 
 FICHIERS À LIRE OBLIGATOIREMENT
 - C:/app/cameroun tribune/cahier-des-charges-notifications-whatsapp-editions.md (section 13)
-- back-abonnement/src/api/edition/content-types/edition/lifecycles.ts (PROMPT 4)
+- strapi-abonnement-numerique/src/api/edition/content-types/edition/lifecycles.ts (PROMPT 4)
 
 TÂCHE
 1. Créer le content-type notification-log avec les champs :
@@ -774,10 +774,10 @@ INTERDITS
 | Prompt | Fichier | Opération |
 |---|---|---|
 | 0 | Audit multisources | Lecture seule |
-| 1 | `back-abonnement/src/api/subscriber/content-types/subscriber/schema.json` | Modification |
-| 2 | `back-abonnement/src/utils/whatsapp.ts` | Création |
-| 3 | `back-abonnement/src/api/whatsapp-test/` | Création |
-| 4 | `back-abonnement/src/api/edition/content-types/edition/lifecycles.ts` | Modification |
+| 1 | `strapi-abonnement-numerique/src/api/subscriber/content-types/subscriber/schema.json` | Modification |
+| 2 | `strapi-abonnement-numerique/src/utils/whatsapp.ts` | Création |
+| 3 | `strapi-abonnement-numerique/src/api/whatsapp-test/` | Création |
+| 4 | `strapi-abonnement-numerique/src/api/edition/content-types/edition/lifecycles.ts` | Modification |
 | 5 | `abonnement/components/admin/WhatsAppSettingsSection.tsx` + page paramètres | Création + Modification |
 | 6 | `abonnement/components/pages/admin/AdminSubscriberForm.tsx` | Modification |
 | 7 | Logique import abonné (preview + execute) | Modification |

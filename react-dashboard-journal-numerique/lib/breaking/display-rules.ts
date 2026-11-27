@@ -1,5 +1,5 @@
 /**
- * Matrice priorité × canaux (CDC §8.2) — copie admin de back-ct display-rules.ts
+ * Matrice priorité × canaux (CDC §8.2) — copie admin de strapi-journal-numerique display-rules.ts
  */
 
 export type Priority = "critical" | "elevated" | "normal";

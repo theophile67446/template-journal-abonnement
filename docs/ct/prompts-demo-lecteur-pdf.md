@@ -27,7 +27,7 @@ Avant d'implémenter, l'agent doit comprendre ces points structurels :
 - `GET /api/reader/editions/[id]/audio` → manifest audio IA (vérifie session)
 
 ### Source des éditions
-- Les éditions sont dans Strapi (`back-abonnement`, port 1337 interne)
+- Les éditions sont dans Strapi (`strapi-abonnement-numerique`, port 1337 interne)
 - Champs clés : `documentId`, `title`, `date`, `pdfUrl`, `pdf` (media), `readerPages`, `pageCount`, `deletedAt`
 - L'édition la plus ancienne = tri `date:asc`, limit 1, statut publié, non supprimée
 

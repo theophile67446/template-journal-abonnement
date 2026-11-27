@@ -1,10 +1,10 @@
 # Cahier des charges — Fonctionnalités Contact, Archives & Newsletter
-## Cameroon Tribune — custom-back-ct
+## Cameroon Tribune — react-dashboard-journal-numerique
 
 > **Version** : 1.0  
 > **Date** : 21 juin 2026  
-> **Périmètre** : Front-ct (`/contact`, `/archives`, `/newsletter`) + Administration (custom-back-ct)  
-> **Objectif** : Rendre ces trois fonctionnalités entièrement dynamiques et pilotables depuis l'interface d'administration custom-back-ct, sans modification de code pour les opérations courantes.
+> **Périmètre** : next-journal-numerique (`/contact`, `/archives`, `/newsletter`) + Administration (react-dashboard-journal-numerique)  
+> **Objectif** : Rendre ces trois fonctionnalités entièrement dynamiques et pilotables depuis l'interface d'administration react-dashboard-journal-numerique, sans modification de code pour les opérations courantes.
 
 ---
 
@@ -16,9 +16,9 @@
 4. [Fonctionnalité 2 — Archives & Mémoire](#4-fonctionnalité-2--archives--mémoire)
 5. [Fonctionnalité 3 — Newsletter](#5-fonctionnalité-3--newsletter)
 6. [Schémas Strapi à créer](#6-schémas-strapi-à-créer)
-7. [Routes API à créer dans custom-back-ct](#7-routes-api-à-créer-dans-custom-back-ct)
+7. [Routes API à créer dans react-dashboard-journal-numerique](#7-routes-api-à-créer-dans-react-dashboard-journal-numerique)
 8. [Pages d'administration à créer](#8-pages-dadministration-à-créer)
-9. [Évolutions du front-ct](#9-évolutions-du-front-ct)
+9. [Évolutions du next-journal-numerique](#9-évolutions-du-next-journal-numerique)
 10. [Plan d'implémentation](#10-plan-dimplémentation)
 11. [Règles non fonctionnelles](#11-règles-non-fonctionnelles)
 
@@ -28,7 +28,7 @@
 
 ### 1.1 État actuel par fonctionnalité
 
-| Fonctionnalité | Page front-ct | Admin custom-back-ct | Strapi CT | Verdict |
+| Fonctionnalité | Page next-journal-numerique | Admin react-dashboard-journal-numerique | Strapi CT | Verdict |
 |---|---|---|---|---|
 | **Contact** | `/contact` — 100 % statique (emails, téléphones, FAQ codés en dur) | Absent | Absent | ❌ Non piloté |
 | **Archives** | `/archives` — 100 % statique (collections Unsplash, aucune vraie donnée) | Absent | Absent | ❌ Non piloté |
@@ -62,17 +62,17 @@
 ### 2.1 Stack technique (existant à respecter)
 
 - **Strapi CT** (v5) — base de données MySQL, port interne 1337
-- **custom-back-ct** — Next.js 14 App Router, proxy via `/api/strapi/[...path]`
-- **front-ct** — Next.js 14, `NEXT_PUBLIC_STRAPI_URL` baked au build pour appels client, `STRAPI_URL` serveur
+- **react-dashboard-journal-numerique** — Next.js 14 App Router, proxy via `/api/strapi/[...path]`
+- **next-journal-numerique** — Next.js 14, `NEXT_PUBLIC_STRAPI_URL` baked au build pour appels client, `STRAPI_URL` serveur
 - **Emails** — à implémenter via un service transactionnel (Nodemailer + SMTP ou Resend/Brevo)
 
 ### 2.2 Règles de conception
 
 1. **Tout contenu éditorial passe par Strapi CT** — aucune donnée hardcodée dans le JSX
-2. **Toute opération admin passe par le proxy** `/api/strapi/[...path]` du custom-back-ct
-3. **Le front-ct ne contacte jamais Strapi directement** pour les opérations authentifiées
+2. **Toute opération admin passe par le proxy** `/api/strapi/[...path]` du react-dashboard-journal-numerique
+3. **Le next-journal-numerique ne contacte jamais Strapi directement** pour les opérations authentifiées
 4. **Compatibilité avec les 10+ autres projets sur le VPS** — aucun restart global, aucune modification système
-5. **Cohérence visuelle** avec le design system custom-back-ct existant (composants AdminHeader, CrudPage, AdminSidebar)
+5. **Cohérence visuelle** avec le design system react-dashboard-journal-numerique existant (composants AdminHeader, CrudPage, AdminSidebar)
 
 ---
 
@@ -102,7 +102,7 @@ Rendre la page `/contact` entièrement pilotable : coordonnées des services, FA
 | `sortOrder` | integer | ✅ | Ordre d'affichage (glisser-déposer en admin) |
 | `isActive` | boolean | ✅ | Masquer/afficher sur le site |
 
-**Comportement front-ct :** La grille des services est rendue via un appel API au chargement de la page, triée par `sortOrder`, filtrée sur `isActive = true`.
+**Comportement next-journal-numerique :** La grille des services est rendue via un appel API au chargement de la page, triée par `sortOrder`, filtrée sur `isActive = true`.
 
 #### 3.2.2 Gestion de la FAQ
 
@@ -118,7 +118,7 @@ Rendre la page `/contact` entièrement pilotable : coordonnées des services, FA
 | `sortOrder` | integer | ✅ | Ordre d'affichage au sein de la catégorie |
 | `isActive` | boolean | ✅ | Masquer/afficher |
 
-**Comportement front-ct :** Accordéon groupé par catégorie, rendu dynamique depuis Strapi.
+**Comportement next-journal-numerique :** Accordéon groupé par catégorie, rendu dynamique depuis Strapi.
 
 #### 3.2.3 Formulaire de contact avec stockage des messages
 
@@ -148,10 +148,10 @@ Tous les champs ci-dessus + :
 | `adminNote` | text | Note interne de l'équipe |
 
 **Flux de traitement :**
-1. Visiteur soumet le formulaire → validation front-ct
-2. `POST /api/contact/send` (route API custom dans front-ct) → stockage dans Strapi + envoi email de notification à l'équipe (adresse configurable dans Paramètres admin)
+1. Visiteur soumet le formulaire → validation next-journal-numerique
+2. `POST /api/contact/send` (route API custom dans next-journal-numerique) → stockage dans Strapi + envoi email de notification à l'équipe (adresse configurable dans Paramètres admin)
 3. Email de confirmation automatique envoyé à l'expéditeur
-4. Admin voit le message dans custom-back-ct avec statut "Nouveau"
+4. Admin voit le message dans react-dashboard-journal-numerique avec statut "Nouveau"
 5. Admin peut changer le statut, ajouter une note interne, marquer comme traité
 
 **Sécurité anti-spam :**
@@ -161,7 +161,7 @@ Tous les champs ci-dessus + :
 
 #### 3.2.4 Informations générales de contact (adresse, horaires globaux)
 
-Gérées via le content type `global` existant de Strapi (ajout de champs `contactAddress`, `contactHours`, `contactMapUrl`). Éditables depuis la page Paramètres de custom-back-ct.
+Gérées via le content type `global` existant de Strapi (ajout de champs `contactAddress`, `contactHours`, `contactMapUrl`). Éditables depuis la page Paramètres de react-dashboard-journal-numerique.
 
 ### 3.3 Maquette fonctionnelle de la page `/contact` (dynamique)
 
@@ -171,7 +171,7 @@ Gérées via le content type `global` existant de Strapi (ajout de champs `conta
 ├── Section "Nos services"
 │   └── Grille de cartes — données depuis contact_services (Strapi)
 ├── Section "Formulaire de contact"
-│   └── Formulaire → POST /api/contact/send (front-ct API route)
+│   └── Formulaire → POST /api/contact/send (next-journal-numerique API route)
 ├── Section "FAQ"
 │   └── Accordéon groupé par catégorie — données depuis faqs (Strapi)
 ├── Section "Nous trouver"
@@ -180,7 +180,7 @@ Gérées via le content type `global` existant de Strapi (ajout de champs `conta
     └── Liens depuis global Strapi
 ```
 
-### 3.4 Interface d'administration (custom-back-ct)
+### 3.4 Interface d'administration (react-dashboard-journal-numerique)
 
 **Menu :** `Plateforme > Contact & Aide`
 
@@ -243,7 +243,7 @@ Transformer la page `/archives` en véritable portail documentaire et mémoriel 
 **Besoin :** La barre de recherche sur `/archives` doit renvoyer des résultats réels provenant des collections et items mémoriels.
 
 **Implémentation :**
-- Route API `GET /api/archives/search?q={query}` dans front-ct
+- Route API `GET /api/archives/search?q={query}` dans next-journal-numerique
 - Recherche en `$containsi` sur `title`, `description`, `period` dans `archive_collections` et `archive_items`
 - Résultats regroupés par type (collections / items)
 - Retour en JSON, rendu côté client (React Query ou useEffect)
@@ -279,7 +279,7 @@ Transformer la page `/archives` en véritable portail documentaire et mémoriel 
 └── Navigation précédent/suivant entre collections
 ```
 
-### 4.4 Interface d'administration (custom-back-ct)
+### 4.4 Interface d'administration (react-dashboard-journal-numerique)
 
 **Menu :** `Kiosque & Multimédia > Archives`
 
@@ -298,7 +298,7 @@ Transformer la page `/archives` en véritable portail documentaire et mémoriel 
 
 ### 5.1 Objectif
 
-Transformer le système newsletter de CT en un outil de gestion complet : gestion des abonnés, envoi de campagnes, opt-in réel, statistiques, segmentation par thématique — tout piloté depuis custom-back-ct.
+Transformer le système newsletter de CT en un outil de gestion complet : gestion des abonnés, envoi de campagnes, opt-in réel, statistiques, segmentation par thématique — tout piloté depuis react-dashboard-journal-numerique.
 
 ### 5.2 Sous-fonctionnalités
 
@@ -353,25 +353,25 @@ Transformer le système newsletter de CT en un outil de gestion complet : gestio
 **Flux technique :**
 
 ```
-1. POST /api/newsletter/subscribe (front-ct API route)
+1. POST /api/newsletter/subscribe (next-journal-numerique API route)
    → Valider email + domaine
    → Générer unsubscribeToken unique (UUID)
    → Créer subscriber dans Strapi (isActive: false, isConfirmed: false)
    → Envoyer email de confirmation avec lien :
      https://{CT_URL}/api/newsletter/confirm?token={unsubscribeToken}
 
-2. GET /api/newsletter/confirm?token={token} (front-ct API route)
+2. GET /api/newsletter/confirm?token={token} (next-journal-numerique API route)
    → Trouver subscriber par token
    → SET isActive: true, isConfirmed: true, confirmedAt: now()
    → Rediriger vers /newsletter?confirmed=1
 
-3. GET /api/newsletter/unsubscribe?token={token} (front-ct API route)
+3. GET /api/newsletter/unsubscribe?token={token} (next-journal-numerique API route)
    → Trouver subscriber par token
    → SET isActive: false
    → Rediriger vers /newsletter?unsubscribed=1
 ```
 
-**Configuration email (custom-back-ct Paramètres) :**
+**Configuration email (react-dashboard-journal-numerique Paramètres) :**
 - Hôte SMTP, port, utilisateur, mot de passe
 - Adresse expéditeur ("newsletter@cameroon-tribune.cm")
 - Nom d'expéditeur ("Cameroon Tribune")
@@ -460,7 +460,7 @@ Admin planifie → [SCHEDULED]
 
 **Affichage :** Dashboard avec cards KPI + graphe d'évolution (Chart.js ou recharts).
 
-### 5.3 Interface d'administration (custom-back-ct)
+### 5.3 Interface d'administration (react-dashboard-journal-numerique)
 
 **Menu :** Section dédiée `Newsletter` dans la sidebar
 
@@ -651,7 +651,7 @@ Ajouter les champs manquants :
 
 ---
 
-## 7. Routes API à créer dans custom-back-ct
+## 7. Routes API à créer dans react-dashboard-journal-numerique
 
 Ces routes gèrent la logique métier non couverte par le simple proxy Strapi.
 
@@ -880,7 +880,7 @@ Actions
 
 ---
 
-## 9. Évolutions du front-ct
+## 9. Évolutions du next-journal-numerique
 
 ### 9.1 `/contact` — passage au dynamique
 
@@ -936,12 +936,12 @@ Actions
 
 > Durée estimée : 2-3 jours
 
-- [ ] Route API `/api/contact/send` dans front-ct (validation, stockage, email)
-- [ ] Configurer Nodemailer/SMTP dans front-ct
+- [ ] Route API `/api/contact/send` dans next-journal-numerique (validation, stockage, email)
+- [ ] Configurer Nodemailer/SMTP dans next-journal-numerique
 - [ ] Mettre à jour Contact.tsx : remplacer les données hardcodées par les hooks
 - [ ] Activer le formulaire (gestion états, soumission, succès)
 - [ ] Pages admin : `/admin/contact/messages`, `/admin/contact/services`, `/admin/contact/faq`
-- [ ] Ajouter "Contact & Aide" dans la sidebar custom-back-ct
+- [ ] Ajouter "Contact & Aide" dans la sidebar react-dashboard-journal-numerique
 
 ### Phase 3 — Newsletter complète (Priorité : HAUTE)
 
@@ -994,7 +994,7 @@ Actions
 ### 11.3 Compatibilité
 
 - Aucune dépendance NPM globale ajoutée qui pourrait conflictoyer avec les autres projets
-- Le service SMTP utilisé par newsletter/contact est configuré dans custom-back-ct uniquement (pas dans Strapi)
+- Le service SMTP utilisé par newsletter/contact est configuré dans react-dashboard-journal-numerique uniquement (pas dans Strapi)
 - Les schémas Strapi n'ont aucun impact sur les tables existantes
 
 ### 11.4 Expérience utilisateur

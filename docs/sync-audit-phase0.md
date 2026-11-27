@@ -2,7 +2,7 @@
 
 > **Prompt** : PROMPT 0.1 (`promp-synchronisation.md`)  
 > **Date** : analyse lecture seule du code existant  
-> **Objectif cible** : session partagée, utilisateur unique (`subscriber` back-abonnement), SSO CT ↔ abonnement
+> **Objectif cible** : session partagée, utilisateur unique (`subscriber` strapi-abonnement-numerique), SSO CT ↔ abonnement
 
 ---
 
@@ -10,19 +10,19 @@
 
 | Constat | Détail |
 |---|---|
-| **Table utilisateur** | Une seule source de vérité : `subscriber` / `admin-account` dans **back-abonnement** |
-| **Sessions** | **Trois mécanismes parallèles** : `ct-session` (abonnement web), `ct_front_session` (front-ct), SecureStore mobile |
-| **Secrets** | `SESSION_SECRET` **non aligné** par défaut entre abonnement et front-ct |
-| **Login CT public** | `/connexion` front-ct = page **mock** (`Auth.tsx`) ; Header pointe vers cette page |
+| **Table utilisateur** | Une seule source de vérité : `subscriber` / `admin-account` dans **strapi-abonnement-numerique** |
+| **Sessions** | **Trois mécanismes parallèles** : `ct-session` (abonnement web), `ct_front_session` (next-journal-numerique), SecureStore mobile |
+| **Secrets** | `SESSION_SECRET` **non aligné** par défaut entre abonnement et next-journal-numerique |
+| **Login CT public** | `/connexion` next-journal-numerique = page **mock** (`Auth.tsx`) ; Header pointe vers cette page |
 | **Login premium** | Seul flux CT **réel** : `PremiumLoginModal` → proxy Strapi direct (pas cookie abonnement) |
-| **Statut abonnement** | front-ct : `accountStatus === "actif"` ; mobile : `deriveEffectiveSubscriptionStatus` sur collection `subscription` |
+| **Statut abonnement** | next-journal-numerique : `accountStatus === "actif"` ; mobile : `deriveEffectiveSubscriptionStatus` sur collection `subscription` |
 | **returnUrl** | **Absent** sur login abonnement ; seul `redirect` utilisé (invitations org) |
 
 ---
 
 ## 2. Tableau par projet
 
-### 2.1 `back-abonnement/` (Strapi — port **1337** prod)
+### 2.1 `strapi-abonnement-numerique/` (Strapi — port **1337** prod)
 
 | Élément | Valeur actuelle |
 |---|---|
@@ -32,7 +32,7 @@
 | **Réponse login abonné** | `{ ok, account: { id, name, email, category, accountStatus, subscription, expiry }, accountType, mustChangePassword }` |
 | **Sécurité login** | Blacklist, verrouillage 5 échecs / 1 h, default password, codes reset, 2FA admin |
 | **Auth API ultérieure** | `Bearer STRAPI_API_TOKEN` + `X-Account-Id` / `X-Account-Type` (middleware `auth-check.ts`) |
-| **Abonnement réel** | Collection `subscription` + `subscription-offer` — **non renvoyée** dans la session front-ct |
+| **Abonnement réel** | Collection `subscription` + `subscription-offer` — **non renvoyée** dans la session next-journal-numerique |
 
 **Écart vs session partagée** : Strapi authentifie mais ne pose pas de cookie navigateur ; les apps Next.js créent leurs propres sessions côté client.
 
@@ -71,11 +71,11 @@
 | **returnUrl** | **Non implémenté** |
 | **AppContext** | `contexts/AppContext.tsx` — `login()` appelle `POST /api/auth/login` avec `credentials: include` |
 
-**Écart vs session partagée** : cookie limité au host abonnement ; CT ne reçoit pas `ct-session` ; pas de retour vers front-ct après login.
+**Écart vs session partagée** : cookie limité au host abonnement ; CT ne reçoit pas `ct-session` ; pas de retour vers next-journal-numerique après login.
 
 ---
 
-### 2.3 `ct/front-ct/` (Next.js — port **444** prod)
+### 2.3 `ct/next-journal-numerique/` (Next.js — port **444** prod)
 
 | Élément | Valeur actuelle |
 |---|---|
@@ -111,13 +111,13 @@
 | `NEXT_PUBLIC_ABONNEMENT_API_URL` | Éditions kiosque (`lib/hooks.ts`, `lib/strapi.ts`) | `localhost:1337` |
 | `NEXT_PUBLIC_ABONNEMENT_URL` | Liens lecteur PDF | `http://localhost:3001` |
 | `SESSION_SECRET` | Signature `ct_front_session` | secret dev distinct |
-| `NEXT_PUBLIC_STRAPI_URL` | back-ct articles | `.env.example` : `localhost:1337` (back-ct en pratique **1338** prod) |
+| `NEXT_PUBLIC_STRAPI_URL` | strapi-journal-numerique articles | `.env.example` : `localhost:1337` (strapi-journal-numerique en pratique **1338** prod) |
 
 **Écart vs session partagée** : double session isolée ; logout CT n'affecte pas abonnement ; login Header ne mène pas à abonnement ; secret et durée différents.
 
 ---
 
-### 2.4 `mobile-ab-ct/` (Expo)
+### 2.4 `expo-abonnement-numerique/` (Expo)
 
 | Élément | Valeur actuelle |
 |---|---|
@@ -138,7 +138,7 @@
 | **Critères** | Dates `startDate` / `endDate`, statuts `actif` / `expiré` / `en_attente` / `suspendu` / `annulé` |
 | **Source données** | `platform-state/bootstrap` → `subscriptions[]` |
 
-**Écart vs session partagée** : pas de lien avec cookie web ; pas de returnUrl vers site CT ; logique abonnement **plus riche** que front-ct.
+**Écart vs session partagée** : pas de lien avec cookie web ; pas de returnUrl vers site CT ; logique abonnement **plus riche** que next-journal-numerique.
 
 ---
 
@@ -161,22 +161,22 @@
 └───────────────────────────────┬─────────────────────────────────────────┘
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
-│ 3. Route Next front-ct                                                  │
+│ 3. Route Next next-journal-numerique                                                  │
 │    app/api/auth/login/route.ts                                          │
 │    POST {ABONNEMENT_API_URL}/api/auth/login                             │
-│         → back-abonnement Strapi :1337 (PAS abonnement Next :443)       │
+│         → strapi-abonnement-numerique Strapi :1337 (PAS abonnement Next :443)       │
 │    accountType: "subscriber"                                            │
 └───────────────────────────────┬─────────────────────────────────────────┘
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
 │ 4. Strapi auth                                                          │
-│    back-abonnement/src/api/auth/controllers/auth.ts                     │
+│    strapi-abonnement-numerique/src/api/auth/controllers/auth.ts                     │
 │    Vérifie subscriber, password, statuts, mustChangePassword           │
 │    Retourne account.accountStatus (champ subscriber, pas subscription)  │
 └───────────────────────────────┬─────────────────────────────────────────┘
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
-│ 5. Cookie front-ct uniquement                                           │
+│ 5. Cookie next-journal-numerique uniquement                                           │
 │    Set-Cookie: ct_front_session (HMAC 7j)                               │
 │    PAS de ct-session abonnement                                         │
 └───────────────────────────────┬─────────────────────────────────────────┘
@@ -197,7 +197,7 @@
 
 ## 4. Écarts `isSubscribed` vs statut abonnement réel
 
-| Critère | front-ct (`premiumAuth.ts`) | mobile (`helpers.ts`) | back-abonnement (données) |
+| Critère | next-journal-numerique (`premiumAuth.ts`) | mobile (`helpers.ts`) | strapi-abonnement-numerique (données) |
 |---|---|---|---|
 | **Champ utilisé** | `subscriber.accountStatus === "actif"` | `subscription.status` + dates début/fin | `subscriber.accountStatus` + collection `subscription` |
 | **Offre / plan** | Non vérifié | `subscription.offer` | `subscription-offer` (digital/pdf) |
@@ -205,7 +205,7 @@
 | **Compte inactif** | Implicite si status ≠ actif | Géré via bootstrap + middleware | `isActive`, `accountStatus: inactif/suspendu` |
 | **Risque** | Abonné **expiré** mais `accountStatus` encore `actif` → accès premium CT | Plus fiable | Source de vérité = jointure subscriber + subscription active |
 
-**Recommandation Phase 3** : exposer `entitlements.digitalArticles` depuis back-abonnement (aligné sur mobile) ; ne plus utiliser seul `accountStatus` sur front-ct.
+**Recommandation Phase 3** : exposer `entitlements.digitalArticles` depuis strapi-abonnement-numerique (aligné sur mobile) ; ne plus utiliser seul `accountStatus` sur next-journal-numerique.
 
 ---
 
@@ -215,18 +215,18 @@ Source : `ct/DEPLOY.md`
 
 | Service | URL prod | Cookie / session |
 |---|---|---|
-| Front CT | `https://srv1603650.hstgr.cloud:444` | `ct_front_session` |
-| Back CT (Strapi) | `:1338` | — |
-| Custom back-ct | `:446` | `ct-admin-session` (admin éditorial, hors périmètre) |
+| next-journal-numerique | `https://srv1603650.hstgr.cloud:444` | `ct_front_session` |
+| strapi-journal-numerique (Strapi) | `:1338` | — |
+| Custom strapi-journal-numerique | `:446` | `ct-admin-session` (admin éditorial, hors périmètre) |
 | Front Abonnement | `https://srv1603650.hstgr.cloud` (:443) | `ct-session` |
-| Back Abonnement | `:1337` | — (API) |
+| strapi-abonnement-numerique | `:1337` | — (API) |
 
 **Implication SSO** : hosts différents (`:444` vs `:443`) → cookie **non partagé** sans `Domain` parent ou mécanisme d'échange (token, proxy, subdomain unifié).
 
 Variables build documentées :
 - `NEXT_PUBLIC_ABONNEMENT_API_URL` → `:1337`
 - `NEXT_PUBLIC_ABONNEMENT_URL` → host abonnement (443)
-- `SESSION_SECRET` — mentionné DEPLOY, **pas** dans `front-ct/.env.example` actuel
+- `SESSION_SECRET` — mentionné DEPLOY, **pas** dans `next-journal-numerique/.env.example` actuel
 
 ---
 
@@ -238,7 +238,7 @@ Variables build documentées :
 | E2 | `SESSION_SECRET` et durées différentes (30j JWT vs 7j HMAC) | **P0** | 1.2, 1.3 |
 | E3 | Login Header CT → `/connexion` mock | **P0** | 2.1 |
 | E4 | Pas de `returnUrl` abonnement → CT | **P0** | 2.2, 2.3 |
-| E5 | front-ct login appelle Strapi, pas Next abonnement | **P1** | 1.1, 1.2 |
+| E5 | next-journal-numerique login appelle Strapi, pas Next abonnement | **P1** | 1.1, 1.2 |
 | E6 | Logout non synchronisé entre apps | **P1** | 3.3 |
 | E7 | `isSubscribed` ≠ abonnement réel | **P1** | 3.1, 3.2 |
 | E8 | Mobile : pas de SSO web, logout serveur absent | **P2** | 2.3 |

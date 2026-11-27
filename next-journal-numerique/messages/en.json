@@ -788,7 +788,7 @@
       }
     },
     "kiosque": {
-      "todayTag": "Today's edition (from back-abonnement)",
+      "todayTag": "Today's edition (from strapi-abonnement-numerique)",
       "lastAvailable": "Latest available edition",
       "readEpaper": "Read the e-Paper (subscription)",
       "archives": "Archives (subscription)",

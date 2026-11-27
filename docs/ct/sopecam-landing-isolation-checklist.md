@@ -1,11 +1,11 @@
 # Checklist isolation `/promote` — non-régression
 
-> Généré lors du Prompt 2.4 — à re-exécuter à chaque PR touchant front-ct.
+> Généré lors du Prompt 2.4 — à re-exécuter à chaque PR touchant next-journal-numerique.
 
 ## Résultat du grep `/promote` (hors `app/promote/**` et documentation)
 
 ```
-Commande : grep -r "/promote" ct/front-ct --include="*.ts" --include="*.tsx" \
+Commande : grep -r "/promote" ct/next-journal-numerique --include="*.ts" --include="*.tsx" \
            --exclude-dir="app/promote" --exclude-dir=".next"
 ```
 
@@ -56,7 +56,7 @@ Commande : grep -r "/promote" ct/front-ct --include="*.ts" --include="*.tsx" \
 
 ```bash
 # Depuis la racine du repo
-grep -r "/promote" ct/front-ct/components ct/front-ct/src-pages ct/front-ct/lib \
+grep -r "/promote" ct/next-journal-numerique/components ct/next-journal-numerique/src-pages ct/next-journal-numerique/lib \
   --include="*.ts" --include="*.tsx" -n
 # Résultat attendu : zéro ligne (ou uniquement des commentaires JSDoc)
 ```

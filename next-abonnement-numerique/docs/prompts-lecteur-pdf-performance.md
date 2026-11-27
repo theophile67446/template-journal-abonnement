@@ -2,7 +2,7 @@
 
 > **Fichier** : `abonnement/docs/prompts-lecteur-pdf-performance.md`  
 > **Diagnostic source** : [`lecteur-pdf-performance.md`](./lecteur-pdf-performance.md)  
-> **Projet** : `abonnement/` (Next.js 16, App Router) + optionnel `back-abonnement/` (Strapi)  
+> **Projet** : `abonnement/` (Next.js 16, App Router) + optionnel `strapi-abonnement-numerique/` (Strapi)  
 > **Règle d'usage** : exécuter **un seul prompt à la fois**. Ne passer au suivant qu'après validation de la checklist du prompt courant.
 
 ---
@@ -728,7 +728,7 @@ INTERDITS
 
 ## PROMPT 12 — (Optionnel) Endpoint Strapi `reader-access` unique
 
-**Projet** : `back-abonnement/` — **uniquement si prompts 1–6 insuffisants en prod**.
+**Projet** : `strapi-abonnement-numerique/` — **uniquement si prompts 1–6 insuffisants en prod**.
 
 ```
 RÔLE
@@ -739,11 +739,11 @@ CONTEXTE
 Problème 1D. Exécuter seulement après validation prompts 1–6 en staging.
 
 FICHIERS À LIRE OBLIGATOIREMENT
-- back-abonnement/src/api/edition/routes/01-edition.ts (pattern routes custom)
+- strapi-abonnement-numerique/src/api/edition/routes/01-edition.ts (pattern routes custom)
 - abonnement/lib/reader-access.ts (logique métier à reproduire)
-- back-abonnement/src/api/subscriber/ (si existe)
+- strapi-abonnement-numerique/src/api/subscriber/ (si existe)
 
-TÂCHE — back-abonnement
+TÂCHE — strapi-abonnement-numerique
 1. Créer route GET /api/subscribers/:documentId/reader-access?editionId=...
 2. Handler : reproduire EXACTEMENT la sémantique de checkSubscriberReaderAccess
    - personal sub, org sub + seats, legacy expiry, single-edition invoice

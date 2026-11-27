@@ -149,13 +149,13 @@ function KioskDemoPageLimitSetting() {
 export default function ParametresClient({ session }: Props) {
   const links = [
     {
-      label: "Strapi Admin (back-ct)",
+      label: "Strapi Admin (strapi-journal-numerique)",
       href: `${STRAPI_URL || "https://srv1603650.hstgr.cloud:1338"}/admin`,
       icon: Database,
       desc: "Interface Strapi native (backup)",
     },
     {
-      label: "Site éditorial front-ct",
+      label: "Site éditorial next-journal-numerique",
       href: "https://srv1603650.hstgr.cloud:444",
       icon: Globe,
       desc: "Le site public Cameroon Tribune",

@@ -1,5 +1,5 @@
 async function main() {
-  const res = await fetch("http://strapi-ct:1337/api/articles?filters[isPremium][$eq]=true&pagination[pageSize]=1");
+  const res = await fetch("http://strapi-journal-numerique:1337/api/articles?filters[isPremium][$eq]=true&pagination[pageSize]=1");
   const json = await res.json();
   const a = json.data[0];
   

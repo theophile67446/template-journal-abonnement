@@ -1,5 +1,5 @@
 const fs = require('fs');
-const f = 'c:/app/cameroun tribune/ct/front-ct/components/ArticleCard.tsx';
+const f = 'c:/app/cameroun tribune/ct/next-journal-numerique/components/ArticleCard.tsx';
 const raw = fs.readFileSync(f);
 const bom = (raw[0] === 0xEF && raw[1] === 0xBB && raw[2] === 0xBF) ? '\uFEFF' : '';
 let c = bom ? raw.slice(3).toString('utf8') : raw.toString('utf8');

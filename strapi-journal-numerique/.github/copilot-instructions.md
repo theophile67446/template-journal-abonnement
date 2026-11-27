@@ -1,9 +1,9 @@
-# GitHub Copilot Instructions — back-ct
+# GitHub Copilot Instructions — strapi-journal-numerique
 # CT-DIGITAL-2026 — API éditoriale Cameroon Tribune
 
 ## PROJET
 Strapi v5 — API REST éditoriale de Cameroon Tribune (SOPECAM).
-Backend de front-ct : contenu éditorial, rubriques, auteurs, kiosque PDF, gouvernement.
+Backend de next-journal-numerique : contenu éditorial, rubriques, auteurs, kiosque PDF, gouvernement.
 Base de données MySQL 8.0. 21 types de contenu.
 
 ## STACK
@@ -11,7 +11,7 @@ Base de données MySQL 8.0. 21 types de contenu.
 - TypeScript 5 — typage strict
 - MySQL 8.0 — base de données principale (jamais accès direct externe)
 - Node.js 18 LTS
-- Docker — conteneur strapi-ct, réseau ct-net
+- Docker — conteneur strapi-journal-numerique, réseau journal-numerique-net
 - Cloudflare R2 — stockage médias (plugin strapi-provider-upload-aws-s3)
 
 ## ARCHITECTURE
@@ -129,13 +129,13 @@ title, editionNumber, publicationDate, pdfFile(media), coverImage, isPublished
 ### Qui utilise ce projet ?
 - **Journalistes CT** — créent et rédigent via Strapi admin (:1338/admin)
 - **Rédacteurs en chef** — publient les articles (draft → publish)
-- **front-ct** — consomme l'API REST pour afficher tout le contenu
+- **next-journal-numerique** — consomme l'API REST pour afficher tout le contenu
 - **Portail abonné** — lit les articles premium via cette API
 
 ### Workflow éditorial
 1. Journaliste rédige un article (`draft`)
 2. Rédacteur en chef publie (`publish` → `publishedAt` renseigné)
-3. Article visible sur front-ct immédiatement
+3. Article visible sur next-journal-numerique immédiatement
 4. Retour draft possible pour corrections
 
 ### Contenu et types
@@ -154,19 +154,19 @@ title, editionNumber, publicationDate, pdfFile(media), coverImage, isPublished
 - `documentId` UUID stable — clé universelle
 
 ### Séparation stricte
-- back-ct = données éditoriales publiques uniquement
-- Données abonnés → back-abonnement exclusivement
+- strapi-journal-numerique = données éditoriales publiques uniquement
+- Données abonnés → strapi-abonnement-numerique exclusivement
 
 ## RÈGLES CRITIQUES — NE JAMAIS FAIRE
 - Utiliser `strapi.entityService` (v4) — toujours `strapi.documents()` (v5)
 - Utiliser `id` integer dans les filtres — toujours `documentId`
 - Activer `draftAndPublish: true` sur un nouveau type sans validation
-- Exposer la DB MySQL directement hors réseau Docker ct-net
+- Exposer la DB MySQL directement hors réseau Docker journal-numerique-net
 - `populate: "*"` — toujours populate sélectif
-- Stocker des données sensibles abonnés dans back-ct
+- Stocker des données sensibles abonnés dans strapi-journal-numerique
 - Créer des routes sans policy d'authentification
 
 ## RELATIONS INTER-PROJETS
-- front-ct : consomme cette API via REST, port :1338
-- back-abonnement : API séparée abonnés, port :1337
-- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx → :1338/api
+- next-journal-numerique : consomme cette API via REST, port :1338
+- strapi-abonnement-numerique : API séparée abonnés, port :1337
+- VPS : srv1603650.hstgr.cloud, Docker journal-numerique-net, Nginx → :1338/api

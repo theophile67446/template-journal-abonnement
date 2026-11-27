@@ -3,7 +3,7 @@
 set -u
 P=/opt/traefik/dynamic.yml
 
-OLD='rule: "Host(`srv1603650.hstgr.cloud`) || Host(`abonnement-cameroun-tribune.vercel.app`) || Host(`ct.abonnement-cameroun-tribune.vercel.app`)"'
+OLD='rule: "Host(`srv1603650.hstgr.cloud`) || Host(`next-abonnement-numerique.vercel.app`) || Host(`ct.next-abonnement-numerique.vercel.app`)"'
 NEW='rule: "Host(`srv1603650.hstgr.cloud`)"'
 
 python3 - "$P" "$OLD" "$NEW" <<'PYEOF'

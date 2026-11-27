@@ -78,7 +78,7 @@ async function verifyAdminToken(strapi: any, token: string): Promise<boolean> {
 
 function makeSponsoredAuthMiddleware(allowedRoles: readonly Role[], strapi: any) {
   return async function sponsoredAuthMiddleware(ctx: any, next: () => Promise<void>) {
-    // Token panel admin (custom-back-ct) — Strapi ne peuple pas isAuthenticatedAdmin sur /api avec auth:false
+    // Token panel admin (react-dashboard-journal-numerique) — Strapi ne peuple pas isAuthenticatedAdmin sur /api avec auth:false
     if (!ctx.state?.user && !ctx.state?.isAuthenticatedAdmin) {
       const authHeader: string = ctx.request?.header?.authorization ?? '';
       if (authHeader.startsWith('Bearer ')) {

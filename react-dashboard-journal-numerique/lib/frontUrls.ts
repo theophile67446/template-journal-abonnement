@@ -10,7 +10,7 @@ const ROUTE_MAP: Record<MediaType, string | null> = {
 };
 
 /**
- * Retourne l'URL front-ct complète pour un item multimédia.
+ * Retourne l'URL next-journal-numerique complète pour un item multimédia.
  * Utilise la route type-spécifique si elle existe, sinon fallback /multimedia?id=xxx.
  */
 export function getMultimediaUrl(type: MediaType, documentId: string): string {

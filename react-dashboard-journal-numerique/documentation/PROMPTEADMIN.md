@@ -51,7 +51,7 @@ td        → px-4 py-2.5 text-sm
 ### Prompt 1.1 — Widget "À la une" (At a Glance — WP postbox)
 
 ```
-Dans custom-back-ct/app/admin/page.tsx, enrichis le widget "Coup d'œil" existant
+Dans react-dashboard-journal-numerique/app/admin/page.tsx, enrichis le widget "Coup d'œil" existant
 pour qu'il ressemble exactement au widget WordPress "At a Glance" :
 - Structure .postbox : bg-white border border-[#c3c4c7] rounded shadow-[0_1px_1px_rgba(0,0,0,.04)]
 - En-tête .hndle : px-4 py-2.5 border-b border-[#c3c4c7] text-sm font-semibold
@@ -66,7 +66,7 @@ pour qu'il ressemble exactement au widget WordPress "At a Glance" :
 ### Prompt 1.2 — Notice "Brouillons urgents" (WP update-nag style)
 
 ```
-Redessine le composant custom-back-ct/app/admin/UrgentDraftsWidget.tsx selon
+Redessine le composant react-dashboard-journal-numerique/app/admin/UrgentDraftsWidget.tsx selon
 le style WordPress notice avec barre d'accent gauche :
 - Container : bg-white border border-[#c3c4c7] rounded shadow-[0_1px_1px_rgba(0,0,0,.04)]
   avec une barre gauche absolue w-1 bg-amber-500 (style .notice-warning WP)
@@ -81,7 +81,7 @@ le style WordPress notice avec barre d'accent gauche :
 ### Prompt 1.3 — Graphique barres publications (WP Activity widget style)
 
 ```
-Redessine custom-back-ct/app/admin/PublicationsChart.tsx en widget WP activité :
+Redessine react-dashboard-journal-numerique/app/admin/PublicationsChart.tsx en widget WP activité :
 - Wrapper : .postbox (bg-white border border-[#c3c4c7] rounded shadow-[0_1px_1px_rgba(0,0,0,.04)])
 - En-tête .hndle avec titre "Publications — 7 derniers jours" + total à droite (text-xs text-ct-gray)
 - SVG width="100%" viewBox="0 0 448 126" (7 colonnes × 64px, hauteur compacte)
@@ -99,7 +99,7 @@ Redessine custom-back-ct/app/admin/PublicationsChart.tsx en widget WP activité 
 ### Prompt 2.1 — Badges compteurs (style WP notification bubble)
 
 ```
-Dans custom-back-ct/components/AdminSidebar.tsx, les badges sont déjà implémentés.
+Dans react-dashboard-journal-numerique/components/AdminSidebar.tsx, les badges sont déjà implémentés.
 Pour les rendre plus conformes au style WP :
 - Couleur exacte WP : bg-[#d63638] (pas bg-ct-red qui est #F21F26)
 - Dimensions : min-w-[16px] h-4 text-[9px] font-bold tabular-nums
@@ -113,7 +113,7 @@ Pour les rendre plus conformes au style WP :
 ### Prompt 2.2 — Section "Accès rapide" (WP Quick Draft toolbar)
 
 ```
-Dans custom-back-ct/components/AdminSidebar.tsx, ajoute juste au-dessus du bloc
+Dans react-dashboard-journal-numerique/components/AdminSidebar.tsx, ajoute juste au-dessus du bloc
 utilisateur (footer) une section "Accès rapide" style WP :
 - Séparateur : hr border-white/8 mb-3
 - Label : text-white/30 text-[9px] uppercase tracking-widest px-3 mb-1
@@ -129,7 +129,7 @@ utilisateur (footer) une section "Accès rapide" style WP :
 ### Prompt 2.3 — Sidebar collapsible icônes seules (WP menu fold)
 
 ```
-Dans custom-back-ct/components/AdminSidebar.tsx, implémente le mode réduit
+Dans react-dashboard-journal-numerique/components/AdminSidebar.tsx, implémente le mode réduit
 inspiré de WordPress "folded menu" :
 - Bouton toggle : PanelLeftClose/PanelLeftOpen, positionné en haut à droite du brand
   w-7 h-7 bg-white/8 hover:bg-white/15 rounded flex items-center justify-center
@@ -149,7 +149,7 @@ inspiré de WordPress "folded menu" :
 ### Prompt 3.1 — Table striped WP (widefat alternating rows)
 
 ```
-Dans custom-back-ct/components/CrudPage.tsx, applique le style WP table "widefat striped" :
+Dans react-dashboard-journal-numerique/components/CrudPage.tsx, applique le style WP table "widefat striped" :
 - Fond de la table : bg-white
 - En-têtes : bg-[#f6f7f7] text-[11px] font-semibold text-ct-gray uppercase tracking-wide px-4 py-2.5
 - Lignes paires : bg-white
@@ -163,7 +163,7 @@ Dans custom-back-ct/components/CrudPage.tsx, applique le style WP table "widefat
 ### Prompt 3.2 — Row actions inline (style WP hover actions)
 
 ```
-Dans custom-back-ct/components/CrudPage.tsx, ajoute les "row actions" WP :
+Dans react-dashboard-journal-numerique/components/CrudPage.tsx, ajoute les "row actions" WP :
 - Masquer les boutons Edit/Trash actuels en icons séparés
 - Sous la cellule du premier champ (titre), afficher en opacity-0 group-hover:opacity-100
   une barre de liens texte séparés par " | " :
@@ -180,7 +180,7 @@ Dans custom-back-ct/components/CrudPage.tsx, ajoute les "row actions" WP :
 ### Prompt 3.3 — Empty state WP (no items notice)
 
 ```
-Dans custom-back-ct/components/CrudPage.tsx, remplace "Aucune entrée" par un
+Dans react-dashboard-journal-numerique/components/CrudPage.tsx, remplace "Aucune entrée" par un
 empty state WP style .notice-info :
 - Conteneur : border border-[#c3c4c7] rounded bg-white shadow-[0_1px_1px_rgba(0,0,0,.04)]
   avec barre gauche w-1 bg-blue-400 (style .notice-info)
@@ -194,7 +194,7 @@ empty state WP style .notice-info :
 ### Prompt 3.4 — Filtres de statut (style WP "All | Published | Draft" tabs)
 
 ```
-Dans custom-back-ct/components/CrudPage.tsx, ajoute un système de filtres
+Dans react-dashboard-journal-numerique/components/CrudPage.tsx, ajoute un système de filtres
 par onglets texte, style WP "subsubsub" :
 - Props : filters?: {label: string; value: string; count?: number; href: string}[]
 - Rendu : ul flex gap-0 de liens texte séparés par " | "
@@ -213,7 +213,7 @@ par onglets texte, style WP "subsubsub" :
 ### Prompt 4.1 — Sidebar métadonnées (WP Document Settings panel)
 
 ```
-Dans custom-back-ct/components/pages/ArticleForm.tsx, réorganise en deux zones :
+Dans react-dashboard-journal-numerique/components/pages/ArticleForm.tsx, réorganise en deux zones :
 - Gauche (flex-1 min-w-0) : titre, sous-titre, image, corps
 - Droite (w-64 shrink-0) : sidebar ".metabox-holder" style WP
   Container : border border-[#c3c4c7] rounded shadow-[0_1px_1px_rgba(0,0,0,.04)] bg-white
@@ -236,7 +236,7 @@ Sections sidebar :
 ### Prompt 4.2 — Auto-save (WP draft auto-save indicator)
 
 ```
-Dans custom-back-ct/components/pages/ArticleForm.tsx :
+Dans react-dashboard-journal-numerique/components/pages/ArticleForm.tsx :
 - useRef "dirty" passé à true à chaque onChange
 - useEffect avec setInterval 60000ms → save silencieux si dirty=true
 - Indicateur dans l'AdminHeader à droite (ou sous le titre) :
@@ -251,7 +251,7 @@ Dans custom-back-ct/components/pages/ArticleForm.tsx :
 ### Prompt 4.3 — Champ corps avec compteur (WP word count footer)
 
 ```
-Dans custom-back-ct/components/pages/ArticleForm.tsx, sous le textarea "Corps" :
+Dans react-dashboard-journal-numerique/components/pages/ArticleForm.tsx, sous le textarea "Corps" :
 - Compteur temps réel : "X mots · Y caractères · ~Z min de lecture" (Z = ceil(words/250))
 - text-[11px] text-ct-gray flex items-center gap-3 mt-1 (style WP status bar)
 - Couleur du total mots : text-[#d63638] si < 200 mots, text-ct-green si ≥ 400 mots
@@ -269,7 +269,7 @@ Dans custom-back-ct/components/pages/ArticleForm.tsx, sous le textarea "Corps" :
 ### Prompt 5.1 — Toast notices (style WP .notice dismissible)
 
 ```
-Crée custom-back-ct/components/Toast.tsx :
+Crée react-dashboard-journal-numerique/components/Toast.tsx :
 - Style WP .notice dismissible : bg-white border border-[#c3c4c7] rounded
   shadow-[0_1px_1px_rgba(0,0,0,.04)] avec barre gauche w-1 (notice-success/error/info)
 - Position : fixed top-4 right-4 z-50, stack vertical gap-2
@@ -289,7 +289,7 @@ Couleurs des barres selon type :
 ### Prompt 5.2 — Modale de confirmation (style WP thickbox dialog)
 
 ```
-Crée custom-back-ct/components/ConfirmDialog.tsx inspiré du WP delete dialog :
+Crée react-dashboard-journal-numerique/components/ConfirmDialog.tsx inspiré du WP delete dialog :
 - Overlay : fixed inset-0 bg-black/50 z-50 (WP utilise #000 opacity 0.7)
 - Boîte : bg-white border border-[#c3c4c7] rounded shadow-[0_1px_1px_rgba(0,0,0,.04)]
   max-w-sm w-full mx-auto mt-[20vh] p-6
@@ -306,7 +306,7 @@ Crée custom-back-ct/components/ConfirmDialog.tsx inspiré du WP delete dialog :
 ### Prompt 5.3 — Skeleton loader (WP loading placeholder)
 
 ```
-Dans custom-back-ct/components/CrudPage.tsx, prop isLoading?: boolean :
+Dans react-dashboard-journal-numerique/components/CrudPage.tsx, prop isLoading?: boolean :
 - Quand true : affiche N=5 lignes skeleton dans le tbody
 - Chaque ligne skeleton reprend la structure exacte du vrai tbody mais avec :
   · Blocs animate-pulse bg-[#f6f7f7] rounded
@@ -320,7 +320,7 @@ Dans custom-back-ct/components/CrudPage.tsx, prop isLoading?: boolean :
 ### Prompt 5.4 — Header sticky + breadcrumb (WP admin breadcrumb)
 
 ```
-Dans custom-back-ct/components/AdminHeader.tsx :
+Dans react-dashboard-journal-numerique/components/AdminHeader.tsx :
 - Rend le header sticky : sticky top-0 z-20 bg-white
   border-b border-[#c3c4c7] (apparaît au scroll → toujours visible)
 - Ombre : shadow-[0_1px_1px_rgba(0,0,0,.04)] permanente
@@ -340,7 +340,7 @@ Dans custom-back-ct/components/AdminHeader.tsx :
 ### Prompt 6.1 — Articles : onglets statuts (style WP subsubsub)
 
 ```
-Dans custom-back-ct/app/admin/articles/page.tsx, ajoute les filtres rapides
+Dans react-dashboard-journal-numerique/app/admin/articles/page.tsx, ajoute les filtres rapides
 exactement comme WordPress "All | Published | Drafts | Trash" :
 - Rendu HTML : <ul class="subsubsub"> reproduit en Tailwind :
   <ul className="flex items-center flex-wrap text-xs text-ct-gray mb-4 gap-0">
@@ -359,7 +359,7 @@ exactement comme WordPress "All | Published | Drafts | Trash" :
 ### Prompt 6.2 — Commentaires : modération WP (style WP Comments screen)
 
 ```
-Dans custom-back-ct/app/admin/commentaires/, restructure en style WP Comments :
+Dans react-dashboard-journal-numerique/app/admin/commentaires/, restructure en style WP Comments :
 - Ligne en attente (isActive=false) : fond bg-amber-50 border-l-2 border-l-amber-400
   (WP utilise un fond jaune pâle pour "unapproved")
 - Ligne approuvée : bg-white ou bg-[#f6f7f7] alternée
@@ -376,7 +376,7 @@ Dans custom-back-ct/app/admin/commentaires/, restructure en style WP Comments :
 ### Prompt 6.3 — Dashboard : widget "Dernières éditions" (WP Quick Press style)
 
 ```
-Dans custom-back-ct/app/admin/page.tsx, ajoute un widget "Dernières éditions"
+Dans react-dashboard-journal-numerique/app/admin/page.tsx, ajoute un widget "Dernières éditions"
 en 4e colonne d'une grille 2×2 :
 Structure .postbox WP :
 - En-tête .hndle : "Dernières éditions PDF"
@@ -392,7 +392,7 @@ Structure .postbox WP :
 ### Prompt 6.4 — Upload image : drag & drop (WP Featured Image box)
 
 ```
-Dans custom-back-ct/components/pages/ArticleForm.tsx, la zone d'image de couverture
+Dans react-dashboard-journal-numerique/components/pages/ArticleForm.tsx, la zone d'image de couverture
 doit ressembler à la "Featured Image" WP :
 - État vide : .postbox avec .hndle "Image de couverture"
   Zone de drop (onDragOver/onDrop) :

@@ -56,7 +56,7 @@
 
 **Fichiers créés :**
 ```
-back-ct/
+strapi-journal-numerique/
 ├── src/api/search/
 │   ├── routes/search.ts
 │   ├── controllers/search.ts
@@ -72,7 +72,7 @@ back-ct/
 
 **Fichiers créés/modifiés :**
 ```
-front-ct/
+next-journal-numerique/
 ├── lib/hooks.ts (ajout du hook)
 └── documentation/
     ├── SEARCH_API_INTEGRATION.md (nouveau)
@@ -87,8 +87,8 @@ front-ct/
 
 #### 4. Commits Git
 ```
-back-ct:   feat: implement consolidated search API
-front-ct:  feat: add useConsolidatedSearch hook and search API documentation
+strapi-journal-numerique:   feat: implement consolidated search API
+next-journal-numerique:  feat: add useConsolidatedSearch hook and search API documentation
 ```
 
 ---
@@ -184,13 +184,13 @@ APIs publiques : Articles, Réservations pub., Recherche ✅
 - [SEARCH_API_TEST_GUIDE.md](./SEARCH_API_TEST_GUIDE.md) — Validation
 
 **Backend** :
-- [back-ct/src/api/search/SEARCH_API.md](./back-ct/src/api/search/SEARCH_API.md) — Endpoint docs
+- [strapi-journal-numerique/src/api/search/SEARCH_API.md](./strapi-journal-numerique/src/api/search/SEARCH_API.md) — Endpoint docs
 
 **Frontend** :
-- [front-ct/documentation/SEARCH_API_INTEGRATION.md](./front-ct/documentation/SEARCH_API_INTEGRATION.md) — Usage guide
+- [next-journal-numerique/documentation/SEARCH_API_INTEGRATION.md](./next-journal-numerique/documentation/SEARCH_API_INTEGRATION.md) — Usage guide
 
 **Modules** :
-- [front-ct/documentation/MODULES.md](./front-ct/documentation/MODULES.md) — Section 14 (Recherche)
+- [next-journal-numerique/documentation/MODULES.md](./next-journal-numerique/documentation/MODULES.md) — Section 14 (Recherche)
 
 ---
 

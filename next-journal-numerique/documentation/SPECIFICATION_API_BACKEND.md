@@ -42,14 +42,14 @@
 | Environnement | URL | Usage |
 |---|---|---|
 | API publique externe | `https://srv1603650.hstgr.cloud:1338` | Frontend navigateur |
-| API Docker interne | `http://strapi-ct:1337` | Next.js server-side |
+| API Docker interne | `http://strapi-journal-numerique:1337` | Next.js server-side |
 | Admin panel | `https://srv1603650.hstgr.cloud:1338/admin` | Rédacteurs, administrateurs |
 | Développement local | `http://localhost:1337` | — |
 
 ### 1.3 Structure du projet
 
 ```
-back-ct/src/
+strapi-journal-numerique/src/
 ├── api/                        # 21 content types
 │   ├── article/
 │   │   ├── content-types/article/schema.json
@@ -60,7 +60,7 @@ back-ct/src/
 ├── extensions/                 # Vide — prêt pour extensions futures
 └── index.ts                    # register() et bootstrap() vides
 
-back-ct/config/
+strapi-journal-numerique/config/
 ├── api.ts          # Limites REST (defaultLimit 25, maxLimit 100)
 ├── database.ts     # Connexion MySQL/SQLite
 ├── middlewares.ts  # Stack sécurité + CORS + CSP
@@ -116,7 +116,7 @@ back-ct/config/
 Configuration dans `config/middlewares.ts`. En production, les origines autorisées sont :
 
 ```
-https://srv1603650.hstgr.cloud:444    ← Front-ct (editorial)
+https://srv1603650.hstgr.cloud:444    ← next-journal-numerique (editorial)
 https://srv1603650.hstgr.cloud        ← Racine VPS
 https://srv1603650.hstgr.cloud:443   ← Site abonnement
 ```
@@ -142,7 +142,7 @@ Strapi v5 applique automatiquement via `strapi::security` :
 
 ### 2.5 HTTPS / TLS
 
-Terminaison TLS assurée par **Nginx** en amont. Strapi lui-même écoute en HTTP sur le port 1337, dans le réseau Docker privé `ct-net`. Le port 1338 sur le VPS est le port Nginx qui proxifie vers Strapi.
+Terminaison TLS assurée par **Nginx** en amont. Strapi lui-même écoute en HTTP sur le port 1337, dans le réseau Docker privé `journal-numerique-net`. Le port 1338 sur le VPS est le port Nginx qui proxifie vers Strapi.
 
 ```
 Client HTTPS:1338 → Nginx (TLS termination) → Strapi HTTP:1337
@@ -1568,10 +1568,10 @@ GET /api/articles?populate=*
 
 ### 12.3 Réseau Docker
 
-La base MySQL n'est **jamais exposée** directement. Communication interne via le réseau Docker `ct-net` :
+La base MySQL n'est **jamais exposée** directement. Communication interne via le réseau Docker `journal-numerique-net` :
 
 ```
-nextjs-ct  → (port 1337) → strapi-ct
+next-journal-numerique  → (port 1337) → strapi-journal-numerique
                                 ↓
                           (port 3306, réseau interne) → mysql-ct
 ```
@@ -1633,4 +1633,4 @@ Accès complet à tous les content types via l'interface d'administration :
 ---
 
 *Référence* : CT-DOC-DEV-005 | *Dernière mise à jour* : Mai 2026  
-*Sources* : `back-ct/src/api/*/schema.json`, `back-ct/config/`, Strapi v5.46.0 documentation
+*Sources* : `strapi-journal-numerique/src/api/*/schema.json`, `strapi-journal-numerique/config/`, Strapi v5.46.0 documentation

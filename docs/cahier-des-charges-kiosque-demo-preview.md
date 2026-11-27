@@ -3,7 +3,7 @@
 
 **Version :** 1.0  
 **Date :** 2026-06-29  
-**Projets impactés :** `front-ct`, `abonnement`, `ct/custom-back-ct`, `back-abonnement`
+**Projets impactés :** `next-journal-numerique`, `abonnement`, `ct/react-dashboard-journal-numerique`, `strapi-abonnement-numerique`
 
 ---
 
@@ -11,10 +11,10 @@
 
 ### 1.1 Situation actuelle
 
-La page kiosque (`/kiosque`) de **front-ct** permet à tout visiteur (connecté ou non) d'ouvrir un aperçu d'une édition via le composant `KiosqueReader` (fichier : `ct/front-ct/components/KiosqueReader.tsx`).
+La page kiosque (`/kiosque`) de **next-journal-numerique** permet à tout visiteur (connecté ou non) d'ouvrir un aperçu d'une édition via le composant `KiosqueReader` (fichier : `ct/next-journal-numerique/components/KiosqueReader.tsx`).
 
 **Comportement actuel du `KiosqueReader` :**
-- Page 1 : affiche l'image de couverture réelle (`edition.coverUrl`) récupérée depuis Strapi back-abonnement.
+- Page 1 : affiche l'image de couverture réelle (`edition.coverUrl`) récupérée depuis Strapi strapi-abonnement-numerique.
 - Pages > 1 : affiche un **skeleton statique** (maquette HTML avec rectangles gris simulant du contenu). Ce n'est pas du vrai contenu.
 - Verrou (`isLocked`) : actif dès la page 2 si l'utilisateur n'est pas abonné, affichant un overlay "Accès restreint".
 
@@ -22,13 +22,13 @@ La page kiosque (`/kiosque`) de **front-ct** permet à tout visiteur (connecté 
 
 ### 1.2 Objectif de cette évolution
 
-1. **front-ct / KiosqueReader** : Afficher les vraies images de pages (stockées dans Cloudflare R2) jusqu'à un nombre de pages configurable (mode démo), puis bloquer avec l'overlay d'incitation à l'abonnement.
+1. **next-journal-numerique / KiosqueReader** : Afficher les vraies images de pages (stockées dans Cloudflare R2) jusqu'à un nombre de pages configurable (mode démo), puis bloquer avec l'overlay d'incitation à l'abonnement.
 
 2. **abonnement** : Exposer un endpoint API sans authentification obligatoire permettant de servir les images de pages en mode démo (jusqu'au plafond configuré), distinct de l'endpoint abonné qui requiert une session.
 
-3. **ct/custom-back-ct** : Créer une page « Paramètres » permettant aux administrateurs de configurer des paramètres globaux de la plateforme, à commencer par le **nombre de pages kiosque accessibles en mode démo**.
+3. **ct/react-dashboard-journal-numerique** : Créer une page « Paramètres » permettant aux administrateurs de configurer des paramètres globaux de la plateforme, à commencer par le **nombre de pages kiosque accessibles en mode démo**.
 
-4. **back-abonnement / Strapi** : Stocker ce paramètre de manière persistante et l'exposer via une API.
+4. **strapi-abonnement-numerique / Strapi** : Stocker ce paramètre de manière persistante et l'exposer via une API.
 
 ### 1.3 Valeur métier
 
@@ -40,7 +40,7 @@ La page kiosque (`/kiosque`) de **front-ct** permet à tout visiteur (connecté 
 
 ## 2. Description Fonctionnelle
 
-### 2.1 Comportement cible — KiosqueReader (front-ct)
+### 2.1 Comportement cible — KiosqueReader (next-journal-numerique)
 
 **Règle principale :**
 ```
@@ -52,7 +52,7 @@ Exception : si isSubscribed = true   → toutes les pages débloquées (redirige
 **DEMO_PAGE_LIMIT :**
 - Valeur par défaut : **5**
 - Plafond technique maximum : **5** (non modifiable côté client, validé côté serveur)
-- Configurable par les admins dans custom-back-ct (cf. §2.3)
+- Configurable par les admins dans react-dashboard-journal-numerique (cf. §2.3)
 - Chargé dynamiquement au démarrage du composant via API
 
 **Flux utilisateur :**
@@ -103,7 +103,7 @@ Exception : si isSubscribed = true   → toutes les pages débloquées (redirige
 - `app/api/reader/demo/editions/[id]/pages/[page]/image/route.ts`
 - `app/api/reader/demo/config/route.ts`
 
-### 2.3 Page Paramètres — custom-back-ct
+### 2.3 Page Paramètres — react-dashboard-journal-numerique
 
 **URL :** `/admin/parametres`
 
@@ -129,15 +129,15 @@ Paramètres généraux
 - Charge la valeur actuelle depuis l'API à l'ouverture de la page
 - Validation côté client : entier entre 1 et 5
 - Validation côté serveur : même contrainte
-- Sauvegarde via `PUT /api/admin/settings` (API custom-back-ct → back-abonnement Strapi)
+- Sauvegarde via `PUT /api/admin/settings` (API react-dashboard-journal-numerique → strapi-abonnement-numerique Strapi)
 - Toast de succès/erreur après sauvegarde
 - La valeur est prise en compte immédiatement (pas de redéploiement)
 
-### 2.4 Stockage du Paramètre — back-abonnement
+### 2.4 Stockage du Paramètre — strapi-abonnement-numerique
 
 **Option choisie : Collection Strapi `platform-setting`**
 
-Modèle Strapi (`back-abonnement/src/api/platform-setting/`) :
+Modèle Strapi (`strapi-abonnement-numerique/src/api/platform-setting/`) :
 
 ```json
 {
@@ -180,7 +180,7 @@ Modèle Strapi (`back-abonnement/src/api/platform-setting/`) :
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                     VISITEUR (front-ct)                         │
+│                     VISITEUR (next-journal-numerique)                         │
 │                                                                 │
 │  /kiosque → clique "Aperçu" → KiosqueReader s'ouvre            │
 │                │                                                │
@@ -197,16 +197,16 @@ Modèle Strapi (`back-abonnement/src/api/platform-setting/`) :
 └─────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────┐
-│                   ADMIN (custom-back-ct)                        │
+│                   ADMIN (react-dashboard-journal-numerique)                        │
 │                                                                 │
 │  /admin/parametres → saisit nouvelle valeur → Enregistrer      │
 │                │                                                │
 │                └─ PUT /api/admin/settings                       │
-│                    (custom-back-ct API route)                   │
+│                    (react-dashboard-journal-numerique API route)                   │
 │                         │                                       │
 │                         └─→ PUT {STRAPI_URL}/api/              │
 │                              platform-settings/{id}             │
-│                              (back-abonnement Strapi)           │
+│                              (strapi-abonnement-numerique Strapi)           │
 └─────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────┐
@@ -228,15 +228,15 @@ Modèle Strapi (`back-abonnement/src/api/platform-setting/`) :
 
 | Fichier | Projet | Nature de la modification |
 |---------|--------|--------------------------|
-| `components/KiosqueReader.tsx` | front-ct | Remplace skeleton par vraies images, charge `demoPageLimit`, gère verrou dynamique |
+| `components/KiosqueReader.tsx` | next-journal-numerique | Remplace skeleton par vraies images, charge `demoPageLimit`, gère verrou dynamique |
 | `app/api/reader/demo/config/route.ts` | abonnement | **NOUVEAU** — endpoint config démo public |
 | `app/api/reader/demo/editions/[id]/pages/[page]/image/route.ts` | abonnement | **NOUVEAU** — endpoint images démo public |
 | `lib/platform-settings.ts` | abonnement | **NOUVEAU** — helper lecture settings Strapi avec cache |
-| `app/admin/parametres/page.tsx` | custom-back-ct | Remplacé par nouvelle page paramètres |
-| `app/admin/parametres/ParametresClient.tsx` | custom-back-ct | **REÉCRIT** — UI formulaire settings |
-| `app/api/admin/settings/route.ts` | custom-back-ct | **NOUVEAU** — proxy PUT vers Strapi |
-| `components/AdminSidebar.tsx` | custom-back-ct | Ajout item "Paramètres" dans section Plateforme |
-| `src/api/platform-setting/` | back-abonnement | **NOUVEAU** — collection Strapi + routes |
+| `app/admin/parametres/page.tsx` | react-dashboard-journal-numerique | Remplacé par nouvelle page paramètres |
+| `app/admin/parametres/ParametresClient.tsx` | react-dashboard-journal-numerique | **REÉCRIT** — UI formulaire settings |
+| `app/api/admin/settings/route.ts` | react-dashboard-journal-numerique | **NOUVEAU** — proxy PUT vers Strapi |
+| `components/AdminSidebar.tsx` | react-dashboard-journal-numerique | Ajout item "Paramètres" dans section Plateforme |
+| `src/api/platform-setting/` | strapi-abonnement-numerique | **NOUVEAU** — collection Strapi + routes |
 
 ### 3.3 Détail : KiosqueReader modifié
 
@@ -371,9 +371,9 @@ export async function getDemoPageLimit(): Promise<number> {
 }
 ```
 
-### 3.5 Détail : Page Paramètres (custom-back-ct)
+### 3.5 Détail : Page Paramètres (react-dashboard-journal-numerique)
 
-**Fichier :** `ct/custom-back-ct/app/admin/parametres/ParametresClient.tsx`
+**Fichier :** `ct/react-dashboard-journal-numerique/app/admin/parametres/ParametresClient.tsx`
 
 **Structure UI :**
 ```
@@ -399,7 +399,7 @@ export async function getDemoPageLimit(): Promise<number> {
 
 **Appel API sauvegarde :**
 ```typescript
-// custom-back-ct: app/api/admin/settings/route.ts
+// react-dashboard-journal-numerique: app/api/admin/settings/route.ts
 export async function PUT(req: NextRequest) {
   const session = await getValidSession();
   if (!session) return sessionExpiredResponse();
@@ -439,11 +439,11 @@ export async function PUT(req: NextRequest) {
 }
 ```
 
-### 3.6 Détail : Collection Strapi `platform-setting` (back-abonnement)
+### 3.6 Détail : Collection Strapi `platform-setting` (strapi-abonnement-numerique)
 
 **Arborescence à créer :**
 ```
-back-abonnement/src/api/platform-setting/
+strapi-abonnement-numerique/src/api/platform-setting/
 ├── content-types/
 │   └── platform-setting/
 │       ├── schema.json
@@ -564,7 +564,7 @@ const settings = [
 La limite maximale de **5 pages** est appliquée à **trois niveaux** :
 1. **Validation lifecycle Strapi** (`beforeUpdate`) : rejette toute valeur > 5
 2. **Helper `getDemoPageLimit()`** (abonnement) : `Math.min(MAX_DEMO_LIMIT, ...)` avant de servir l'image
-3. **Route API settings** (custom-back-ct) : rejette toute valeur > 5 avant d'appeler Strapi
+3. **Route API settings** (react-dashboard-journal-numerique) : rejette toute valeur > 5 avant d'appeler Strapi
 
 Même si un bug contournait les niveaux 1 et 3, le niveau 2 garantit que jamais plus de 5 pages ne sont servies en mode démo.
 
@@ -582,7 +582,7 @@ L'endpoint démo ne déclenche **pas** la conversion PDF → images. Si les imag
 - L'endpoint démo ne vérifie aucune session → pas de fuite de données abonné
 - Il ne sert que des éditions `publicationStatus === "published"` → pas d'accès aux brouillons
 - Le plafond est validé côté serveur → impossible de contourner côté client
-- L'API Settings (custom-back-ct) requiert une session admin valide
+- L'API Settings (react-dashboard-journal-numerique) requiert une session admin valide
 
 ### 4.5 Cas limites
 
@@ -603,16 +603,16 @@ L'endpoint démo ne déclenche **pas** la conversion PDF → images. Si les imag
 ### 5.1 Dépendances entre projets
 
 ```
-back-abonnement ──────────────────────────── fournit :
+strapi-abonnement-numerique ──────────────────────────── fournit :
   Collection platform-setting (API Strapi)    ├─ GET /api/platform-settings (public)
                                               └─ PUT /api/platform-settings/:id (token)
          ▼                                            ▼
-abonnement ──── consomme back-abonnement et R2        ct/custom-back-ct
+abonnement ──── consomme strapi-abonnement-numerique et R2        ct/react-dashboard-journal-numerique
   Expose :                                            ├─ lit config via GET
   - /api/reader/demo/config          ◄────────────────┤  (chargement page paramètres)
-  - /api/reader/demo/editions/…      ◄────  front-ct  └─ écrit config via PUT
+  - /api/reader/demo/editions/…      ◄────  next-journal-numerique  └─ écrit config via PUT
          ▼                                            (via app/api/admin/settings)
-front-ct ───── consomme abonnement
+next-journal-numerique ───── consomme abonnement
   KiosqueReader charge :
   - /api/reader/demo/config (demoPageLimit)
   - /api/reader/demo/editions/{id}/pages/{n}/image
@@ -624,10 +624,10 @@ Aucune nouvelle variable d'environnement n'est nécessaire. Les variables exista
 
 | Variable | Projet | Usage |
 |----------|--------|-------|
-| `STRAPI_URL` | abonnement | Appel back-abonnement pour platform-settings |
+| `STRAPI_URL` | abonnement | Appel strapi-abonnement-numerique pour platform-settings |
 | `STRAPI_API_TOKEN` | abonnement | Auth token pour lecture platform-settings |
-| `NEXT_PUBLIC_ABONNEMENT_URL` / `ABONNEMENT_BASE_URL` | front-ct | Base URL pour appel /api/reader/demo/config et images |
-| `CT_STRAPI_API_TOKEN` | custom-back-ct | Auth pour PUT platform-settings via proxy |
+| `NEXT_PUBLIC_ABONNEMENT_URL` / `ABONNEMENT_BASE_URL` | next-journal-numerique | Base URL pour appel /api/reader/demo/config et images |
+| `STRAPI_JOURNAL_NUMERIQUE_API_TOKEN` | react-dashboard-journal-numerique | Auth pour PUT platform-settings via proxy |
 
 ### 5.3 Impact sur les performances
 
@@ -639,7 +639,7 @@ Aucune nouvelle variable d'environnement n'est nécessaire. Les variables exista
 
 ## 6. Plan d'Implémentation
 
-### Phase 1 — back-abonnement : Collection platform-setting (½ journée)
+### Phase 1 — strapi-abonnement-numerique : Collection platform-setting (½ journée)
 
 1. Créer `src/api/platform-setting/` avec schema, controller, routes, service
 2. Créer le lifecycle de validation (`beforeUpdate`)
@@ -658,14 +658,14 @@ Aucune nouvelle variable d'environnement n'est nécessaire. Les variables exista
    - `GET /api/reader/demo/editions/{id}/pages/6/image` → 403
    - `GET /api/reader/demo/editions/{id}/pages/2/image` (édition brouillon) → 403
 
-### Phase 3 — custom-back-ct : Page Paramètres (½ journée)
+### Phase 3 — react-dashboard-journal-numerique : Page Paramètres (½ journée)
 
 1. Créer `app/api/admin/settings/route.ts` (GET + PUT proxy)
 2. Réécrire `app/admin/parametres/ParametresClient.tsx`
 3. Ajouter item "Paramètres" dans `components/AdminSidebar.tsx`
 4. Tester : modifier la valeur → vérifier changement répercuté dans `GET /api/reader/demo/config`
 
-### Phase 4 — front-ct : KiosqueReader (1 journée)
+### Phase 4 — next-journal-numerique : KiosqueReader (1 journée)
 
 1. Modifier `components/KiosqueReader.tsx` :
    - Ajouter chargement `demoConfig` au mount
@@ -681,11 +681,11 @@ Aucune nouvelle variable d'environnement n'est nécessaire. Les variables exista
 
 ### Phase 5 — Déploiement et validation (½ journée)
 
-1. Déployer back-abonnement → Strapi redémarre avec nouvelle collection
+1. Déployer strapi-abonnement-numerique → Strapi redémarre avec nouvelle collection
 2. Seed `kiosk_demo_page_limit` en production
 3. Déployer abonnement (nouvelles routes)
-4. Déployer custom-back-ct (page paramètres)
-5. Déployer front-ct (KiosqueReader)
+4. Déployer react-dashboard-journal-numerique (page paramètres)
+5. Déployer next-journal-numerique (KiosqueReader)
 6. Validation E2E complète
 
 ---
@@ -750,10 +750,10 @@ La page Paramètres est conçue pour accueillir d'autres paramètres sans refact
 | Terme | Définition |
 |-------|-----------|
 | **Mode démo** | Accès limité aux premières N pages d'une édition, sans authentification |
-| **KiosqueReader** | Composant modal front-ct affichant l'aperçu d'une édition (`ct/front-ct/components/KiosqueReader.tsx`) |
+| **KiosqueReader** | Composant modal next-journal-numerique affichant l'aperçu d'une édition (`ct/next-journal-numerique/components/KiosqueReader.tsx`) |
 | **DEMO_PAGE_LIMIT** | Nombre maximum de pages accessibles en mode démo. Par défaut : 5. Plafond absolu : 5. |
 | **R2** | Cloudflare R2 — stockage objet où sont stockées les images de pages converties depuis les PDFs |
-| **platform-setting** | Nouvelle collection Strapi back-abonnement stockant les paramètres globaux de la plateforme |
+| **platform-setting** | Nouvelle collection Strapi strapi-abonnement-numerique stockant les paramètres globaux de la plateforme |
 | **Skeleton** | Placeholder visuel (rectangles gris) simulant du contenu en cours de chargement |
 | **Lecteur abonné** | Lecteur complet dans le projet `abonnement` (`/espace-abonne/lecture/{id}`) — distinct du KiosqueReader |
 | **isSubscribed** | Booléen passé au KiosqueReader indiquant si l'utilisateur a un accès valide (abonné ou achat unitaire) |

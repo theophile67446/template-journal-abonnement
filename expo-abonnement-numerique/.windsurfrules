@@ -1,10 +1,10 @@
-# CT-DIGITAL-2026 — mobile-ab-ct (Application Mobile Cameroon Tribune)
+# CT-DIGITAL-2026 — expo-abonnement-numerique (Application Mobile Cameroon Tribune)
 # Windsurf Rules — IA Context
 
 ## PROJET
 Application mobile React Native / Expo — portail abonné mobile de Cameroon Tribune (SOPECAM).
 Authentification, lecture d'articles, kiosque PDF, gestion d'abonnement, notifications push.
-Données via back-abonnement (Strapi v5, :1337).
+Données via strapi-abonnement-numerique (Strapi v5, :1337).
 
 ## STACK
 - Expo SDK 52 — Expo Router (file-based routing)
@@ -78,7 +78,7 @@ const token = await SecureStore.getItemAsync("ct-token");
 await SecureStore.deleteItemAsync("ct-token"); // déconnexion
 ```
 
-### Appels API back-abonnement
+### Appels API strapi-abonnement-numerique
 ```typescript
 const token = await SecureStore.getItemAsync("ct-token");
 const res = await fetch(`${process.env.EXPO_PUBLIC_BACK_URL}/api/[endpoint]`, {
@@ -104,8 +104,8 @@ if (payload.mustChangePassword) {
 ```
 
 ## VARIABLES D'ENVIRONNEMENT
-- `EXPO_PUBLIC_BACK_URL` — URL back-abonnement :1337
-- `EXPO_PUBLIC_STRAPI_URL` — URL back-ct :1338
+- `EXPO_PUBLIC_BACK_URL` — URL strapi-abonnement-numerique :1337
+- `EXPO_PUBLIC_STRAPI_URL` — URL strapi-journal-numerique :1338
 
 ## IDENTITÉ VISUELLE
 - CT Green #0A8A43, CT Red #F21F26, CT Blue #1FA9E1
@@ -122,6 +122,6 @@ if (payload.mustChangePassword) {
 - ❌ useEffect pour navigation — toujours router
 
 ## RELATIONS INTER-PROJETS
-- back-abonnement (../back-abonnement) : source principale, :1337
-- back-ct (../ct/back-ct) : articles, :1338
+- strapi-abonnement-numerique (../strapi-abonnement-numerique) : source principale, :1337
+- strapi-journal-numerique (../ct/strapi-journal-numerique) : articles, :1338
 - abonnement (../abonnement) : portail web équivalent, :443

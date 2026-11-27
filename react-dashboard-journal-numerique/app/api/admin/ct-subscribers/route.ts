@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getValidSession, sessionExpiredResponse } from "@/lib/auth-session";
 
-const CT_BACK_URL = (process.env.CT_BACK_URL || process.env.STRAPI_CT_URL || "http://strapi-ct:1337").replace(/\/$/, "");
-const CT_BACK_API_TOKEN = process.env.CT_BACK_API_TOKEN || process.env.STRAPI_API_TOKEN || "";
+const STRAPI_JOURNAL_NUMERIQUE_URL = (process.env.STRAPI_JOURNAL_NUMERIQUE_URL || process.env.STRAPI_CT_URL || "http://strapi-journal-numerique:1337").replace(/\/$/, "");
+const STRAPI_JOURNAL_NUMERIQUE_API_TOKEN = process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN || process.env.STRAPI_API_TOKEN || "";
 
 function ctHeaders(): Record<string, string> {
   const h: Record<string, string> = { "Content-Type": "application/json" };
-  if (CT_BACK_API_TOKEN) h.Authorization = `Bearer ${CT_BACK_API_TOKEN}`;
+  if (STRAPI_JOURNAL_NUMERIQUE_API_TOKEN) h.Authorization = `Bearer ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}`;
   return h;
 }
 
@@ -36,13 +36,13 @@ export async function GET(req: NextRequest) {
   query += "&sort[0]=createdAt:desc";
 
   const [res, countTotal, countActif, countInactif, countSuspendu] = await Promise.all([
-    fetch(`${CT_BACK_URL}/api/ct-subscribers?${query}`, {
+    fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers?${query}`, {
       headers: ctHeaders(), cache: "no-store", signal: AbortSignal.timeout(10_000),
     }),
-    fetch(`${CT_BACK_URL}/api/ct-subscribers?pagination[pageSize]=1&pagination[page]=1&fields[0]=documentId`, { headers: ctHeaders(), cache: "no-store", signal: AbortSignal.timeout(8_000) }),
-    fetch(`${CT_BACK_URL}/api/ct-subscribers?pagination[pageSize]=1&pagination[page]=1&fields[0]=documentId&filters[accountStatus][$eq]=actif`, { headers: ctHeaders(), cache: "no-store", signal: AbortSignal.timeout(8_000) }),
-    fetch(`${CT_BACK_URL}/api/ct-subscribers?pagination[pageSize]=1&pagination[page]=1&fields[0]=documentId&filters[accountStatus][$eq]=inactif`, { headers: ctHeaders(), cache: "no-store", signal: AbortSignal.timeout(8_000) }),
-    fetch(`${CT_BACK_URL}/api/ct-subscribers?pagination[pageSize]=1&pagination[page]=1&fields[0]=documentId&filters[accountStatus][$eq]=suspendu`, { headers: ctHeaders(), cache: "no-store", signal: AbortSignal.timeout(8_000) }),
+    fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers?pagination[pageSize]=1&pagination[page]=1&fields[0]=documentId`, { headers: ctHeaders(), cache: "no-store", signal: AbortSignal.timeout(8_000) }),
+    fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers?pagination[pageSize]=1&pagination[page]=1&fields[0]=documentId&filters[accountStatus][$eq]=actif`, { headers: ctHeaders(), cache: "no-store", signal: AbortSignal.timeout(8_000) }),
+    fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers?pagination[pageSize]=1&pagination[page]=1&fields[0]=documentId&filters[accountStatus][$eq]=inactif`, { headers: ctHeaders(), cache: "no-store", signal: AbortSignal.timeout(8_000) }),
+    fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers?pagination[pageSize]=1&pagination[page]=1&fields[0]=documentId&filters[accountStatus][$eq]=suspendu`, { headers: ctHeaders(), cache: "no-store", signal: AbortSignal.timeout(8_000) }),
   ]);
 
   if (!res.ok) return NextResponse.json({ error: "Erreur Strapi CT." }, { status: res.status });
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
     password = await bcrypt.hash(password, 12);
   }
 
-  const res = await fetch(`${CT_BACK_URL}/api/ct-subscribers`, {
+  const res = await fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscribers`, {
     method: "POST",
     headers: ctHeaders(),
     body: JSON.stringify({
@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
 
   // Créer l'abonnement si fourni
   if (body.subscription && data?.data?.documentId) {
-    await fetch(`${CT_BACK_URL}/api/ct-subscriptions`, {
+    await fetch(`${STRAPI_JOURNAL_NUMERIQUE_URL}/api/ct-subscriptions`, {
       method: "POST",
       headers: ctHeaders(),
       body: JSON.stringify({

@@ -16,7 +16,7 @@
 
 1. [Bloc de contexte universel](#1-bloc-de-contexte-universel)
 2. [Frontend — Next.js / CT éditorial](#2-frontend--nextjs--ct-éditorial)
-3. [Backend — Strapi v5 / back-ct](#3-backend--strapi-v5--back-ct)
+3. [Backend — Strapi v5 / strapi-journal-numerique](#3-backend--strapi-v5--strapi-journal-numerique)
 4. [Système d'abonnement — Next.js + Strapi](#4-système-dabonnement--nextjs--strapi)
 5. [Application mobile — Expo / React Native](#5-application-mobile--expo--react-native)
 6. [Base de données — MySQL / PostgreSQL](#6-base-de-données--mysql--postgresql)
@@ -36,39 +36,39 @@ Copiez ce bloc **au début de tout prompt** pour donner à l'IA le contexte comp
 
 Tu travailles sur la plateforme numérique Cameroon Tribune (SOPECAM), composée de 5 apps :
 
-1. front-ct (Next.js 16.2.6 + React 19 + Tailwind v4 + Framer Motion 12)
+1. next-journal-numerique (Next.js 16.2.6 + React 19 + Tailwind v4 + Framer Motion 12)
    → Site éditorial public. App Router. Composants serveur par défaut.
    → Tailwind v4 : pas de fichier tailwind.config — tokens via @theme inline dans globals.css
    → Radix UI + shadcn/ui (55 composants). Lucide React pour les icônes.
-   → Données depuis back-ct via API REST Strapi (token côté serveur dans les Server Components)
+   → Données depuis strapi-journal-numerique via API REST Strapi (token côté serveur dans les Server Components)
    → Identité visuelle : rubriques dans lib/rubricConfig.ts (8 rubriques, couleurs, animations)
 
-2. back-ct (Strapi v5.46.0 + MySQL 8.0)
+2. strapi-journal-numerique (Strapi v5.46.0 + MySQL 8.0)
    → CMS éditorial. 21 content types. Draft/publish uniquement sur Article.
    → documentId (UUID string) remplace l'integer id dans Strapi v5
    → Tous les controllers/services utilisent les factories par défaut de Strapi
    → API publique : tous les content types en lecture (find/findOne) sans auth
 
-3. abonnement (Next.js 16 + PostgreSQL via Strapi back-abonnement)
+3. abonnement (Next.js 16 + PostgreSQL via Strapi strapi-abonnement-numerique)
    → Portail abonné. App Router. Authentification JWT custom (pas NextAuth).
    → Cookie httpOnly "ct-session" contenant un JWT HS256, expiry 30 jours
    → Session stockée dans lib/session.ts via jose (JWT edge-compatible)
    → Headers X-Account-Id et X-Account-Type propagés vers le back
 
-4. back-abonnement (Strapi v5 + PostgreSQL)
+4. strapi-abonnement-numerique (Strapi v5 + PostgreSQL)
    → CMS abonnements. Middlewares custom : global::auth-check + global::rate-limit
    → Passwords : bcrypt cost 12. Historique 3 derniers hashes dans passwordHistoryHashes (json)
    → Politique mot de passe : 8+ chars, 1 majuscule, 1 chiffre (assertPasswordPolicy)
    → mustChangePassword flag sur le subscriber + dans le payload JWT
 
-5. mobile-ab-ct (React Native + Expo SDK 52 + Expo Router)
+5. expo-abonnement-numerique (React Native + Expo SDK 52 + Expo Router)
    → Application mobile abonnée. iOS + Android.
    → UI dans components/ct-ui (Button, Card, Hero, Screen)
    → Thème dans constants/theme.ts (Colors, Spacing, Radius)
    → Contexte global via contexts/app-context.tsx
 
 Infrastructure : VPS Hostinger srv1603650.hstgr.cloud, Docker Compose, Nginx reverse proxy
-Réseau Docker : ct-net (bridge), MySQL/Postgres jamais exposés à l'extérieur
+Réseau Docker : journal-numerique-net (bridge), MySQL/Postgres jamais exposés à l'extérieur
 SSL : Let's Encrypt via certbot
 Déploiement : build Docker local puis docker compose up -d
 
@@ -95,7 +95,7 @@ Crée une nouvelle page Next.js App Router pour {{NOM_PAGE}}.
 Spécifications :
 - Chemin : app/{{CHEMIN}}/page.tsx
 - Composant serveur (pas de "use client")
-- Données depuis Strapi back-ct via fetch() avec le token CT_STRAPI_API_TOKEN (variable d'env serveur)
+- Données depuis Strapi strapi-journal-numerique via fetch() avec le token STRAPI_JOURNAL_NUMERIQUE_API_TOKEN (variable d'env serveur)
 - URL Strapi : process.env.NEXT_PUBLIC_STRAPI_URL (ex: https://srv1603650.hstgr.cloud:1338)
 - Utiliser documentId dans les appels API (Strapi v5)
 - Gestion des erreurs : notFound() si 404, error boundary si erreur serveur
@@ -143,13 +143,13 @@ Comportement :
 ```
 === CONTEXTE PROJET === [coller le bloc section 1]
 
-Crée un hook React personnalisé pour récupérer {{NOM_RESSOURCE}} depuis Strapi back-ct.
+Crée un hook React personnalisé pour récupérer {{NOM_RESSOURCE}} depuis Strapi strapi-journal-numerique.
 
 Spécifications :
 - Fichier : lib/hooks.ts (ajouter à la liste existante)
 - SWR ou fetch natif selon le contexte (SWR pour client, fetch pour server)
 - URL de base : process.env.NEXT_PUBLIC_STRAPI_URL + "/api/{{ENDPOINT}}"
-- Headers : Authorization: Bearer ${CT_STRAPI_API_TOKEN}
+- Headers : Authorization: Bearer ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}
 - Strapi v5 : réponse dans data.data (tableau) ou data.data (objet unique)
 - Pagination : defaultLimit 25, maxLimit 100 (paramètre pagination[limit])
 - Typage TypeScript complet des réponses
@@ -204,14 +204,14 @@ Paramètres pour {{NOM_RUBRIQUE}} :
 
 ---
 
-## 3. BACKEND — STRAPI V5 / BACK-CT
+## 3. BACKEND — STRAPI V5 / strapi-journal-numerique
 
 ### 3.1 Créer un nouveau content type
 
 ```
 === CONTEXTE PROJET === [coller le bloc section 1]
 
-Crée un nouveau content type Strapi v5 pour {{NOM_CONTENT_TYPE}} dans back-ct.
+Crée un nouveau content type Strapi v5 pour {{NOM_CONTENT_TYPE}} dans strapi-journal-numerique.
 
 Fichiers à générer :
 1. src/api/{{kebab-name}}/content-types/{{kebab-name}}/schema.json
@@ -245,7 +245,7 @@ Relations :
 ```
 === CONTEXTE PROJET === [coller le bloc section 1]
 
-Ajoute une route custom à l'API Strapi {{NOM_API}} dans back-ct.
+Ajoute une route custom à l'API Strapi {{NOM_API}} dans strapi-journal-numerique.
 
 Fichier à modifier : src/api/{{kebab-name}}/routes/{{kebab-name}}.ts
 
@@ -288,9 +288,9 @@ Route à ajouter :
 ```
 === CONTEXTE PROJET === [coller le bloc section 1]
 
-Crée un middleware Strapi v5 pour back-ct.
+Crée un middleware Strapi v5 pour strapi-journal-numerique.
 
-Référence : les middlewares existants dans back-abonnement :
+Référence : les middlewares existants dans strapi-abonnement-numerique :
 - src/middlewares/auth-check.ts → valide X-Account-Id + X-Account-Type
 - src/middlewares/rate-limit.ts → 10 req/15min par IP+path, Map en mémoire
 
@@ -326,7 +326,7 @@ Paths concernés : {{PATHS}}
 ```
 === CONTEXTE PROJET === [coller le bloc section 1]
 
-Crée un script de seed pour back-ct peuplant {{NOM_CONTENT_TYPE}}.
+Crée un script de seed pour strapi-journal-numerique peuplant {{NOM_CONTENT_TYPE}}.
 
 Référence : src/index.ts méthode register() ou un fichier src/seed/{{name}}.ts
 
@@ -345,7 +345,7 @@ Données à insérer :
 
 ## 4. SYSTÈME D'ABONNEMENT — NEXT.JS + STRAPI
 
-### 4.1 Créer une route API Next.js (back-abonnement)
+### 4.1 Créer une route API Next.js (strapi-abonnement-numerique)
 
 ```
 === CONTEXTE PROJET === [coller le bloc section 1]
@@ -359,7 +359,7 @@ Patterns obligatoires :
    const session = await getSession(request)
    if (!session) return Response.json({ error: "Non autorisé" }, { status: 401 })
 
-2. Appels vers back-abonnement (Strapi) :
+2. Appels vers strapi-abonnement-numerique (Strapi) :
    const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/{{endpoint}}`, {
      headers: {
        Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
@@ -384,14 +384,14 @@ Route à créer :
 - Validation : {{RÈGLES_VALIDATION}}
 ```
 
-### 4.2 Créer un service back-abonnement (Strapi)
+### 4.2 Créer un service strapi-abonnement-numerique (Strapi)
 
 ```
 === CONTEXTE PROJET === [coller le bloc section 1]
 
-Crée un service custom Strapi v5 dans back-abonnement pour {{NOM_FONCTIONNALITE}}.
+Crée un service custom Strapi v5 dans strapi-abonnement-numerique pour {{NOM_FONCTIONNALITE}}.
 
-Fichier : back-abonnement/src/api/{{name}}/services/{{name}}.ts
+Fichier : strapi-abonnement-numerique/src/api/{{name}}/services/{{name}}.ts
 
 Patterns du projet :
 - bcrypt : import bcrypt from "bcryptjs"; bcrypt.hash(password, 12)
@@ -453,9 +453,9 @@ Actions disponibles : {{ACTIONS}}
 ```
 === CONTEXTE PROJET === [coller le bloc section 1]
 
-Crée un nouvel écran pour l'application mobile mobile-ab-ct.
+Crée un nouvel écran pour l'application mobile expo-abonnement-numerique.
 
-Fichier : mobile-ab-ct/app/{{chemin}}.tsx (ou {{chemin}}/index.tsx)
+Fichier : expo-abonnement-numerique/app/{{chemin}}.tsx (ou {{chemin}}/index.tsx)
 
 Composants UI disponibles (components/ct-ui) :
 - <Screen> → conteneur scrollable avec padding
@@ -490,10 +490,10 @@ Actions : {{ACTIONS}}
 
 Ajoute la fonction {{NOM_FONCTION}} au contexte global de l'application mobile.
 
-Fichier : mobile-ab-ct/contexts/app-context.tsx
+Fichier : expo-abonnement-numerique/contexts/app-context.tsx
 
 Patterns existants :
-- Les fonctions font des appels fetch vers le back-abonnement
+- Les fonctions font des appels fetch vers le strapi-abonnement-numerique
 - URL de base : process.env.EXPO_PUBLIC_API_URL
 - Headers standard : { "Content-Type": "application/json" }
 - Pour les endpoints authentifiés : inclure le token depuis le state/storage
@@ -516,7 +516,7 @@ Fonction à ajouter :
 
 Crée un composant UI React Native pour l'application mobile.
 
-Fichier : mobile-ab-ct/components/{{NomComposant}}.tsx
+Fichier : expo-abonnement-numerique/components/{{NomComposant}}.tsx
 
 Contraintes React Native :
 - Pas de div/span → View, Text, Pressable, ScrollView
@@ -544,10 +544,10 @@ Props : {{PROPS}}
 
 Écris une requête SQL pour {{OBJECTIF}}.
 
-Base de données : {{MYSQL_back-ct | POSTGRES_abonnement}}
+Base de données : {{MYSQL_strapi-journal-numerique | POSTGRES_abonnement}}
 ORM : Strapi v5 (Knex sous le capot)
 
-Tables MySQL back-ct (générées par Strapi) :
+Tables MySQL strapi-journal-numerique (générées par Strapi) :
 - articles, articles_localizations (i18n), upload_files (médias)
 - rubriques, authors, categories, kiosque_editions
 - government_personalities, government_mandates, government_functions, government_events
@@ -555,7 +555,7 @@ Tables MySQL back-ct (générées par Strapi) :
 - ad_packages, subscription_plans, promo_codes, institutional_pages
 - breaking_news_s (single type), globals_s (single type), abouts_s (single type)
 
-Tables PostgreSQL back-abonnement :
+Tables PostgreSQL strapi-abonnement-numerique :
 - subscribers (email, password, passwordHistoryHashes, failedLoginAttempts,
   lockedUntil, defaultPasswordHash, mustChangePassword, resetToken, 
   resetTokenExpiry, accountStatus, subscription, expiry, isActive, deletedAt)
@@ -576,7 +576,7 @@ Jointures nécessaires : {{JOINS}}
 ```
 === CONTEXTE PROJET === [coller le bloc section 1]
 
-Ajoute le champ {{NOM_CHAMP}} au content type {{NOM_CT}} dans {{back-ct | back-abonnement}}.
+Ajoute le champ {{NOM_CHAMP}} au content type {{NOM_CT}} dans {{strapi-journal-numerique | strapi-abonnement-numerique}}.
 
 Fichier à modifier : src/api/{{kebab-name}}/content-types/{{kebab-name}}/schema.json
 
@@ -617,10 +617,10 @@ soit appliquée automatiquement (Strapi v5 migrate à chaud).
 Modifie le docker-compose.yml de /opt/ct/ pour {{OBJECTIF}}.
 
 Architecture actuelle :
-- Réseau : ct-net (bridge interne)
-- Services : nginx, nextjs-ct, strapi-ct, mysql, nextjs, strapi, postgres
-- Ports exposés : 80 (nginx), 443 (abonnement), 444 (CT), 1337 (back-abonnt), 1338 (back-ct)
-- Volumes nommés : mysql_data, strapi_ct_uploads, postgres_data, strapi_uploads
+- Réseau : journal-numerique-net (bridge interne)
+- Services : nginx, next-journal-numerique, strapi-journal-numerique, mysql, nextjs, strapi, postgres
+- Ports exposés : 80 (nginx), 443 (abonnement), 444 (CT), 1337 (back-abonnt), 1338 (strapi-journal-numerique)
+- Volumes nommés : mysql_data, strapi_journal_numerique_uploads, postgres_data, strapi_uploads
 - Toutes les variables sensibles dans /opt/ct/.env
 
 Règles de sécurité :
@@ -643,8 +643,8 @@ Crée un script bash de déploiement pour {{SERVICE}} sur le VPS.
 Informations VPS :
 - Hôte : srv1603650.hstgr.cloud
 - Répertoire : /opt/ct/
-- Repos sources : /tmp/back-ct, /tmp/front-ct, /tmp/back-abonnement, /tmp/abonnement
-- Réseau : ct-net (interne)
+- Repos sources : /tmp/strapi-journal-numerique, /tmp/next-journal-numerique, /tmp/strapi-abonnement-numerique, /tmp/next-abonnement-numerique
+- Réseau : journal-numerique-net (interne)
 
 Pattern de déploiement d'un service :
 1. cd /tmp/{{repo}} && git pull
@@ -684,7 +684,7 @@ Sécurité mot de passe :
 - assertNotRecentlyUsed(p, hashes): compare contre les 3 derniers hashes
 - Après succès : mettre à jour passwordHistoryHashes (garder 3 derniers)
 
-Rate limiting (back-abonnement uniquement) :
+Rate limiting (strapi-abonnement-numerique uniquement) :
 - global::rate-limit middleware : 10 req / 15 min / IP+path
 - Store en mémoire (Map) — perdu au redémarrage
 - Appliqué sur 14 endpoints sensibles définis dans config/middlewares.ts
@@ -813,7 +813,7 @@ Liste de toutes les variables `{{...}}` utilisées dans ce document.
 | `{{NOM_FLUX}}` | Nom du flux auth | `Login 2FA`, `Reset par code` |
 | `{{NOM_CHAMP}}` | Nom du champ BDD | `lastLoginAt`, `subscriptionTier` |
 | `{{TYPE}}` | Type de champ Strapi | `datetime`, `boolean`, `json` |
-| `{{SERVICE(S)}}` | Service(s) Docker | `strapi-ct nextjs-ct` |
+| `{{SERVICE(S)}}` | Service(s) Docker | `strapi-journal-numerique next-journal-numerique` |
 | `{{DONNÉES_SEED}}` | Données JSON pour le seed | `[{ title: "...", slug: "..." }]` |
 | `{{NOM_FONCTION}}` | Nom de la fonction/méthode | `subscribeToNewsletter` |
 | `{{PARAMETRES}}` | Signature de la fonction | `email: string, planId: number` |
@@ -833,7 +833,7 @@ const res = await fetch(
   `populate[0]=author&populate[1]=rubric&populate[2]=cover&` +
   `filters[isPremium][$eq]=true&pagination[limit]=25`,
   {
-    headers: { Authorization: `Bearer ${process.env.CT_STRAPI_API_TOKEN}` },
+    headers: { Authorization: `Bearer ${process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}` },
     next: { revalidate: 3600 },
   }
 );
@@ -881,7 +881,7 @@ export default function MonEcran() {
 }
 ```
 
-### Middleware Strapi v5 (back-abonnement pattern)
+### Middleware Strapi v5 (strapi-abonnement-numerique pattern)
 
 ```typescript
 export default (_config, { strapi }) => async (ctx, next) => {

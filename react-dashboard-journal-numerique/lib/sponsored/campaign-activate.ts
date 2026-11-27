@@ -10,8 +10,8 @@ export interface ActivateCampaignResult {
   message: string;
 }
 
-// La route activate/cancel utilise auth:false + vérification du token API back-ct
-const API_TOKEN = process.env.CT_STRAPI_API_TOKEN ?? process.env.STRAPI_API_TOKEN ?? "";
+// La route activate/cancel utilise auth:false + vérification du token API strapi-journal-numerique
+const API_TOKEN = process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN ?? process.env.STRAPI_API_TOKEN ?? "";
 
 export async function activateCampaignForAdmin(
   token: string,

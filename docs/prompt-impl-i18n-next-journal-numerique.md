@@ -1,9 +1,9 @@
 # PROMPT D'IMPLÉMENTATION — Internationalisation FR/EN (i18n)
-## Cameroon Tribune — front-ct
+## Cameroon Tribune — next-journal-numerique
 
 > **Version** : 1.0 — 22 juin 2026  
-> **Référence** : `cahier-des-charges-i18n-front-ct.md`  
-> **Périmètre** : front-ct exclusivement (Next.js 16, App Router)  
+> **Référence** : `cahier-des-charges-i18n-next-journal-numerique.md`  
+> **Périmètre** : next-journal-numerique exclusivement (Next.js 16, App Router)  
 > **Exécution** : 10 sous-prompts séquentiels indépendants (I1→I10). **Un seul sous-prompt par session.** Valider la checklist avant de passer au suivant.
 
 ---
@@ -14,20 +14,20 @@
 
 ```
 VPS : srv1603650.hstgr.cloud
-└── front-ct   Next.js 16, port :3000 (nginx :444), image Docker nextjs-ct:latest
-    └── Sources   /opt/ct/front-ct-src/         ← travailler ici
-    └── Dockerfile /opt/ct/front-ct-src/Dockerfile
+└── next-journal-numerique   Next.js 16, port :3000 (nginx :444), image Docker next-journal-numerique:latest
+    └── Sources   /opt/ct/next-journal-numerique-src/         ← travailler ici
+    └── Dockerfile /opt/ct/next-journal-numerique-src/Dockerfile
 
 Local (Windows) :
-└── c:\app\cameroun tribune\ct\front-ct\        ← source locale
+└── c:\app\cameroun tribune\ct\next-journal-numerique\        ← source locale
 ```
 
 ### Règles absolues (NE PAS VIOLER)
 
-1. **Ne toucher qu'à front-ct** — aucune modification de custom-back-ct, Strapi CT, nginx, docker-compose.
-2. **Tout rebuild front-ct** doit utiliser `--no-cache` ET passer les 7 build-args NEXT_PUBLIC :
+1. **Ne toucher qu'à next-journal-numerique** — aucune modification de react-dashboard-journal-numerique, Strapi CT, nginx, docker-compose.
+2. **Tout rebuild next-journal-numerique** doit utiliser `--no-cache` ET passer les 7 build-args NEXT_PUBLIC :
    ```bash
-   docker build -f /opt/ct/front-ct-src/Dockerfile -t nextjs-ct:latest --no-cache \
+   docker build -f /opt/ct/next-journal-numerique-src/Dockerfile -t next-journal-numerique:latest --no-cache \
      --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
      --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
      --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
@@ -35,7 +35,7 @@ Local (Windows) :
      --build-arg NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true \
      --build-arg NEXT_PUBLIC_BREAKING_WEBSOCKET_ENABLED=false \
      --build-arg NEXT_PUBLIC_BREAKING_LEGACY_ARTICLE_MERGE=false \
-     /opt/ct/front-ct-src
+     /opt/ct/next-journal-numerique-src
    ```
 3. **Le Dockerfile** contient `ENV VAR=$VAR` pour chaque ARG. Toujours l'écrire via `scp` depuis le local, JAMAIS via heredoc SSH (les `$` sont supprimés par le shell).
 4. **Ne pas modifier les URLs existantes** — `/politique`, `/kiosque`, etc. restent identiques. L'i18n est cookie-based, pas prefix-URL.
@@ -70,7 +70,7 @@ Local (Windows) :
 ### Fichiers clés à connaître
 
 ```
-front-ct/
+next-journal-numerique/
 ├── app/
 │   ├── layout.tsx               ← À modifier : ajouter lang={locale}
 │   ├── providers.tsx            ← À modifier : envelopper avec I18nProvider
@@ -97,7 +97,7 @@ front-ct/
 
 ### I1.1 — Installer la dépendance
 
-Dans `c:\app\cameroun tribune\ct\front-ct\` :
+Dans `c:\app\cameroun tribune\ct\next-journal-numerique\` :
 
 ```bash
 npm install next-intl
@@ -107,7 +107,7 @@ Vérifier dans `package.json` que `"next-intl"` apparaît dans `dependencies`.
 
 ### I1.2 — Créer `i18n/config.ts`
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\i18n\config.ts`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\i18n\config.ts`
 
 ```ts
 export const LOCALES        = ["fr", "en"] as const;
@@ -119,7 +119,7 @@ export const LOCALE_COOKIE_MAX_AGE  = 60 * 60 * 24 * 365; // 1 an en secondes
 
 ### I1.3 — Créer `i18n/server.ts`
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\i18n\server.ts`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\i18n\server.ts`
 
 ```ts
 import "server-only";
@@ -155,7 +155,7 @@ export async function getDictionary(locale?: Locale): Promise<Dict> {
 
 ### I1.4 — Créer `i18n/client.ts`
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\i18n\client.ts`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\i18n\client.ts`
 
 ```ts
 "use client";
@@ -279,7 +279,7 @@ export function useI18n(): I18nContextValue {
 
 ### I1.5 — Créer `middleware.ts`
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\middleware.ts`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\middleware.ts`
 
 > ⚠️ Si ce fichier existe déjà, lire son contenu et **fusionner** plutôt qu'écraser.
 
@@ -333,17 +333,17 @@ export const config = {
 
 ### I1.6 — Créer les fichiers de messages
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\messages\fr.json`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\messages\fr.json`
 
-Copier intégralement le contenu de la section **5.1 — `messages/fr.json`** du cahier des charges `cahier-des-charges-i18n-front-ct.md`.
+Copier intégralement le contenu de la section **5.1 — `messages/fr.json`** du cahier des charges `cahier-des-charges-i18n-next-journal-numerique.md`.
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\messages\en.json`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\messages\en.json`
 
 Copier intégralement le contenu de la section **5.2 — `messages/en.json`** du cahier des charges.
 
 ### I1.7 — Créer `components/LanguageSwitcher.tsx`
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\components\LanguageSwitcher.tsx`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\components\LanguageSwitcher.tsx`
 
 ```tsx
 "use client";
@@ -382,7 +382,7 @@ export default function LanguageSwitcher() {
 
 ### I1.8 — Mettre à jour `app/providers.tsx`
 
-**Fichier à modifier** : `c:\app\cameroun tribune\ct\front-ct\app\providers.tsx`
+**Fichier à modifier** : `c:\app\cameroun tribune\ct\next-journal-numerique\app\providers.tsx`
 
 Lire le fichier existant et **ajouter** les imports et l'enveloppe `I18nProvider` :
 
@@ -431,7 +431,7 @@ export function Providers({
 
 ### I1.9 — Mettre à jour `app/layout.tsx`
 
-**Fichier à modifier** : `c:\app\cameroun tribune\ct\front-ct\app\layout.tsx`
+**Fichier à modifier** : `c:\app\cameroun tribune\ct\next-journal-numerique\app\layout.tsx`
 
 Ajouter les imports pour obtenir la locale et les messages côté serveur, puis les passer à `Providers` :
 
@@ -483,8 +483,8 @@ export default async function RootLayout({
 **Copier sur le VPS :**
 ```bash
 # Depuis Windows local (Git Bash)
-BASE="c:/app/cameroun tribune/ct/front-ct"
-REMOTE="root@srv1603650.hstgr.cloud:/opt/ct/front-ct-src"
+BASE="c:/app/cameroun tribune/ct/next-journal-numerique"
+REMOTE="root@srv1603650.hstgr.cloud:/opt/ct/next-journal-numerique-src"
 
 mkdir -p "$BASE/i18n" "$BASE/messages"
 
@@ -504,7 +504,7 @@ scp "$BASE/app/layout.tsx"          "$REMOTE/app/layout.tsx"
 **Rebuild :**
 ```bash
 ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker build \
-  -f /opt/ct/front-ct-src/Dockerfile -t nextjs-ct:latest --no-cache \
+  -f /opt/ct/next-journal-numerique-src/Dockerfile -t next-journal-numerique:latest --no-cache \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
@@ -512,7 +512,7 @@ ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker build \
   --build-arg NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true \
   --build-arg NEXT_PUBLIC_BREAKING_WEBSOCKET_ENABLED=false \
   --build-arg NEXT_PUBLIC_BREAKING_LEGACY_ARTICLE_MERGE=false \
-  /opt/ct/front-ct-src 2>&1 | tail -6"
+  /opt/ct/next-journal-numerique-src 2>&1 | tail -6"
 ```
 
 ### Checklist validation I1
@@ -543,7 +543,7 @@ ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker build \
 
 ### I2.1 — Modifier `components/Header.tsx`
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\components\Header.tsx`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\components\Header.tsx`
 
 #### Étape 1 : Ajouter les imports
 
@@ -643,7 +643,7 @@ Remplacer `FALLBACK_EDITORIAL_RUBRICS` par `fallbackRubrics` et `STATIC_AFTER` p
 
 ### I2.2 — Modifier `components/Footer.tsx`
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\components\Footer.tsx`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\components\Footer.tsx`
 
 Ajouter `const { t } = useI18n();` et remplacer tous les textes hardcodés :
 
@@ -731,7 +731,7 @@ import { useI18n } from "@/i18n/client";
 
 ### I3.3 — Widget Édition du jour (`DailyEditionWidget.tsx`)
 
-**Fichier** : `c:\app\cameroun tribune\ct\front-ct\components\DailyEditionWidget.tsx`
+**Fichier** : `c:\app\cameroun tribune\ct\next-journal-numerique\components\DailyEditionWidget.tsx`
 
 ```tsx
 const { t } = useI18n();
@@ -1332,8 +1332,8 @@ Toutes les pages doivent retourner HTTP 200.
 
 ```bash
 # 1. Copier TOUS les fichiers modifiés depuis le local vers le VPS
-BASE="c:/app/cameroun tribune/ct/front-ct"
-REMOTE="root@srv1603650.hstgr.cloud:/opt/ct/front-ct-src"
+BASE="c:/app/cameroun tribune/ct/next-journal-numerique"
+REMOTE="root@srv1603650.hstgr.cloud:/opt/ct/next-journal-numerique-src"
 
 # Infrastructure i18n
 scp "$BASE/i18n/config.ts"          "$REMOTE/i18n/config.ts"
@@ -1368,7 +1368,7 @@ scp "$BASE/package-lock.json"       "$REMOTE/package-lock.json"
 
 # 2. Rebuild
 ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker build \
-  -f /opt/ct/front-ct-src/Dockerfile -t nextjs-ct:latest --no-cache \
+  -f /opt/ct/next-journal-numerique-src/Dockerfile -t next-journal-numerique:latest --no-cache \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_API_URL=https://srv1603650.hstgr.cloud:1337 \
   --build-arg NEXT_PUBLIC_ABONNEMENT_URL=https://srv1603650.hstgr.cloud \
@@ -1376,10 +1376,10 @@ ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker build \
   --build-arg NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED=true \
   --build-arg NEXT_PUBLIC_BREAKING_WEBSOCKET_ENABLED=false \
   --build-arg NEXT_PUBLIC_BREAKING_LEGACY_ARTICLE_MERGE=false \
-  /opt/ct/front-ct-src 2>&1 | tail -6"
+  /opt/ct/next-journal-numerique-src 2>&1 | tail -6"
 
 # 3. Restart
-ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker compose up -d nextjs-ct --force-recreate 2>&1 | tail -3"
+ssh root@srv1603650.hstgr.cloud "cd /opt/ct && docker compose up -d next-journal-numerique --force-recreate 2>&1 | tail -3"
 ```
 
 ### Checklist globale de validation finale I10
@@ -1456,4 +1456,4 @@ Chaque sous-prompt est **indépendant** : il peut être exécuté dans une sessi
 ---
 
 *Prompt généré le 22 juin 2026 — Cameroon Tribune / SOPECAM*  
-*Référence : `cahier-des-charges-i18n-front-ct.md`*
+*Référence : `cahier-des-charges-i18n-next-journal-numerique.md`*

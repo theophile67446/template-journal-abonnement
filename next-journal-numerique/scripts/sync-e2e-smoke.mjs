@@ -210,7 +210,7 @@ async function parcours5_mobileReturnUrl() {
   try {
     const mobileReturnUrl = path.resolve(
       __dirname,
-      "../mobile-ab-ct/lib/returnUrl.ts"
+      "../expo-abonnement-numerique/lib/returnUrl.ts"
     );
     // Exécution via ts-node non dispo — tests inline alignés sur le code source
     const ctBase = CT_URL;
@@ -298,8 +298,8 @@ async function main() {
 
   if (!(await healthCheck())) {
     log("\nServices indisponibles. Démarrez :");
-    log("  back-abonnement: npm run dev");
-    log("  front-ct:        SESSION_SECRET=... npx next dev -p 3010");
+    log("  strapi-abonnement-numerique: npm run dev");
+    log("  next-journal-numerique:        SESSION_SECRET=... npx next dev -p 3010");
     log("  abonnement:      SESSION_SECRET=... npx next dev -p 3011");
     process.exit(2);
   }

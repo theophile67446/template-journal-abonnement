@@ -3,14 +3,14 @@
 set -u
 
 echo "===== DOCKERFILES (ARG/FROM/CMD) ====="
-for d in nextjs-app front-ct-src custom-back-ct-src back-abonnement-build back-ct-build; do
+for d in nextjs-app next-journal-numerique-src react-dashboard-journal-numerique-src strapi-abonnement-numerique-build strapi-journal-numerique-build; do
   echo "--- /opt/ct/$d/Dockerfile ---"
   grep -E '^(ARG|FROM|CMD|ENTRYPOINT|EXPOSE)' "/opt/ct/$d/Dockerfile" 2>/dev/null || echo "(pas de Dockerfile)"
   echo
 done
 
 echo "===== DISPO IMAGES GHCR ====="
-for img in ghcr.io/theophile67446/back-blog-ct:latest ghcr.io/theophile67446/admin-ct:latest ghcr.io/theophile67446/front-blog-ct:latest ghcr.io/theophile67446/custom-back-ct:latest ghcr.io/theophile67446/back-abonnement-ct:latest ghcr.io/theophile67446/abonnement-cameroun-tribune:latest; do
+for img in ghcr.io/theophile67446/strapi-journal-numerique:latest ghcr.io/theophile67446/admin-journal-numerique:latest ghcr.io/theophile67446/next-journal-numerique:latest ghcr.io/theophile67446/react-dashboard-journal-numerique:latest ghcr.io/theophile67446/strapi-abonnement-numerique:latest ghcr.io/theophile67446/next-abonnement-numerique:latest; do
   if docker image inspect "$img" >/dev/null 2>&1; then
     echo "PRESENTE locale : $img"
   else

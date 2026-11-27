@@ -74,7 +74,7 @@ Ce document définit les scénarios de tests d'acceptance à réaliser avant la 
 
 **Précondition :** Un Breaking News actif est créé dans le CMS Strapi  
 **Étapes :**
-1. Créer un Breaking News avec niveau "urgent" dans Strapi (back-ct)
+1. Créer un Breaking News avec niveau "urgent" dans Strapi (strapi-journal-numerique)
 2. Recharger la page d'accueil
 
 **Résultat attendu :**

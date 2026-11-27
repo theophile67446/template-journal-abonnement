@@ -1,5 +1,5 @@
 /**
- * Statistiques analytics sponsoring — données front-ct
+ * Statistiques analytics sponsoring — données next-journal-numerique
  */
 import AdminHeader from "@/components/AdminHeader";
 import SponsoringNav from "@/components/SponsoringNav";
@@ -10,7 +10,7 @@ export default function StatistiquesPage() {
     <>
       <AdminHeader
         title="Statistiques"
-        subtitle="Métriques et graphiques — tracking articles sponsorisés (front-ct → Strapi)"
+        subtitle="Métriques et graphiques — tracking articles sponsorisés (next-journal-numerique → Strapi)"
       />
       <SponsoringNav />
       <div className="flex-1 p-6 bg-gray-50">

@@ -1,9 +1,9 @@
-# GitHub Copilot Instructions — front-ct
+# GitHub Copilot Instructions — next-journal-numerique
 # CT-DIGITAL-2026 — Site éditorial Cameroon Tribune
 
 ## PROJET
 Application Next.js — site éditorial public de Cameroon Tribune (SOPECAM).
-Sert tous les lecteurs (abonnés et visiteurs). Données depuis back-ct via Strapi v5 REST API.
+Sert tous les lecteurs (abonnés et visiteurs). Données depuis strapi-journal-numerique via Strapi v5 REST API.
 
 ## STACK
 - Next.js 16.2.6 — App Router, Server Components, SSR/SSG
@@ -12,7 +12,7 @@ Sert tous les lecteurs (abonnés et visiteurs). Données depuis back-ct via Stra
 - Framer Motion 12 — animations, transitions
 - Radix UI + shadcn/ui — 55 composants dans components/ui/
 - Lucide React — icônes SVG
-- Strapi v5.46.0 REST API (back-ct) — données éditoriales
+- Strapi v5.46.0 REST API (strapi-journal-numerique) — données éditoriales
 - MySQL 8.0 (via Strapi, jamais en accès direct)
 
 ## ARCHITECTURE
@@ -45,8 +45,8 @@ lib/
 
 ### Next.js App Router
 - Server Components PAR DÉFAUT — ajouter "use client" uniquement si hooks/état/effets requis
-- fetch() dans les Server Components avec Authorization: Bearer ${CT_STRAPI_API_TOKEN}
-- CT_STRAPI_API_TOKEN est une variable serveur uniquement — ne jamais l'exposer au client
+- fetch() dans les Server Components avec Authorization: Bearer ${STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}
+- STRAPI_JOURNAL_NUMERIQUE_API_TOKEN est une variable serveur uniquement — ne jamais l'exposer au client
 - Utiliser next: { revalidate: 3600 } pour le cache des pages éditoriales
 - notFound() si 404 Strapi, generateMetadata() pour les SEO dynamiques
 
@@ -83,7 +83,7 @@ const res = await fetch(
   `populate[0]=author&populate[1]=rubric&populate[2]=cover&` +
   `pagination[limit]=25&sort=publishedDate:desc`,
   {
-    headers: { Authorization: `Bearer ${process.env.CT_STRAPI_API_TOKEN}` },
+    headers: { Authorization: `Bearer ${process.env.STRAPI_JOURNAL_NUMERIQUE_API_TOKEN}` },
     next: { revalidate: 3600 },
   }
 );
@@ -115,7 +115,7 @@ const variants = {
 ### Qui utilise ce projet ?
 - **Lecteurs publics** — accès libre aux articles non-premium, sans compte
 - **Abonnés CT** — accès articles premium via authentification sur portail abonné (:443)
-- **Rédaction CT** — le contenu publié dans back-ct s'affiche ici
+- **Rédaction CT** — le contenu publié dans strapi-journal-numerique s'affiche ici
 
 ### Parcours utilisateurs clés
 1. **Découverte** : accueil → rubrique → article → paywall (2 paragraphes gratuits)
@@ -160,14 +160,14 @@ Journal officiel de référence du Cameroun — l'interface traduit :
 - Utiliser id (integer) depuis l'API Strapi — toujours documentId
 - Créer un tailwind.config.js — les tokens sont dans globals.css
 - Utiliser "use client" sans raison — Server Component par défaut
-- Exposer CT_STRAPI_API_TOKEN côté client (variable NEXT_PUBLIC_*)
+- Exposer STRAPI_JOURNAL_NUMERIQUE_API_TOKEN côté client (variable NEXT_PUBLIC_*)
 - fetch() sans cache stratégie (toujours next: { revalidate } ou cache: "no-store")
 - populate: "*" — trop lourd, toujours populate sélectif
 - Styles inline — Tailwind uniquement
 - Dupliquer rubricConfig — toujours importer depuis lib/rubricConfig.ts
 
 ## RELATIONS INTER-PROJETS
-- back-ct : Strapi v5, MySQL, :1338/api (source de données)
+- strapi-journal-numerique : Strapi v5, MySQL, :1338/api (source de données)
 - abonnement : portail abonné séparé (:443)
-- mobile-ab-ct : application mobile (même données back-ct)
-- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx reverse proxy
+- expo-abonnement-numerique : application mobile (même données strapi-journal-numerique)
+- VPS : srv1603650.hstgr.cloud, Docker journal-numerique-net, Nginx reverse proxy

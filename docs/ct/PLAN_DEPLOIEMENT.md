@@ -20,16 +20,16 @@ INTERNET
 │           NGINX (Reverse Proxy + SSL)        │
 │  :80  → redirect HTTPS                      │
 │  :443 → nextjs:3000      (abonnement)        │
-│  :444 → nextjs-ct:3000   (front CT)          │
-│  :1337 → strapi:1337     (back abonnement)   │
-│  :1338 → strapi-ct:1337  (back CT)           │
+│  :444 → next-journal-numerique:3000   (next-journal-numerique)          │
+│  :1337 → strapi:1337     (strapi-abonnement-numerique)   │
+│  :1338 → strapi-journal-numerique:1337  (strapi-journal-numerique)           │
 └──────────────────────────────────────────────┘
          │          │          │          │
-    nextjs      nextjs-ct   strapi    strapi-ct
-  (abonnement)  (front CT)  (abonnt)  (back CT)
+    nextjs      next-journal-numerique   strapi    strapi-journal-numerique
+  (abonnement)  (next-journal-numerique)  (abonnt)  (strapi-journal-numerique)
          │                     │          │
     postgres              postgres     mysql
-  (abonnement)            (abonnt)   (back CT)
+  (abonnement)            (abonnt)   (strapi-journal-numerique)
 ```
 
 ## 1.2 Services Docker Compose
@@ -37,20 +37,20 @@ INTERNET
 | Service | Image | Port interne | Rôle |
 |---|---|---|---|
 | `nginx` | `nginx:alpine` | 80, 443, 444, 1337, 1338 | Reverse proxy + SSL |
-| `nextjs-ct` | `ghcr.io/theophile67446/front-blog-ct:latest` | 3000 | Front-end éditorial CT |
-| `strapi-ct` | `ghcr.io/theophile67446/back-blog-ct:latest` | 1337 | CMS éditorial CT |
-| `mysql` | `mysql:8.0` | 3306 | Base de données back-ct |
-| `nextjs` | `ghcr.io/theophile67446/abonnement-cameroun-tribune:latest` | 3000 | Front-end abonnement |
-| `strapi` | `ghcr.io/theophile67446/back-abonnement-ct:latest` | 1337 | CMS abonnement |
+| `next-journal-numerique` | `ghcr.io/theophile67446/next-journal-numerique:latest` | 3000 | Front-end éditorial CT |
+| `strapi-journal-numerique` | `ghcr.io/theophile67446/strapi-journal-numerique:latest` | 1337 | CMS éditorial CT |
+| `mysql` | `mysql:8.0` | 3306 | Base de données strapi-journal-numerique |
+| `nextjs` | `ghcr.io/theophile67446/next-abonnement-numerique:latest` | 3000 | Front-end abonnement |
+| `strapi` | `ghcr.io/theophile67446/strapi-abonnement-numerique:latest` | 1337 | CMS abonnement |
 | `postgres` | `postgres:16-alpine` | 5432 | Base de données abonnement |
 
 ## 1.3 URLs de production
 
 | Service | URL publique |
 |---|---|
-| Front CT (éditorial) | `https://srv1603650.hstgr.cloud:444` |
-| Back CT — Admin Strapi | `https://srv1603650.hstgr.cloud:1338/admin` |
-| Back CT — API REST | `https://srv1603650.hstgr.cloud:1338/api` |
+| next-journal-numerique (éditorial) | `https://srv1603650.hstgr.cloud:444` |
+| strapi-journal-numerique — Admin Strapi | `https://srv1603650.hstgr.cloud:1338/admin` |
+| strapi-journal-numerique — API REST | `https://srv1603650.hstgr.cloud:1338/api` |
 | Abonnement (front) | `https://srv1603650.hstgr.cloud:443` |
 | Abonnement — Admin Strapi | `https://srv1603650.hstgr.cloud:1337/admin` |
 | Abonnement — API REST | `https://srv1603650.hstgr.cloud:1337/api` |
@@ -59,19 +59,19 @@ INTERNET
 
 | Volume Docker | Contenu | Service |
 |---|---|---|
-| `mysql_data` | Tables et données MySQL back-ct | `mysql` |
-| `strapi_ct_uploads` | Médias uploadés dans back-ct | `strapi-ct` |
+| `mysql_data` | Tables et données MySQL strapi-journal-numerique | `mysql` |
+| `strapi_journal_numerique_uploads` | Médias uploadés dans strapi-journal-numerique | `strapi-journal-numerique` |
 | `postgres_data` | Tables et données PostgreSQL abonnement | `postgres` |
-| `strapi_uploads` | Médias uploadés dans back-abonnement | `strapi` |
+| `strapi_uploads` | Médias uploadés dans strapi-abonnement-numerique | `strapi` |
 
 ## 1.5 Repos sources sur le VPS
 
 | Répertoire VPS | Repo GitHub | Branche |
 |---|---|---|
-| `/tmp/back-ct` | `theophile67446/back-blog-ct` | `main` |
-| `/tmp/front-ct` | `theophile67446/front-blog-ct` | `main` |
-| `/tmp/back-abonnement` | `theophile67446/back-abonnement-ct` *(privé)* | `main` |
-| `/tmp/abonnement` | `theophile67446/abonnement-cameroun-tribune` *(privé)* | `main` |
+| `/tmp/strapi-journal-numerique` | `theophile67446/strapi-journal-numerique` | `main` |
+| `/tmp/next-journal-numerique` | `theophile67446/next-journal-numerique` | `main` |
+| `/tmp/strapi-abonnement-numerique` | `theophile67446/strapi-abonnement-numerique` *(privé)* | `main` |
+| `/tmp/next-abonnement-numerique` | `theophile67446/next-abonnement-numerique` *(privé)* | `main` |
 
 ---
 
@@ -90,7 +90,7 @@ certbot --version         # pour Let's Encrypt
 ## 2.2 Accès requis
 
 - **SSH** au VPS en tant que `root` ou utilisateur `sudo`
-- **Token GitHub** (PAT) pour les repos privés (back-abonnement, abonnement)
+- **Token GitHub** (PAT) pour les repos privés (strapi-abonnement-numerique, abonnement)
 - **Accès Cloudflare R2** (clés R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY) pour les médias abonnement
 
 ## 2.3 Fichiers présents sur le VPS (non versionnés)
@@ -111,7 +111,7 @@ Ces fichiers vivent uniquement sur le VPS et ne sont **pas** dans les repos Git 
 ## 3.1 Fichier `/opt/ct/.env` — template complet
 
 ```env
-# ── MySQL (back-ct) ──────────────────────────────────────────────────────────
+# ── MySQL (strapi-journal-numerique) ──────────────────────────────────────────────────────────
 MYSQL_ROOT_PASSWORD=CHANGER_MOI
 MYSQL_DATABASE=strapi_ct
 MYSQL_USER=strapi_ct_user
@@ -122,15 +122,15 @@ POSTGRES_USER=strapi_ab_user
 POSTGRES_PASSWORD=CHANGER_MOI
 POSTGRES_DB=strapi_abonnement
 
-# ── Strapi back-ct ───────────────────────────────────────────────────────────
-CT_STRAPI_APP_KEYS=cle1,cle2,cle3,cle4
-CT_STRAPI_API_TOKEN_SALT=CHANGER_MOI_32_CHARS
-CT_STRAPI_ADMIN_JWT_SECRET=CHANGER_MOI_32_CHARS
-CT_STRAPI_TRANSFER_TOKEN_SALT=CHANGER_MOI_32_CHARS
-CT_STRAPI_JWT_SECRET=CHANGER_MOI_32_CHARS
-CT_STRAPI_API_TOKEN=TOKEN_GENERE_DANS_ADMIN_STRAPI
+# ── Strapi strapi-journal-numerique ───────────────────────────────────────────────────────────
+STRAPI_JOURNAL_NUMERIQUE_APP_KEYS=cle1,cle2,cle3,cle4
+STRAPI_JOURNAL_NUMERIQUE_API_TOKEN_SALT=CHANGER_MOI_32_CHARS
+STRAPI_JOURNAL_NUMERIQUE_ADMIN_JWT_SECRET=CHANGER_MOI_32_CHARS
+STRAPI_JOURNAL_NUMERIQUE_TRANSFER_TOKEN_SALT=CHANGER_MOI_32_CHARS
+STRAPI_JOURNAL_NUMERIQUE_JWT_SECRET=CHANGER_MOI_32_CHARS
+STRAPI_JOURNAL_NUMERIQUE_API_TOKEN=TOKEN_GENERE_DANS_ADMIN_STRAPI
 
-# ── Strapi back-abonnement ───────────────────────────────────────────────────
+# ── Strapi strapi-abonnement-numerique ───────────────────────────────────────────────────
 STRAPI_APP_KEYS=cle1,cle2,cle3,cle4
 STRAPI_API_TOKEN_SALT=CHANGER_MOI_32_CHARS
 STRAPI_ADMIN_JWT_SECRET=CHANGER_MOI_32_CHARS
@@ -144,7 +144,7 @@ FRONTEND_URL=https://srv1603650.hstgr.cloud
 SMTP_EMAIL=noreply@cameroun-tribune.cm
 SMTP_PASSWORD=MOT_DE_PASSE_SMTP
 
-# ── Cloudflare R2 (médias back-abonnement) ───────────────────────────────────
+# ── Cloudflare R2 (médias strapi-abonnement-numerique) ───────────────────────────────────
 R2_ACCESS_KEY_ID=VOTRE_CLE_R2
 R2_SECRET_ACCESS_KEY=VOTRE_SECRET_R2
 R2_BUCKET=sopecam
@@ -200,13 +200,13 @@ chmod 600 /opt/ct/.env
 
 ```bash
 # Repos publics — clonage direct
-git clone https://github.com/theophile67446/back-blog-ct.git /tmp/back-ct
-git clone https://github.com/theophile67446/front-blog-ct.git /tmp/front-ct
+git clone https://github.com/theophile67446/strapi-journal-numerique.git /tmp/strapi-journal-numerique
+git clone https://github.com/theophile67446/next-journal-numerique.git /tmp/next-journal-numerique
 
 # Repos privés — authentification PAT requise
 git config --global credential.helper store
-git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/back-abonnement-ct.git /tmp/back-abonnement
-git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/abonnement-cameroun-tribune.git /tmp/abonnement
+git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/strapi-abonnement-numerique.git /tmp/strapi-abonnement-numerique
+git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/next-abonnement-numerique.git /tmp/next-abonnement-numerique
 # Remplacer GH_TOKEN par votre Personal Access Token GitHub (scope : repo)
 ```
 
@@ -230,25 +230,25 @@ ls /etc/letsencrypt/live/srv1603650.hstgr.cloud/
 ## 4.6 Builder les images Docker
 
 ```bash
-# back-ct (Strapi éditorial)
-cd /tmp/back-ct
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
+# strapi-journal-numerique (Strapi éditorial)
+cd /tmp/strapi-journal-numerique
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
 
-# front-ct (Next.js éditorial) — NEXT_PUBLIC_STRAPI_URL baked au build
-cd /tmp/front-ct
+# next-journal-numerique (Next.js éditorial) — NEXT_PUBLIC_STRAPI_URL baked au build
+cd /tmp/next-journal-numerique
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 
-# back-abonnement (Strapi abonnement)
-cd /tmp/back-abonnement
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+# strapi-abonnement-numerique (Strapi abonnement)
+cd /tmp/strapi-abonnement-numerique
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 
 # abonnement (Next.js abonnement)
-cd /tmp/abonnement
+cd /tmp/next-abonnement-numerique
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 ```
 
 ## 4.7 Démarrer tous les services
@@ -268,11 +268,11 @@ docker compose ps
 ## 4.9 Configurer les admins Strapi (première connexion)
 
 ```bash
-# Accéder à l'admin back-ct
+# Accéder à l'admin strapi-journal-numerique
 open https://srv1603650.hstgr.cloud:1338/admin
 # → Créer le premier compte administrateur
 
-# Accéder à l'admin back-abonnement
+# Accéder à l'admin strapi-abonnement-numerique
 open https://srv1603650.hstgr.cloud:1337/admin
 # → Créer le premier compte administrateur
 ```
@@ -283,7 +283,7 @@ Après la première connexion à chaque Strapi admin :
 
 ```
 Settings → API Tokens → + Create new API Token
-  Nom : front-ct-token (ou abonnement-token)
+  Nom : next-journal-numerique-token (ou abonnement-token)
   Type : Read-only
   Durée : Unlimited
 → Copier le token généré
@@ -291,57 +291,57 @@ Settings → API Tokens → + Create new API Token
 
 Mettre à jour `/opt/ct/.env` avec les tokens :
 ```env
-CT_STRAPI_API_TOKEN=token_copie_depuis_admin_back_ct
-STRAPI_API_TOKEN=token_copie_depuis_admin_back_abonnement
+STRAPI_JOURNAL_NUMERIQUE_API_TOKEN=token_copie_depuis_admin_strapi-journal-numerique
+STRAPI_API_TOKEN=token_copie_depuis_admin_strapi-abonnement-numerique
 ```
 
 Redémarrer les services front :
 ```bash
 cd /opt/ct
-docker compose up -d --no-deps nextjs-ct nextjs
+docker compose up -d --no-deps next-journal-numerique nextjs
 ```
 
 ## 4.11 Injecter les données initiales (seed)
 
 ```bash
-# Seed back-ct (articles, rubriques, personnalités)
-docker exec -it ct-strapi-ct-1 npm run seed:ct
+# Seed strapi-journal-numerique (articles, rubriques, personnalités)
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:ct
 
 # Seed données d'exemple (optionnel)
-docker exec -it ct-strapi-ct-1 npm run seed:example
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:example
 ```
 
 ---
 
 # PARTIE V — MISES À JOUR
 
-## 5.1 Mettre à jour back-ct uniquement
+## 5.1 Mettre à jour strapi-journal-numerique uniquement
 
 ```bash
-cd /tmp/back-ct && git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps strapi-ct
+cd /tmp/strapi-journal-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps strapi-journal-numerique
 docker image prune -f
 docker compose restart nginx
 ```
 
-## 5.2 Mettre à jour front-ct uniquement
+## 5.2 Mettre à jour next-journal-numerique uniquement
 
 ```bash
-cd /tmp/front-ct && git pull
+cd /tmp/next-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
-cd /opt/ct && docker compose up -d --no-deps nextjs-ct
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
+cd /opt/ct && docker compose up -d --no-deps next-journal-numerique
 docker image prune -f
 docker compose restart nginx
 ```
 
-## 5.3 Mettre à jour back-abonnement uniquement
+## 5.3 Mettre à jour strapi-abonnement-numerique uniquement
 
 ```bash
-cd /tmp/back-abonnement && git pull
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+cd /tmp/strapi-abonnement-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 cd /opt/ct && docker compose up -d --no-deps strapi
 docker image prune -f
 docker compose restart nginx
@@ -350,10 +350,10 @@ docker compose restart nginx
 ## 5.4 Mettre à jour abonnement (front) uniquement
 
 ```bash
-cd /tmp/abonnement && git pull
+cd /tmp/next-abonnement-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 cd /opt/ct && docker compose up -d --no-deps nextjs
 docker image prune -f
 docker compose restart nginx
@@ -363,25 +363,25 @@ docker compose restart nginx
 
 ```bash
 # 1. Pull et build tous les repos
-cd /tmp/back-ct && git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
+cd /tmp/strapi-journal-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
 
-cd /tmp/front-ct && git pull
+cd /tmp/next-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 
-cd /tmp/back-abonnement && git pull
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+cd /tmp/strapi-abonnement-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 
-cd /tmp/abonnement && git pull
+cd /tmp/next-abonnement-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 
 # 2. Redémarrer tous les services applicatifs
 cd /opt/ct
-docker compose up -d --no-deps strapi-ct nextjs-ct strapi nextjs
+docker compose up -d --no-deps strapi-journal-numerique next-journal-numerique strapi nextjs
 
 # 3. OBLIGATOIRE : recharger Nginx pour re-résoudre les IPs Docker
 docker compose restart nginx
@@ -403,20 +403,20 @@ docker image prune -f
 
 ```bash
 # Identifier la version précédente d'une image
-docker images ghcr.io/theophile67446/front-blog-ct
+docker images ghcr.io/theophile67446/next-journal-numerique
 
-# En cas de plantage du front-ct, revenir à l'image précédente
+# En cas de plantage du next-journal-numerique, revenir à l'image précédente
 # (si elle est encore dans le cache local)
-docker tag ghcr.io/theophile67446/front-blog-ct:<OLD_TAG> \
-           ghcr.io/theophile67446/front-blog-ct:latest
-cd /opt/ct && docker compose up -d --no-deps nextjs-ct
+docker tag ghcr.io/theophile67446/next-journal-numerique:<OLD_TAG> \
+           ghcr.io/theophile67446/next-journal-numerique:latest
+cd /opt/ct && docker compose up -d --no-deps next-journal-numerique
 docker compose restart nginx
 ```
 
 ## 6.2 Rollback via Git
 
 ```bash
-cd /tmp/front-ct
+cd /tmp/next-journal-numerique
 
 # Voir les commits disponibles
 git log --oneline -10
@@ -427,13 +427,13 @@ git checkout <COMMIT_HASH>
 # Rebuilder
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 
-cd /opt/ct && docker compose up -d --no-deps nextjs-ct
+cd /opt/ct && docker compose up -d --no-deps next-journal-numerique
 docker compose restart nginx
 
 # Remettre sur main après correction
-cd /tmp/front-ct && git checkout main
+cd /tmp/next-journal-numerique && git checkout main
 ```
 
 ## 6.3 Rollback base de données
@@ -483,7 +483,7 @@ certbot certificates
 
 # PARTIE VIII — SAUVEGARDES
 
-## 8.1 Sauvegarde MySQL (back-ct)
+## 8.1 Sauvegarde MySQL (strapi-journal-numerique)
 
 ```bash
 #!/bin/bash
@@ -530,9 +530,9 @@ find $BACKUP_DIR -name "postgres_abonnement_*.sql.gz" -mtime +30 -delete
 DATE=$(date +%Y%m%d_%H%M%S)
 BACKUP_DIR=/opt/ct/backup
 
-# Médias back-ct
+# Médias strapi-journal-numerique
 docker run --rm \
-  -v strapi_ct_uploads:/data \
+  -v strapi_journal_numerique_uploads:/data \
   -v $BACKUP_DIR:/backup \
   alpine tar czf /backup/uploads_ct_$DATE.tar.gz /data
 
@@ -571,8 +571,8 @@ docker compose -f /opt/ct/docker-compose.yml ps
 # → Tous les services : "running" ou "healthy"
 
 # 2. Logs récents (30 dernières lignes)
-docker compose -f /opt/ct/docker-compose.yml logs --tail=30 strapi-ct
-docker compose -f /opt/ct/docker-compose.yml logs --tail=30 nextjs-ct
+docker compose -f /opt/ct/docker-compose.yml logs --tail=30 strapi-journal-numerique
+docker compose -f /opt/ct/docker-compose.yml logs --tail=30 next-journal-numerique
 docker compose -f /opt/ct/docker-compose.yml logs --tail=30 strapi
 docker compose -f /opt/ct/docker-compose.yml logs --tail=30 nextjs
 docker compose -f /opt/ct/docker-compose.yml logs --tail=30 nginx
@@ -599,7 +599,7 @@ curl -sk https://srv1603650.hstgr.cloud:1337/api | head -5
 
 ```bash
 # Chercher des erreurs dans les logs Strapi CT
-docker logs ct-strapi-ct-1 2>&1 | grep -i "error\|fatal\|warn" | tail -20
+docker logs ct-strapi-journal-numerique-1 2>&1 | grep -i "error\|fatal\|warn" | tail -20
 
 # Chercher des erreurs Nginx (502, 503, 404)
 docker logs ct-nginx-1 2>&1 | grep " 5[0-9][0-9] " | tail -20
@@ -670,7 +670,7 @@ cd /opt/ct && docker compose restart nginx
 
 # Si persiste, vérifier que le service applicatif est bien démarré
 docker compose ps
-docker compose logs --tail=50 nextjs-ct
+docker compose logs --tail=50 next-journal-numerique
 ```
 
 ## 11.2 Container qui redémarre en boucle
@@ -684,7 +684,7 @@ docker compose logs --tail=100 <nom_service>
 
 # Causes fréquentes :
 # - Variable d'environnement manquante dans .env
-# - Base de données pas encore prête (strapi-ct attend mysql healthy)
+# - Base de données pas encore prête (strapi-journal-numerique attend mysql healthy)
 # - Port déjà utilisé sur l'hôte
 ```
 
@@ -695,8 +695,8 @@ docker compose logs --tail=100 <nom_service>
 docker compose ps mysql
 # Doit afficher "healthy"
 
-# Si MySQL démarre lentement, forcer strapi-ct à redémarrer après mysql
-docker compose restart strapi-ct
+# Si MySQL démarre lentement, forcer strapi-journal-numerique à redémarrer après mysql
+docker compose restart strapi-journal-numerique
 ```
 
 ## 11.4 Certificat SSL expiré
@@ -729,7 +729,7 @@ ls -t /opt/ct/backup/mysql_ct_*.sql.gz | tail -n +8 | xargs rm -f
 
 ```bash
 # Réinitialiser via la CLI Strapi
-docker exec -it ct-strapi-ct-1 \
+docker exec -it ct-strapi-journal-numerique-1 \
   npx strapi admin:reset-user-password \
   --email=admin@cameroun-tribune.cm \
   --password=NouveauMotDePasse123!
@@ -756,17 +756,17 @@ cd /opt/ct && docker compose down
 cd /opt/ct && docker compose up -d
 
 # ── Exécuter une commande dans un container ───────────────────────────────
-docker exec -it ct-strapi-ct-1 <commande>
+docker exec -it ct-strapi-journal-numerique-1 <commande>
 
 # ── Accéder au shell d'un container ──────────────────────────────────────
-docker exec -it ct-strapi-ct-1 sh
+docker exec -it ct-strapi-journal-numerique-1 sh
 
-# ── Seed données back-ct ──────────────────────────────────────────────────
-docker exec -it ct-strapi-ct-1 npm run seed:ct
+# ── Seed données strapi-journal-numerique ──────────────────────────────────────────────────
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:ct
 
 # ── Noms des containers (convention Docker Compose) ───────────────────────
 # ct-nginx-1        ct-mysql-1         ct-postgres-1
-# ct-strapi-ct-1    ct-nextjs-ct-1
+# ct-strapi-journal-numerique-1    ct-next-journal-numerique-1
 # ct-strapi-1       ct-nextjs-1
 ```
 
@@ -776,9 +776,9 @@ docker exec -it ct-strapi-ct-1 npm run seed:ct
 |---|---|---|
 | 80 | nginx | Redirect HTTP → HTTPS |
 | 443 | nextjs:3000 | Front abonnement |
-| 444 | nextjs-ct:3000 | Front CT éditorial |
-| 1337 | strapi:1337 | Back abonnement (API + admin) |
-| 1338 | strapi-ct:1337 | Back CT (API + admin) |
+| 444 | next-journal-numerique:3000 | next-journal-numerique éditorial |
+| 1337 | strapi:1337 | strapi-abonnement-numerique (API + admin) |
+| 1338 | strapi-journal-numerique:1337 | strapi-journal-numerique (API + admin) |
 
 ---
 

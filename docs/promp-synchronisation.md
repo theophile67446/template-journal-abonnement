@@ -1,7 +1,7 @@
-# Prompts de synchronisation CT ↔ Abonnement CT
+# Prompts de synchronisation CT ↔ next-abonnement-numerique
 
 > **Fichier** : `promp-synchronisation.md` (racine monorepo)  
-> **Objectif** : prompts structurés, modulaires et exécutables un par un pour implémenter la communication unifiée entre **Cameroon Tribune** (`ct/`) et **Abonnement CT** (`abonnement/`, `back-abonnement/`, `mobile-ab-ct/`).  
+> **Objectif** : prompts structurés, modulaires et exécutables un par un pour implémenter la communication unifiée entre **Cameroon Tribune** (`ct/`) et **next-abonnement-numerique** (`abonnement/`, `strapi-abonnement-numerique/`, `expo-abonnement-numerique/`).  
 > **Règle d'usage** : exécuter **un seul prompt à la fois**. Ne passer au suivant qu'après validation du livrable.
 
 ---
@@ -27,23 +27,23 @@ RÔLE → CONTEXTE → RÉFÉRENCES → TÂCHE → CONTRAINTES → LIVRABLE → 
 
 | Alias | Chemin | Rôle |
 |---|---|---|
-| **front-ct** | `ct/front-ct/` | Site public CT |
-| **back-ct** | `ct/back-ct/` | CMS éditorial Strapi (:1338) |
-| **custom-back-ct** | `ct/custom-back-ct/` | Admin rédaction |
+| **next-journal-numerique** | `ct/next-journal-numerique/` | Site public CT |
+| **strapi-journal-numerique** | `ct/strapi-journal-numerique/` | CMS éditorial Strapi (:1338) |
+| **react-dashboard-journal-numerique** | `ct/react-dashboard-journal-numerique/` | Admin rédaction |
 | **abonnement** | `abonnement/` | Portail web abonné + admin (:443) |
-| **back-abonnement** | `back-abonnement/` | Backend abonnements Strapi (:1337) |
-| **mobile-ab-ct** | `mobile-ab-ct/` | App Expo abonné + admin |
+| **strapi-abonnement-numerique** | `strapi-abonnement-numerique/` | Backend abonnements Strapi (:1337) |
+| **expo-abonnement-numerique** | `expo-abonnement-numerique/` | App Expo abonné + admin |
 
 ### État actuel (baseline — ne pas supposer autre chose)
 
-- **Utilisateur abonné** : table `subscriber` dans `back-abonnement` (source de vérité unique).
+- **Utilisateur abonné** : table `subscriber` dans `strapi-abonnement-numerique` (source de vérité unique).
 - **Session abonnement** : cookie JWT `ct-session` (`abonnement/lib/session.ts`).
-- **Session front-ct** : cookie HMAC séparé `ct_front_session` (`ct/front-ct/app/api/auth/login/route.ts`).
-- **Login premium CT** : modal `PremiumLoginModal` → `POST /api/auth/login` front-ct (proxy vers `back-abonnement/api/auth/login`).
-- **Vérification abonnement CT** : `useSubscriberSession` — `isSubscribed` si `accountStatus === "actif"` (logique simplifiée, pas encore le statut d'abonnement réel).
-- **Page compte CT** : `ct/front-ct/src-pages/UserAccount.tsx` — **données mock**.
-- **Page abonnement CT** : `ct/front-ct/src-pages/Subscription.tsx` — vitrine locale, pas le tunnel de paiement Strapi.
-- **Login Header CT** : liens vers `/connexion` (page locale front-ct, pas abonnement).
+- **Session next-journal-numerique** : cookie HMAC séparé `ct_front_session` (`ct/next-journal-numerique/app/api/auth/login/route.ts`).
+- **Login premium CT** : modal `PremiumLoginModal` → `POST /api/auth/login` next-journal-numerique (proxy vers `strapi-abonnement-numerique/api/auth/login`).
+- **Vérification next-abonnement-numerique** : `useSubscriberSession` — `isSubscribed` si `accountStatus === "actif"` (logique simplifiée, pas encore le statut d'abonnement réel).
+- **Page compte CT** : `ct/next-journal-numerique/src-pages/UserAccount.tsx` — **données mock**.
+- **Page next-abonnement-numerique** : `ct/next-journal-numerique/src-pages/Subscription.tsx` — vitrine locale, pas le tunnel de paiement Strapi.
+- **Login Header CT** : liens vers `/connexion` (page locale next-journal-numerique, pas abonnement).
 - **Espace abonné web** : `abonnement/app/(user)/espace-abonne/*` (kiosque PDF, profil, facturation…).
 - **Pas de `returnUrl`** standardisé entre CT et abonnement aujourd'hui.
 
@@ -51,12 +51,12 @@ RÔLE → CONTEXTE → RÉFÉRENCES → TÂCHE → CONTRAINTES → LIVRABLE → 
 
 ```mermaid
 flowchart LR
-  FCT[front-ct] -->|redirect login + returnUrl| ABO[abonnement /connexion]
-  ABO -->|session ct-session| BAB[back-abonnement]
+  FCT[next-journal-numerique] -->|redirect login + returnUrl| ABO[abonnement /connexion]
+  ABO -->|session ct-session| BAB[strapi-abonnement-numerique]
   FCT -->|bootstrap session SSO| ABO
   FCT -->|articles premium| BAB
-  FCT -->|favoris historique| BCT[back-ct ou back-abonnement]
-  MOB[mobile-ab-ct] -->|returnUrl → Linking.openURL| ABO
+  FCT -->|favoris historique| BCT[strapi-journal-numerique ou strapi-abonnement-numerique]
+  MOB[expo-abonnement-numerique] -->|returnUrl → Linking.openURL| ABO
   ABO -->|menu Édition numérique| FCT
 ```
 
@@ -78,15 +78,15 @@ Avant toute implémentation SSO CT ↔ abonnement, il faut documenter précisém
 - `abonnement/lib/session.ts`  
 - `abonnement/app/api/auth/login/route.ts` (ou équivalent)  
 - `abonnement/components/pages/LoginPage.tsx`  
-- `ct/front-ct/app/api/auth/login/route.ts`  
-- `ct/front-ct/app/api/auth/session/route.ts`  
-- `ct/front-ct/app/api/auth/logout/route.ts`  
-- `ct/front-ct/lib/premiumAuth.ts`  
-- `ct/front-ct/components/PremiumLoginModal.tsx`  
-- `ct/front-ct/components/Header.tsx` (liens connexion)  
-- `back-abonnement/src/api/auth/controllers/auth.ts`  
-- `mobile-ab-ct/lib/api.ts` (login)  
-- `mobile-ab-ct/contexts/app-context.tsx`
+- `ct/next-journal-numerique/app/api/auth/login/route.ts`  
+- `ct/next-journal-numerique/app/api/auth/session/route.ts`  
+- `ct/next-journal-numerique/app/api/auth/logout/route.ts`  
+- `ct/next-journal-numerique/lib/premiumAuth.ts`  
+- `ct/next-journal-numerique/components/PremiumLoginModal.tsx`  
+- `ct/next-journal-numerique/components/Header.tsx` (liens connexion)  
+- `strapi-abonnement-numerique/src/api/auth/controllers/auth.ts`  
+- `expo-abonnement-numerique/lib/api.ts` (login)  
+- `expo-abonnement-numerique/contexts/app-context.tsx`
 
 **TÂCHE**  
 Produire un tableau markdown : pour chaque projet, lister cookie(s), durée, algorithme, routes login/logout/session, et écarts avec l'objectif « session partagée ».
@@ -120,7 +120,7 @@ CT et abonnement peuvent être sur le même domaine parent (`*.cameroon-tribune.
 - Livrable PROMPT 0.1  
 - `ct/DEPLOY.md`  
 - `abonnement/.env.example`  
-- `ct/front-ct/.env.example`
+- `ct/next-journal-numerique/.env.example`
 
 **TÂCHE**  
 Rédiger une spec technique (1 page max) définissant :  
@@ -160,14 +160,14 @@ Après login sur abonnement, CT doit reconnaître l'utilisateur sans second logi
 **RÉFÉRENCES**  
 - Spec Phase 0.2  
 - `abonnement/lib/session.ts`  
-- `back-abonnement/src/api/auth/controllers/auth.ts`  
-- `ct/front-ct/app/api/auth/session/route.ts`
+- `strapi-abonnement-numerique/src/api/auth/controllers/auth.ts`  
+- `ct/next-journal-numerique/app/api/auth/session/route.ts`
 
 **TÂCHE**  
 Créer `abonnement/app/api/auth/sso-bootstrap/route.ts` :  
 - **GET** authentifié (cookie `ct-session` présent, `accountType === subscriber`).  
 - Retourne JSON : `{ ok, subscriber: { id, email, name, accountStatus }, subscription: { status, planCode, coversDigital, coversPdf, expiresAt } }`.  
-- Appelle `back-abonnement` pour le statut d'abonnement actif (pas seulement `accountStatus`).  
+- Appelle `strapi-abonnement-numerique` pour le statut d'abonnement actif (pas seulement `accountStatus`).  
 - Headers : `Cache-Control: no-store`.
 
 **CONTRAINTES**  
@@ -186,22 +186,22 @@ Route + types dans `abonnement/lib/types/sso.ts` (ou fichier existant approprié
 
 ---
 
-### PROMPT 1.2 — Remplacer la session front-ct par reconnaissance SSO
+### PROMPT 1.2 — Remplacer la session next-journal-numerique par reconnaissance SSO
 
 **RÔLE**  
-Tu es développeur front-ct Next.js App Router.
+Tu es développeur next-journal-numerique Next.js App Router.
 
 **CONTEXTE**  
 `ct_front_session` doit être remplacé par une session alignée sur abonnement.
 
 **RÉFÉRENCES**  
 - PROMPT 1.1  
-- `ct/front-ct/app/api/auth/*`  
-- `ct/front-ct/lib/premiumAuth.ts`  
+- `ct/next-journal-numerique/app/api/auth/*`  
+- `ct/next-journal-numerique/lib/premiumAuth.ts`  
 - Spec cookie partagé Phase 0.2
 
 **TÂCHE**  
-1. Créer `ct/front-ct/app/api/auth/sso/route.ts` :  
+1. Créer `ct/next-journal-numerique/app/api/auth/sso/route.ts` :  
    - En prod (même domaine parent) : lire cookie `ct-session` si présent sur la requête.  
    - Sinon : appeler `ABONNEMENT_URL/api/auth/sso-bootstrap` avec credentials `include` (CORS configuré) ou échange server-to-server avec secret `SSO_SHARED_SECRET`.  
 2. Mettre à jour `GET /api/auth/session` pour utiliser ce flux.  
@@ -209,12 +209,12 @@ Tu es développeur front-ct Next.js App Router.
 4. Déprécier `POST /api/auth/login` direct (garder pour modal premium — Phase 3).
 
 **CONTRAINTES**  
-- `SESSION_SECRET` identique entre abonnement et front-ct en prod (variable documentée).  
+- `SESSION_SECRET` identique entre abonnement et next-journal-numerique en prod (variable documentée).  
 - Diff minimal ; pas de refactor des pages.  
 - Commenter la dépréciation de `ct_front_session`.
 
 **LIVRABLE**  
-Routes auth front-ct mises à jour + entrée `.env.example`.
+Routes auth next-journal-numerique mises à jour + entrée `.env.example`.
 
 **VALIDATION**  
 - [x] `GET /api/auth/sso` + `GET /api/auth/session` : résolution `ct-session` → bootstrap → legacy `ct_front_session`  
@@ -237,15 +237,15 @@ Les apps sont sur ports/domaines différents en dev et prod.
 **RÉFÉRENCES**  
 - `ct/DEPLOY.md`  
 - `abonnement/next.config.ts`  
-- `ct/front-ct/next.config.ts`
+- `ct/next-journal-numerique/next.config.ts`
 
 **TÂCHE**  
 1. Documenter et configurer les variables :  
-   - `NEXT_PUBLIC_ABONNEMENT_URL` (front-ct)  
+   - `NEXT_PUBLIC_ABONNEMENT_URL` (next-journal-numerique)  
    - `NEXT_PUBLIC_CT_URL` (abonnement)  
    - `SESSION_SECRET` (partagé)  
    - `SSO_SHARED_SECRET` (server-to-server dev)  
-2. Headers CORS sur `abonnement` pour `front-ct` origin (route sso-bootstrap + credentials).  
+2. Headers CORS sur `abonnement` pour `next-journal-numerique` origin (route sso-bootstrap + credentials).  
 3. Mettre à jour `ct/DEPLOY.md` (section sync).
 
 **CONTRAINTES**  
@@ -253,21 +253,21 @@ Les apps sont sur ports/domaines différents en dev et prod.
 - Dev local : solution explicite (proxy Next rewrite ou token one-time).
 
 **LIVRABLE**  
-`.env.example` mis à jour (abonnement + front-ct) + section DEPLOY.
+`.env.example` mis à jour (abonnement + next-journal-numerique) + section DEPLOY.
 
 **VALIDATION**  
-- [x] `abonnement/.env.example` + `ct/front-ct/.env.example` (SESSION_SECRET, URLs, SSO_*)  
+- [x] `abonnement/.env.example` + `ct/next-journal-numerique/.env.example` (SESSION_SECRET, URLs, SSO_*)  
 - [x] CORS credentials sur `abonnement/api/auth/sso-bootstrap` (`lib/sso-cors.ts`, OPTIONS + GET)  
 - [x] `COOKIE_DOMAIN` optionnel sur cookie `ct-session` (`abonnement/lib/session.ts`)  
-- [x] Proxy dev front-ct `/api/abonnement-proxy/*` → abonnement (`next.config.ts`)  
+- [x] Proxy dev next-journal-numerique `/api/abonnement-proxy/*` → abonnement (`next.config.ts`)  
 - [x] Section « Synchronisation CT ↔ Abonnement » dans `ct/DEPLOY.md`  
-- [ ] Build Docker : échecs préexistants (AdminSubscriberForm abonnement, fonts front-ct) — non liés SSO  
+- [ ] Build Docker : échecs préexistants (AdminSubscriberForm abonnement, fonts next-journal-numerique) — non liés SSO  
 
 ---
 
 ## Phase 2 — Redirection login avec `returnUrl`
 
-### PROMPT 2.1 — Utilitaire `buildAbonnementLoginUrl` côté front-ct
+### PROMPT 2.1 — Utilitaire `buildAbonnementLoginUrl` côté next-journal-numerique
 
 **RÔLE**  
 Tu es développeur React/TypeScript.
@@ -277,12 +277,12 @@ Tous les boutons « Connexion » / « Mon compte » sur CT doivent pointer vers 
 
 **RÉFÉRENCES**  
 - Spec `returnUrl` Phase 0.2  
-- `ct/front-ct/components/Header.tsx`  
-- `ct/front-ct/components/Footer.tsx`  
-- `ct/front-ct/lib/` (créer utilitaire)
+- `ct/next-journal-numerique/components/Header.tsx`  
+- `ct/next-journal-numerique/components/Footer.tsx`  
+- `ct/next-journal-numerique/lib/` (créer utilitaire)
 
 **TÂCHE**  
-1. Créer `ct/front-ct/lib/abonnementLinks.ts` :  
+1. Créer `ct/next-journal-numerique/lib/abonnementLinks.ts` :  
    ```ts
    buildLoginUrl(returnPath?: string): string
    buildSubscriptionUrl(): string
@@ -291,7 +291,7 @@ Tous les boutons « Connexion » / « Mon compte » sur CT doivent pointer vers 
    - `returnPath` = pathname + search actuel encodé.  
    - Base = `NEXT_PUBLIC_ABONNEMENT_URL`.  
 2. Remplacer les `href="/connexion"` et `/account` par ces helpers (Header, Footer, CTAs kiosque, Subscription).  
-3. Supprimer ou rediriger `ct/front-ct/app/connexion` → abonnement (redirect 302).
+3. Supprimer ou rediriger `ct/next-journal-numerique/app/connexion` → abonnement (redirect 302).
 
 **CONTRAINTES**  
 - URLs externes : utiliser `<a>` ou `window.location`, pas `<Link>` Next interne.  
@@ -356,16 +356,16 @@ Tu es développeur Expo/React Native.
 L'app mobile CT (abonnement) doit supporter le même flux : login web → retour deep link ou URL CT.
 
 **RÉFÉRENCES**  
-- `mobile-ab-ct/app/connexion.tsx` (ou équivalent)  
-- `mobile-ab-ct/app.json` (scheme, associated domains)  
-- `mobile-ab-ct/lib/config.ts`
+- `expo-abonnement-numerique/app/connexion.tsx` (ou équivalent)  
+- `expo-abonnement-numerique/app.json` (scheme, associated domains)  
+- `expo-abonnement-numerique/lib/config.ts`
 
 **TÂCHE**  
 1. Accepter param `returnUrl` sur l'écran connexion (query ou route params).  
 2. Après login :  
    - Si `returnUrl` pointe vers le site CT public → `Linking.openURL(returnUrl)`.  
    - Sinon navigation interne habituelle.  
-3. Documenter le flux dans `mobile-ab-ct/README.md`.
+3. Documenter le flux dans `expo-abonnement-numerique/README.md`.
 
 **CONTRAINTES**  
 - SecureStore session inchangé côté API Strapi.  
@@ -379,33 +379,33 @@ L'app mobile CT (abonnement) doit supporter le même flux : login web → retour
 - [x] `app/connexion.tsx` : `returnUrl` + `Linking.openURL` (CT whitelist)  
 - [x] `lib/returnUrl.ts`, `lib/deep-link.ts`, `lib/config.ts`  
 - [x] Session SecureStore inchangée (login Strapi avant navigation)  
-- [x] `mobile-ab-ct/README.md` documenté (tests Android/iOS)  
+- [x] `expo-abonnement-numerique/README.md` documenté (tests Android/iOS)  
 - [ ] Test manuel device : navigateur CT + retour app connectée  
 
 ---
 
 ## Phase 3 — Articles premium (modal + API + statut abonnement)
 
-### PROMPT 3.1 — API statut abonnement pour front-ct
+### PROMPT 3.1 — API statut abonnement pour next-journal-numerique
 
 **RÔLE**  
-Tu es développeur back-abonnement + front-ct.
+Tu es développeur strapi-abonnement-numerique + next-journal-numerique.
 
 **CONTEXTE**  
 `isSubscribed` ne doit plus se baser uniquement sur `accountStatus === "actif"`. Il faut vérifier un abonnement **actif** couvrant les articles numériques.
 
 **RÉFÉRENCES**  
-- `back-abonnement/src/api/subscription/` (schema)  
-- `back-abonnement/src/api/subscription-offer/`  
-- `mobile-ab-ct/lib/helpers.ts` (`deriveEffectiveSubscriptionStatus`)  
-- `ct/front-ct/lib/premiumAuth.ts`
+- `strapi-abonnement-numerique/src/api/subscription/` (schema)  
+- `strapi-abonnement-numerique/src/api/subscription-offer/`  
+- `expo-abonnement-numerique/lib/helpers.ts` (`deriveEffectiveSubscriptionStatus`)  
+- `ct/next-journal-numerique/lib/premiumAuth.ts`
 
 **TÂCHE**  
 1. Exposer endpoint (ou enrichir sso-bootstrap) :  
    `GET /api/subscribers/me/entitlements` ou champ dans bootstrap :  
    `{ digitalArticles: boolean, pdfEditions: boolean, status: 'actif'|'expire'|'aucun', expiresAt }`.  
 2. Règle : `digitalArticles = true` si subscription active ET offre inclut accès articles (champ offre à identifier dans le schema).  
-3. Mettre à jour `ct/front-ct/app/api/auth/session` pour retourner `entitlements`.  
+3. Mettre à jour `ct/next-journal-numerique/app/api/auth/session` pour retourner `entitlements`.  
 4. Mettre à jour `useSubscriberSession` : `canReadPremium = entitlements.digitalArticles`.
 
 **CONTRAINTES**  
@@ -414,11 +414,11 @@ Tu es développeur back-abonnement + front-ct.
 - Réponse cache `no-store`.
 
 **LIVRABLE**  
-Endpoint back-abonnement + hook front-ct mis à jour.
+Endpoint strapi-abonnement-numerique + hook next-journal-numerique mis à jour.
 
 **VALIDATION**  
-- [x] `GET /api/subscribers/me/entitlements` (back-abonnement, logique alignée mobile)  
-- [x] `sso-bootstrap` + `GET front-ct/api/auth/session` → champ `entitlements`  
+- [x] `GET /api/subscribers/me/entitlements` (strapi-abonnement-numerique, logique alignée mobile)  
+- [x] `sso-bootstrap` + `GET next-journal-numerique/api/auth/session` → champ `entitlements`  
 - [x] `useSubscriberSession.canReadPremium` · `Article.tsx` utilise `canReadPremium`  
 - [ ] Compte expiré → message approprié (Phase 3.2)  
 
@@ -427,15 +427,15 @@ Endpoint back-abonnement + hook front-ct mis à jour.
 ### PROMPT 3.2 — Article premium : paywall + modal login + message abonnement
 
 **RÔLE**  
-Tu es développeur front-ct UX.
+Tu es développeur next-journal-numerique UX.
 
 **CONTEXTE**  
 Conserver le modal login sur article premium ; après auth, afficher la suite ou inviter à s'abonner.
 
 **RÉFÉRENCES**  
-- `ct/front-ct/src-pages/Article.tsx`  
-- `ct/front-ct/components/PremiumLoginModal.tsx`  
-- `ct/front-ct/lib/premiumAuth.ts`  
+- `ct/next-journal-numerique/src-pages/Article.tsx`  
+- `ct/next-journal-numerique/components/PremiumLoginModal.tsx`  
+- `ct/next-journal-numerique/lib/premiumAuth.ts`  
 - PROMPT 3.1 (entitlements)
 
 **TÂCHE**  
@@ -473,10 +473,10 @@ Logout sur CT doit déconnecter aussi sur abonnement (session partagée).
 **RÉFÉRENCES**  
 - PROMPT 1.2  
 - `abonnement/app/api/auth/logout/route.ts`  
-- `ct/front-ct/components/Header.tsx`
+- `ct/next-journal-numerique/components/Header.tsx`
 
 **TÂCHE**  
-1. `POST front-ct/api/auth/logout` : effacer cookies CT + appeler `POST abonnement/api/auth/logout` (server-side) ou invalider cookie partagé domaine parent.  
+1. `POST next-journal-numerique/api/auth/logout` : effacer cookies CT + appeler `POST abonnement/api/auth/logout` (server-side) ou invalider cookie partagé domaine parent.  
 2. Bouton déconnexion Header CT (si présent) utilise ce flux.  
 3. Option : redirect post-logout vers la page courante ou accueil CT.
 
@@ -488,7 +488,7 @@ Logout sur CT doit déconnecter aussi sur abonnement (session partagée).
 Routes logout alignées + Header.
 
 **IMPLÉMENTATION**  
-- [x] `POST front-ct/api/auth/logout` — efface cookies CT, propage vers abonnement si `accountType === subscriber`, redirect optionnel  
+- [x] `POST next-journal-numerique/api/auth/logout` — efface cookies CT, propage vers abonnement si `accountType === subscriber`, redirect optionnel  
 - [x] `lib/auth-client.ts` — `performClientLogout` (idempotent)  
 - [x] `Header.tsx` — Mon compte + Déconnexion (desktop + drawer mobile) via `useSubscriberSession`  
 - [x] Garde admin : pas de propagation logout abonnement pour sessions non-abonné  
@@ -510,11 +510,11 @@ Tu es analyste produit + développeur.
 `UserAccount.tsx` contient des onglets mock à transférer vers abonnement.
 
 **RÉFÉRENCES**  
-- `ct/front-ct/src-pages/UserAccount.tsx`  
-- `ct/front-ct/app/account/page.tsx`  
-- `ct/front-ct/src-pages/Favorites.tsx`  
-- `ct/front-ct/hooks/useFavorites.ts`  
-- `ct/front-ct/hooks/useReadingHistory.ts`  
+- `ct/next-journal-numerique/src-pages/UserAccount.tsx`  
+- `ct/next-journal-numerique/app/account/page.tsx`  
+- `ct/next-journal-numerique/src-pages/Favorites.tsx`  
+- `ct/next-journal-numerique/hooks/useFavorites.ts`  
+- `ct/next-journal-numerique/hooks/useReadingHistory.ts`  
 - `abonnement/components/UserSidebar.tsx`
 
 **TÂCHE**  
@@ -522,9 +522,9 @@ Produire un tableau de correspondance :
 
 | Option CT actuelle | Destination abonnement | Source données cible | Priorité |
 |---|---|---|---|
-| Profil | espace-abonne/profil | back-abonnement subscriber | P0 |
+| Profil | espace-abonne/profil | strapi-abonnement-numerique subscriber | P0 |
 | Abonnement | espace-abonne/abonnement | subscription | P0 |
-| Articles sauvegardés | **nouveau** édition numérique / favoris | back-ct ou back-abonnement | P1 |
+| Articles sauvegardés | **nouveau** édition numérique / favoris | strapi-journal-numerique ou strapi-abonnement-numerique | P1 |
 | Historique lecture | **nouveau** édition numérique / historique | idem | P1 |
 | … | … | … | … |
 
@@ -567,7 +567,7 @@ Regrouper l'accès aux fonctionnalités CT (articles premium, favoris, historiqu
    - « Mon historique » → `/espace-abonne/edition-numerique/historique`  
    - « Préférences de lecture » → `/espace-abonne/edition-numerique/preferences` (placeholder si besoin)  
 2. Créer layout + pages stub avec empty state « Bientôt synchronisé » **uniquement** si backend pas prêt ; sinon brancher (Phase 5).  
-3. Rediriger `ct/front-ct/account` → `buildAccountUrl()` (abonnement profil ou hub édition numérique).
+3. Rediriger `ct/next-journal-numerique/account` → `buildAccountUrl()` (abonnement profil ou hub édition numérique).
 
 **CONTRAINTES**  
 - Français UI.  
@@ -590,7 +590,7 @@ Sidebar + routes + redirect account CT.
 
 ---
 
-### PROMPT 4.3 — Menu « Édition numérique » dans mobile-ab-ct
+### PROMPT 4.3 — Menu « Édition numérique » dans expo-abonnement-numerique
 
 **RÔLE**  
 Tu es développeur Expo.
@@ -600,7 +600,7 @@ Parité mobile avec le menu web.
 
 **RÉFÉRENCES**  
 - PROMPT 4.2  
-- `mobile-ab-ct/app/(subscriber)/(tabs)/`  
+- `expo-abonnement-numerique/app/(subscriber)/(tabs)/`  
 - Navigation layout mobile
 
 **TÂCHE**  
@@ -629,18 +629,18 @@ Parité mobile avec le menu web.
 
 ## Phase 5 — Persistance données CT (favoris, historique)
 
-### PROMPT 5.1 — Modèle de données `subscriber-content` dans back-abonnement
+### PROMPT 5.1 — Modèle de données `subscriber-content` dans strapi-abonnement-numerique
 
 **RÔLE**  
 Tu es développeur Strapi v5.
 
 **CONTEXTE**  
-Favoris et historique sont en localStorage sur front-ct ; ils doivent être persistés par compte abonné.
+Favoris et historique sont en localStorage sur next-journal-numerique ; ils doivent être persistés par compte abonné.
 
 **RÉFÉRENCES**  
-- `ct/front-ct/hooks/useFavorites.ts`  
-- `ct/front-ct/hooks/useReadingHistory.ts`  
-- `back-abonnement/src/api/subscriber/` (schema)  
+- `ct/next-journal-numerique/hooks/useFavorites.ts`  
+- `ct/next-journal-numerique/hooks/useReadingHistory.ts`  
+- `strapi-abonnement-numerique/src/api/subscriber/` (schema)  
 - Patterns existants Strapi v5 (`documentId`)
 
 **TÂCHE**  
@@ -666,7 +666,7 @@ Schema Strapi + routes + permissions publiques désactivées.
 
 **VALIDATION** (tests manuels Postman + rebuild Strapi)  
 - [ ] CRUD via Postman avec headers compte abonné  
-- [ ] Types générés à jour (`npm run build` back-abonnement)  
+- [ ] Types générés à jour (`npm run build` strapi-abonnement-numerique)  
 
 ---
 
@@ -676,7 +676,7 @@ Schema Strapi + routes + permissions publiques désactivées.
 Tu es développeur abonnement Next.js.
 
 **CONTEXTE**  
-Le front CT et le menu édition numérique consomment les mêmes APIs.
+Le next-journal-numerique et le menu édition numérique consomment les mêmes APIs.
 
 **RÉFÉRENCES**  
 - PROMPT 5.1  
@@ -687,7 +687,7 @@ Créer routes dédiées (plus ergonomiques) :
 - `GET/POST/DELETE /api/reader/favorites`  
 - `GET/POST /api/reader/history`  
 Proxy vers Strapi avec session abonné.  
-Migrer `useFavorites` et `useReadingHistory` front-ct pour appeler ces routes si session active, fallback localStorage si visiteur anonyme.
+Migrer `useFavorites` et `useReadingHistory` next-journal-numerique pour appeler ces routes si session active, fallback localStorage si visiteur anonyme.
 
 **CONTRAINTES**  
 - Migration douce : à la connexion, merger localStorage → serveur (one-shot).  
@@ -698,7 +698,7 @@ Routes abonnement + hooks CT mis à jour + migration client.
 
 **IMPLÉMENTATION**  
 - [x] `abonnement/app/api/reader/favorites` + `history` (session `ct-session` → Strapi)  
-- [x] Proxy CT `front-ct/app/api/reader/*` → abonnement  
+- [x] Proxy CT `next-journal-numerique/app/api/reader/*` → abonnement  
 - [x] `useFavorites` + `useReadingHistory` : API si connecté, localStorage sinon, merge one-shot  
 
 **VALIDATION** (tests manuels navigateur)  
@@ -718,8 +718,8 @@ Remplacer les stubs Phase 4.2 par des listes réelles.
 
 **RÉFÉRENCES**  
 - PROMPT 5.2  
-- `ct/front-ct/src-pages/Favorites.tsx` (inspiration UI)  
-- `abonnement/lib/data.ts` (fetch back-ct pour métadonnées articles optionnel)
+- `ct/next-journal-numerique/src-pages/Favorites.tsx` (inspiration UI)  
+- `abonnement/lib/data.ts` (fetch strapi-journal-numerique pour métadonnées articles optionnel)
 
 **TÂCHE**  
 1. Pages `/espace-abonne/edition-numerique/favoris` et `.../historique`.  
@@ -728,8 +728,8 @@ Remplacer les stubs Phase 4.2 par des listes réelles.
 4. Empty states soignés.
 
 **CONTRAINTES**  
-- Fetch métadonnées article via `back-ct` API publique (titre, image) si slug connu ; sinon fallback titre stocké.  
-- Pas de block si back-ct down (afficher slug).
+- Fetch métadonnées article via `strapi-journal-numerique` API publique (titre, image) si slug connu ; sinon fallback titre stocké.  
+- Pas de block si strapi-journal-numerique down (afficher slug).
 
 **LIVRABLE**  
 Deux pages fonctionnelles.
@@ -755,18 +755,18 @@ Deux pages fonctionnelles.
 Tu es analyste produit.
 
 **CONTEXTE**  
-La page `/subscription` de front-ct devient la landing publique d'abonnement.
+La page `/subscription` de next-journal-numerique devient la landing publique d'abonnement.
 
 **RÉFÉRENCES**  
-- `ct/front-ct/src-pages/Subscription.tsx`  
-- `ct/front-ct/app/subscription/page.tsx`  
+- `ct/next-journal-numerique/src-pages/Subscription.tsx`  
+- `ct/next-journal-numerique/app/subscription/page.tsx`  
 - `abonnement/app/page.tsx` (landing actuelle)  
-- `back-ct/scripts/data/subscription-plans.js`  
-- `back-abonnement` subscription-offer schema
+- `strapi-journal-numerique/scripts/data/subscription-plans.js`  
+- `strapi-abonnement-numerique` subscription-offer schema
 
 **TÂCHE**  
 Lister : sections UI à reprendre, sources de données (plans CT vs offres Strapi abonnement), CTAs, témoignages, FAQ, footer.  
-Recommander : **source de vérité tarifs = back-abonnement** ; back-ct plans = vitrine seulement si diverge.
+Recommander : **source de vérité tarifs = strapi-abonnement-numerique** ; strapi-journal-numerique plans = vitrine seulement si diverge.
 
 **CONTRAINTES**  
 - Lecture seule.
@@ -776,7 +776,7 @@ Document de migration landing (sections + mapping données).
 
 **VALIDATION**  
 - [x] Chaque section Subscription.tsx a un destinataire — `docs/sync-migration-landing.md` § Inventaire  
-- [x] Source de vérité prix identifiée — **back-abonnement** `subscription-offers.priceNum` ; back-ct plans = vitrine  
+- [x] Source de vérité prix identifiée — **strapi-abonnement-numerique** `subscription-offers.priceNum` ; strapi-journal-numerique plans = vitrine  
 
 **LIVRABLE** : `docs/sync-migration-landing.md`
 
@@ -792,17 +792,17 @@ Créer une landing complète accessible sans connexion.
 
 **RÉFÉRENCES**  
 - Audit PROMPT 6.1  
-- `ct/front-ct/src-pages/Subscription.tsx` (design à adapter)  
+- `ct/next-journal-numerique/src-pages/Subscription.tsx` (design à adapter)  
 - `abonnement/components/` (composants réutilisables)  
-- `back-abonnement` API `subscription-offers`  
-- `back-abonnement` API `editions` (cartes kiosque)
+- `strapi-abonnement-numerique` API `subscription-offers`  
+- `strapi-abonnement-numerique` API `editions` (cartes kiosque)
 
 **TÂCHE**  
 Créer `abonnement/app/abonnement/page.tsx` (ou remplacer `app/page.tsx` si pertinent) :  
 1. **Hero** + proposition de valeur CT + abonnement.  
 2. **Forfaits** : cards dynamiques depuis `subscription-offers` (prix, durée, avantages digital/pdf).  
 3. **Éditions** : carrousel ou grille PDF (dernières éditions).  
-4. **Articles premium** : 3–6 teasers depuis `back-ct` articles `isPremium=true` (fetch server-side).  
+4. **Articles premium** : 3–6 teasers depuis `strapi-journal-numerique` articles `isPremium=true` (fetch server-side).  
 5. **CTAs** : « S'abonner » → `/inscription` ou `/espace-abonne/abonnement` ; « Se connecter » → `/connexion`.  
 6. **FAQ** + **témoignages** (reprendre contenu Subscription.tsx).  
 7. **Footer riche** : liens CT, contact, légal, réseaux, apps.
@@ -829,20 +829,20 @@ Landing page complète + composants sectionnels dans `components/landing/`.
 ### PROMPT 6.3 — Redirections CT `/subscription` → landing abonnement
 
 **RÔLE**  
-Tu es développeur front-ct.
+Tu es développeur next-journal-numerique.
 
 **CONTEXTE**  
 Éviter la duplication ; CT renvoie vers la landing abonnement.
 
 **RÉFÉRENCES**  
 - PROMPT 6.2  
-- `ct/front-ct/lib/abonnementLinks.ts`  
+- `ct/next-journal-numerique/lib/abonnementLinks.ts`  
 - Liens internes vers `/subscription` (grep)
 
 **TÂCHE**  
 1. `buildSubscriptionUrl()` pointe vers `{ABONNEMENT_URL}/abonnement`.  
 2. Remplacer `app/subscription/page.tsx` par redirect 308 permanent.  
-3. Grep + remplacer liens `/subscription` dans front-ct.
+3. Grep + remplacer liens `/subscription` dans next-journal-numerique.
 
 **CONTRAINTES**  
 - Préserver les ancres (`#forfaits`) si utilisées par paywall.  
@@ -852,14 +852,14 @@ Tu es développeur front-ct.
 Redirect + liens mis à jour.
 
 **VALIDATION**  
-- [x] `front-ct/subscription` → landing abonnement — `permanentRedirect` + `resolveLegacySubscriptionRedirect`  
+- [x] `next-journal-numerique/subscription` → landing abonnement — `permanentRedirect` + `resolveLegacySubscriptionRedirect`  
 - [x] Paywall article lien abonnement OK — `buildSubscriptionOffersUrl()` (`#forfaits`)  
 
 **LIVRABLE** : redirect `app/subscription/page.tsx` + `app/abonnement/page.tsx` + liens `buildSubscriptionUrl()`  
 
 ---
 
-### PROMPT 6.4 — Écran landing abonnement sur mobile-ab-ct
+### PROMPT 6.4 — Écran landing abonnement sur expo-abonnement-numerique
 
 **RÔLE**  
 Tu es développeur Expo.
@@ -869,7 +869,7 @@ Parité : landing accessible avant connexion sur mobile.
 
 **RÉFÉRENCES**  
 - PROMPT 6.2 (structure sections)  
-- `mobile-ab-ct/app/` routing public
+- `expo-abonnement-numerique/app/` routing public
 
 **TÂCHE**  
 1. Écran public `/(public)/abonnement` ou équivalent.  
@@ -888,7 +888,7 @@ Parité : landing accessible avant connexion sur mobile.
 - [x] Accessible sans login — `app/abonnement.tsx` hors layout `(subscriber)`  
 - [x] CTA mène à inscription/connexion mobile — `S'abonner` → `/connexion?returnUrl=…` ; création compte → web  
 
-**LIVRABLE** : `mobile-ab-ct/app/abonnement.tsx` + `fetchPublicLandingData()` dans `lib/api.ts`  
+**LIVRABLE** : `expo-abonnement-numerique/app/abonnement.tsx` + `fetchPublicLandingData()` dans `lib/api.ts`  
 
 ---
 
@@ -1008,11 +1008,11 @@ La sync nécessite des variables cohérentes sur le VPS Docker.
 
 **TÂCHE**  
 Mettre à jour DEPLOY avec :  
-- `SESSION_SECRET` partagé front-ct + abonnement  
+- `SESSION_SECRET` partagé next-journal-numerique + abonnement  
 - `NEXT_PUBLIC_ABONNEMENT_URL`, `NEXT_PUBLIC_CT_URL`  
 - `SSO_SHARED_SECRET` (dev)  
 - Cookie `Domain` si applicable  
-- Ordre de déploiement (back-abonnement → abonnement → front-ct)
+- Ordre de déploiement (strapi-abonnement-numerique → abonnement → next-journal-numerique)
 
 **LIVRABLE**  
 DEPLOY.md section « Synchronisation CT ↔ Abonnement ».
@@ -1033,11 +1033,11 @@ DEPLOY.md section « Synchronisation CT ↔ Abonnement ».
 |---|---|
 | **Nom** | `returnUrl` (query string, camelCase) |
 | **Où** | `{ABONNEMENT_BASE}/connexion?returnUrl=...` |
-| **Encodage** | `encodeURIComponent` côté émetteur (front-ct, mobile) |
+| **Encodage** | `encodeURIComponent` côté émetteur (next-journal-numerique, mobile) |
 | **Alias legacy** | `redirect` — réservé aux **chemins internes abonnement** (`/espace-abonne`, `/invitation-organisation/...`). Ne pas l'utiliser pour CT. |
 | **Priorité post-login** | 1) `mustChangePassword` → `/changer-mot-de-passe` (ignorer returnUrl) · 2) 2FA en cours · 3) `returnUrl` valide · 4) fallback `/espace-abonne` |
 
-**Construction côté front-ct** (`buildLoginUrl`) :
+**Construction côté next-journal-numerique** (`buildLoginUrl`) :
 
 ```
 returnUrl = encodeURIComponent(
@@ -1073,14 +1073,14 @@ Fonction normative : `validateReturnUrl(raw, { ctBaseUrl, abonnementBaseUrl, env
 | `https://www.cameroon-tribune.cm` | CT public (cible domaine) |
 | `https://cameroon-tribune.cm` | CT apex |
 | `https://abonnement.cameroon-tribune.cm` | Portail abonnement (si sous-domaine dédié) |
-| `https://srv1603650.hstgr.cloud:444` | front-ct VPS actuel |
+| `https://srv1603650.hstgr.cloud:444` | next-journal-numerique VPS actuel |
 | `https://srv1603650.hstgr.cloud` | abonnement VPS (:443 implicite) |
 
 **Whitelist développement** :
 
 | Origine | Usage |
 |---|---|
-| `http://localhost:3000` | front-ct dev (port par défaut Next) |
+| `http://localhost:3000` | next-journal-numerique dev (port par défaut Next) |
 | `http://127.0.0.1:3000` | idem |
 | `http://localhost:3001` | abonnement dev |
 | `http://127.0.0.1:3001` | idem |
@@ -1107,7 +1107,7 @@ Variables de config :
 
 **Règle critique VPS** : sur `srv1603650.hstgr.cloud`, CT (`:444`) et abonnement (`:443`) sont des **origines différentes** — un cookie `Domain` ne suffit pas. En phase transitoire VPS : **échange SSO par token court** (§ A.4). En cible prod : héberger CT et abonnement sous le même domaine parent (`www` + `abonnement` sous-domaines) pour activer `Domain=.cameroon-tribune.cm`.
 
-**Secret partagé** : une seule variable `SESSION_SECRET` (≥ 32 caractères), identique sur `abonnement` et `front-ct`, jamais exposée au client.
+**Secret partagé** : une seule variable `SESSION_SECRET` (≥ 32 caractères), identique sur `abonnement` et `next-journal-numerique`, jamais exposée au client.
 
 **Payload JWT** (inchangé) :
 
@@ -1115,29 +1115,29 @@ Variables de config :
 { userId, email, accountType: "subscriber" | "admin", role?, mustChangePassword?, organizationId?, organizationRole? }
 ```
 
-front-ct **ne crée plus** de cookie session après login ; il **lit** `ct-session` posé par abonnement ou consomme un token SSO (dev/VPS).
+next-journal-numerique **ne crée plus** de cookie session après login ; il **lit** `ct-session` posé par abonnement ou consomme un token SSO (dev/VPS).
 
 ### A.4 Stratégie dev & VPS (ports différents) — échange SSO
 
 Quand cookie cross-origin impossible :
 
 ```
-1. front-ct redirige → abonnement/connexion?returnUrl=...
+1. next-journal-numerique redirige → abonnement/connexion?returnUrl=...
 2. Login OK → abonnement crée ct-session (host abonnement)
 3. abonnement génère token SSO one-time (TTL 60s, HMAC SESSION_SECRET + SSO_SHARED_SECRET)
-4. Redirect → front-ct/api/auth/sso/consume?token=...&returnUrl=... (returnUrl re-validé)
-5. front-ct pose ct-session miroir (même JWT) OU Set-Cookie via réponse redirect
-6. Redirect final → returnUrl validé sur front-ct
+4. Redirect → next-journal-numerique/api/auth/sso/consume?token=...&returnUrl=... (returnUrl re-validé)
+5. next-journal-numerique pose ct-session miroir (même JWT) OU Set-Cookie via réponse redirect
+6. Redirect final → returnUrl validé sur next-journal-numerique
 ```
 
 | Endpoint (à implémenter Phase 1) | Rôle |
 |---|---|
 | `POST abonnement/api/auth/sso/issue` | Émet token + returnUrl signé (session requise) |
-| `GET front-ct/api/auth/sso/consume` | Valide token, pose `ct-session`, redirect |
+| `GET next-journal-numerique/api/auth/sso/consume` | Valide token, pose `ct-session`, redirect |
 
 Variables : `SSO_SHARED_SECRET` (server-only), `SESSION_SECRET` (partagé).
 
-### A.5 Comportement mobile (`mobile-ab-ct`)
+### A.5 Comportement mobile (`expo-abonnement-numerique`)
 
 | Cas | Comportement post-login |
 |---|---|
@@ -1152,10 +1152,10 @@ Le mobile transmet `returnUrl` à l'écran connexion ; après login Strapi + sav
 
 | Phase | Action |
 |---|---|
-| **P1** (Phase 1.2) | front-ct `GET /api/auth/session` lit d'abord `ct-session`, sinon `ct_front_session` (compat) |
+| **P1** (Phase 1.2) | next-journal-numerique `GET /api/auth/session` lit d'abord `ct-session`, sinon `ct_front_session` (compat) |
 | **P2** (Phase 2–3) | `PremiumLoginModal` et login proxy n'écrivent plus `ct_front_session` ; redirect vers abonnement ou SSO consume |
 | **P3** (Phase 3.3) | `POST /api/auth/logout` efface `ct-session` + `ct_front_session` ; appel logout abonnement |
-| **P4** | Supprimer `signSession` HMAC, routes login front-ct dédiées, lecture `ct_front_session` |
+| **P4** | Supprimer `signSession` HMAC, routes login next-journal-numerique dédiées, lecture `ct_front_session` |
 | **P5** | Retirer variable / code mort ; durée audit 30j sans cookie legacy en prod |
 
 **Critère de fin** : aucune requête prod ne lit ni n'écrit `ct_front_session`.
@@ -1171,7 +1171,7 @@ Le mobile transmet `returnUrl` à l'écran connexion ; après login Strapi + sav
 ### A.8 Checklist implémentation (référence prompts suivants)
 
 - [ ] `lib/returnUrl.ts` dans abonnement (validate + resolve)
-- [ ] `lib/abonnementLinks.ts` dans front-ct (buildLoginUrl)
+- [ ] `lib/abonnementLinks.ts` dans next-journal-numerique (buildLoginUrl)
 - [ ] `LoginPage.tsx` : lire `returnUrl`, valider, redirect post-login
 - [ ] `SESSION_SECRET` aligné + documenté `.env.example`
 - [ ] Routes SSO issue/consume (dev/VPS)
@@ -1223,4 +1223,4 @@ Le mobile transmet `returnUrl` à l'écran connexion ; après login Strapi + sav
 
 ---
 
-*Dernière mise à jour : généré pour le monorepo Cameroon Tribune — synchronisation CT & Abonnement CT.*
+*Dernière mise à jour : généré pour le monorepo Cameroon Tribune — synchronisation CT & next-abonnement-numerique.*

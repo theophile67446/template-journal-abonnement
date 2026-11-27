@@ -1,7 +1,7 @@
-# Déploiement Strapi back-abonnement sur VPS
+# Déploiement Strapi strapi-abonnement-numerique sur VPS
 $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
-$BackendRoot = Join-Path (Split-Path -Parent $ProjectRoot) "back-abonnement"
+$BackendRoot = Join-Path (Split-Path -Parent $ProjectRoot) "strapi-abonnement-numerique"
 $SshKey = "$env:USERPROFILE\.ssh\id_ed25519"
 $VpsHost = "root@72.61.138.149"
 $Timestamp = Get-Date -Format "yyyyMMddHHmmss"
@@ -10,10 +10,10 @@ $RemoteScript = Join-Path $env:TEMP "ct-backend-deploy-$Timestamp.sh"
 $remoteDir = "/opt/ct-build/backend-$Timestamp"
 
 if (-not (Test-Path $BackendRoot)) {
-    throw "Dossier back-abonnement introuvable: $BackendRoot"
+    throw "Dossier strapi-abonnement-numerique introuvable: $BackendRoot"
 }
 
-Write-Host ">> Archive back-abonnement..."
+Write-Host ">> Archive strapi-abonnement-numerique..."
 if (Test-Path $Archive) { Remove-Item $Archive -Force }
 
 tar -czf $Archive `
@@ -30,7 +30,7 @@ mkdir -p $remoteDir
 tar -xzf /tmp/ct-backend-deploy.tgz -C $remoteDir
 rm -f /tmp/ct-backend-deploy.tgz
 cd $remoteDir
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 ln -sfn $remoteDir /opt/ct-build/backend-current
 cd /opt/ct
 docker compose -f docker-compose.yml up -d --no-deps --force-recreate strapi

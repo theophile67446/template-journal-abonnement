@@ -1,17 +1,17 @@
-# CONTEXT IA — back-abonnement
+# CONTEXT IA — strapi-abonnement-numerique
 # CT-DIGITAL-2026 — API Abonnés Cameroon Tribune
 
 ## PROJET
 Strapi v5 — API REST abonnés de Cameroon Tribune (SOPECAM).
 Gère : authentification, abonnements, éditions, paiements, notifications, support.
-Base de données PostgreSQL. Consommé par abonnement (Next.js :443) et mobile-ab-ct (Expo).
+Base de données PostgreSQL. Consommé par abonnement (Next.js :443) et expo-abonnement-numerique (Expo).
 
 ## STACK
 - Strapi v5.46.0 — Document Service API
 - TypeScript 5
 - PostgreSQL — base de données (jamais accès direct externe)
 - Node.js 18 LTS
-- Docker — réseau ct-net
+- Docker — réseau journal-numerique-net
 - Cloudflare R2 — stockage médias
 - bcrypt cost 12 — hachage mots de passe
 - Port d'écoute : 1337
@@ -171,7 +171,7 @@ actif → J-30 email → J-7 email → J-1 email → J+1 expiré → J+7 désact
 - ❌ Stocker un mot de passe en clair — bcrypt cost 12 obligatoire
 - ❌ Retourner `password`, `passwordHistoryHashes`, `tokenHash` dans les réponses
 - ❌ Supprimer physiquement un abonné — toujours soft delete (`deletedAt`)
-- ❌ Exposer PostgreSQL hors réseau Docker ct-net
+- ❌ Exposer PostgreSQL hors réseau Docker journal-numerique-net
 - ❌ Désactiver auth-check sur routes protégées
 - ❌ `populate: "*"` — populate sélectif uniquement
 - ❌ Ignorer `failedLoginAttempts` — verrouiller après 5 échecs
@@ -179,9 +179,9 @@ actif → J-30 email → J-7 email → J-1 email → J+1 expiré → J+7 désact
 
 ## RELATIONS INTER-PROJETS
 - abonnement (../abonnement) : consomme via route handlers Next.js, :443
-- mobile-ab-ct (../mobile-ab-ct) : consomme directement, :1337
-- back-ct (../ct/back-ct) : API éditoriale séparée, :1338
-- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx → :1337/api
+- expo-abonnement-numerique (../expo-abonnement-numerique) : consomme directement, :1337
+- strapi-journal-numerique (../ct/strapi-journal-numerique) : API éditoriale séparée, :1338
+- VPS : srv1603650.hstgr.cloud, Docker journal-numerique-net, Nginx → :1337/api
 
 ## DOCUMENTATION COMPLÈTE
 Voir ct/documentation/ :

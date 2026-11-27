@@ -1,61 +1,61 @@
-# Déploiement VPS — back-ct & front-ct
+# Déploiement VPS — strapi-journal-numerique & next-journal-numerique
 
 Serveur : `srv1603650.hstgr.cloud`  
 Répertoire docker : `/opt/ct`  
-Repos : `/tmp/back-ct` et `/tmp/front-ct`
+Repos : `/tmp/strapi-journal-numerique` et `/tmp/next-journal-numerique`
 
 ---
 
-## Mettre à jour back-ct (Strapi)
+## Mettre à jour strapi-journal-numerique (Strapi)
 
 ```bash
-cd /tmp/back-ct
+cd /tmp/strapi-journal-numerique
 git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
 cd /opt/ct
-docker compose up -d --no-deps strapi-ct
+docker compose up -d --no-deps strapi-journal-numerique
 docker image prune -f
 ```
 
 ---
 
-## Mettre à jour front-ct (Next.js)
+## Mettre à jour next-journal-numerique (Next.js)
 
 ```bash
-cd /tmp/front-ct
+cd /tmp/next-journal-numerique
 git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 cd /opt/ct
-docker compose up -d --no-deps nextjs-ct
+docker compose up -d --no-deps next-journal-numerique
 docker image prune -f
 ```
 
 ---
 
-## Mettre à jour back-ct & front-ct en même temps
+## Mettre à jour strapi-journal-numerique & next-journal-numerique en même temps
 
 ```bash
-cd /tmp/back-ct && git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
+cd /tmp/strapi-journal-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
 
-cd /tmp/front-ct && git pull
+cd /tmp/next-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 
 cd /opt/ct
-docker compose up -d --no-deps strapi-ct nextjs-ct
+docker compose up -d --no-deps strapi-journal-numerique next-journal-numerique
 docker image prune -f
 ```
 
 ---
 
-## Déployer abonnement & back-abonnement
+## Déployer abonnement & strapi-abonnement-numerique
 
-Services Docker : `strapi` = back-abonnement · `nextjs` = abonnement  
-Repos VPS : `/tmp/back-abonnement` et `/tmp/abonnement`
+Services Docker : `strapi` = strapi-abonnement-numerique · `nextjs` = abonnement  
+Repos VPS : `/tmp/strapi-abonnement-numerique` et `/tmp/next-abonnement-numerique`
 
 > Ces repos sont **privés** — un Personal Access Token (PAT) GitHub est requis.  
 > Le clone dans `/tmp/` ne touche pas les containers en cours.
@@ -67,17 +67,17 @@ Repos VPS : `/tmp/back-abonnement` et `/tmp/abonnement`
 git config --global credential.helper store
 
 # Cloner avec le token (remplacer GH_TOKEN par ton PAT GitHub)
-git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/back-abonnement-ct.git /tmp/back-abonnement
-git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/abonnement-cameroun-tribune.git /tmp/abonnement
+git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/strapi-abonnement-numerique.git /tmp/strapi-abonnement-numerique
+git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/next-abonnement-numerique.git /tmp/next-abonnement-numerique
 ```
 
 > Créer un PAT : GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → scope `repo`
 
-### Mettre à jour back-abonnement (Strapi)
+### Mettre à jour strapi-abonnement-numerique (Strapi)
 
 ```bash
-cd /tmp/back-abonnement && git pull
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+cd /tmp/strapi-abonnement-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 cd /opt/ct && docker compose up -d --no-deps strapi
 docker image prune -f
 ```
@@ -85,10 +85,10 @@ docker image prune -f
 ### Mettre à jour abonnement (Next.js)
 
 ```bash
-cd /tmp/abonnement && git pull
+cd /tmp/next-abonnement-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 cd /opt/ct && docker compose up -d --no-deps nextjs
 docker image prune -f
 ```
@@ -96,13 +96,13 @@ docker image prune -f
 ### Mettre à jour les deux en même temps
 
 ```bash
-cd /tmp/back-abonnement && git pull
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+cd /tmp/strapi-abonnement-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 
-cd /tmp/abonnement && git pull
+cd /tmp/next-abonnement-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 
 cd /opt/ct && docker compose up -d --no-deps strapi nextjs
 docker image prune -f
@@ -122,34 +122,34 @@ cd /opt/ct && docker compose restart nginx
 
 ```bash
 # Repos publics
-[ -d /tmp/back-ct ]    || git clone https://github.com/theophile67446/back-blog-ct.git /tmp/back-ct
-[ -d /tmp/front-ct ]   || git clone https://github.com/theophile67446/front-blog-ct.git /tmp/front-ct
+[ -d /tmp/strapi-journal-numerique ]    || git clone https://github.com/theophile67446/strapi-journal-numerique.git /tmp/strapi-journal-numerique
+[ -d /tmp/next-journal-numerique ]   || git clone https://github.com/theophile67446/next-journal-numerique.git /tmp/next-journal-numerique
 
 # Repos privés (remplacer GH_TOKEN par ton PAT GitHub)
-[ -d /tmp/back-abonnement ] || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/back-abonnement-ct.git /tmp/back-abonnement
-[ -d /tmp/abonnement ]      || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/abonnement-cameroun-tribune.git /tmp/abonnement
+[ -d /tmp/strapi-abonnement-numerique ] || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/strapi-abonnement-numerique.git /tmp/strapi-abonnement-numerique
+[ -d /tmp/next-abonnement-numerique ]      || git clone https://theophile67446:GH_TOKEN@github.com/theophile67446/next-abonnement-numerique.git /tmp/next-abonnement-numerique
 ```
 
 ### Mettre à jour et rebuild
 
 ```bash
-cd /tmp/back-abonnement && git pull
-docker build -t ghcr.io/theophile67446/back-abonnement-ct:latest .
+cd /tmp/strapi-abonnement-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-abonnement-numerique:latest .
 
-cd /tmp/abonnement && git pull
+cd /tmp/next-abonnement-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1337 \
-  -t ghcr.io/theophile67446/abonnement-cameroun-tribune:latest .
+  -t ghcr.io/theophile67446/next-abonnement-numerique:latest .
 
-cd /tmp/back-ct && git pull
-docker build -t ghcr.io/theophile67446/back-blog-ct:latest .
+cd /tmp/strapi-journal-numerique && git pull
+docker build -t ghcr.io/theophile67446/strapi-journal-numerique:latest .
 
-cd /tmp/front-ct && git pull
+cd /tmp/next-journal-numerique && git pull
 docker build \
   --build-arg NEXT_PUBLIC_STRAPI_URL=https://srv1603650.hstgr.cloud:1338 \
-  -t ghcr.io/theophile67446/front-blog-ct:latest .
+  -t ghcr.io/theophile67446/next-journal-numerique:latest .
 
-cd /opt/ct && docker compose up -d --no-deps strapi nextjs strapi-ct nextjs-ct
+cd /opt/ct && docker compose up -d --no-deps strapi nextjs strapi-journal-numerique next-journal-numerique
 docker image prune -f
 ```
 
@@ -165,7 +165,7 @@ docker compose -f /opt/ct/docker-compose.yml logs --tail=50 nextjs
 
 ## Sauvegarde automatique des bases de données (Cloudflare R2)
 
-Les deux bases de données (MySQL back-ct · PostgreSQL back-abonnement) sont sauvegardées
+Les deux bases de données (MySQL strapi-journal-numerique · PostgreSQL strapi-abonnement-numerique) sont sauvegardées
 automatiquement toutes les **3 jours à 2h00** vers le bucket R2 configuré dans `.env`.
 
 ### Installation initiale (à faire une seule fois)
@@ -236,7 +236,7 @@ R2_BUCKET/
 
 ### Restaurer une sauvegarde
 
-**MySQL (back-ct) :**
+**MySQL (strapi-journal-numerique) :**
 ```bash
 # Récupérer les variables
 source <(grep -E "^(MYSQL_|R2_)" /opt/ct/.env)
@@ -251,7 +251,7 @@ gunzip -c /tmp/restore.sql.gz | \
   mysql -u$MYSQL_USER -p$MYSQL_PASSWORD $MYSQL_DATABASE
 ```
 
-**PostgreSQL (back-abonnement) :**
+**PostgreSQL (strapi-abonnement-numerique) :**
 ```bash
 source <(grep -E "^(POSTGRES_|R2_)" /opt/ct/.env)
 
@@ -272,11 +272,11 @@ gunzip -c /tmp/restore.sql.gz | \
 # État des services
 docker compose -f /opt/ct/docker-compose.yml ps
 
-# Logs strapi-ct
-docker compose -f /opt/ct/docker-compose.yml logs --tail=50 strapi-ct
+# Logs strapi-journal-numerique
+docker compose -f /opt/ct/docker-compose.yml logs --tail=50 strapi-journal-numerique
 
-# Logs front-ct
-docker compose -f /opt/ct/docker-compose.yml logs --tail=50 nextjs-ct
+# Logs next-journal-numerique
+docker compose -f /opt/ct/docker-compose.yml logs --tail=50 next-journal-numerique
 ```
 
 ---
@@ -285,10 +285,10 @@ docker compose -f /opt/ct/docker-compose.yml logs --tail=50 nextjs-ct
 
 ```bash
 # Seed données CT
-docker exec -it ct-strapi-ct-1 npm run seed:ct
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:ct
 
 # Seed données exemple
-docker exec -it ct-strapi-ct-1 npm run seed:example
+docker exec -it ct-strapi-journal-numerique-1 npm run seed:example
 ```
 
 ---
@@ -297,15 +297,15 @@ docker exec -it ct-strapi-ct-1 npm run seed:example
 
 | Service      | URL                                       |
 |--------------|-------------------------------------------|
-| Front CT     | https://srv1603650.hstgr.cloud:444        |
-| Back CT      | https://srv1603650.hstgr.cloud:1338       |
+| next-journal-numerique     | https://srv1603650.hstgr.cloud:444        |
+| strapi-journal-numerique      | https://srv1603650.hstgr.cloud:1338       |
 | Admin Strapi | https://srv1603650.hstgr.cloud:1338/admin |
 
 ---
 
 ## Déploiement one-command depuis Windows (local)
 
-Depuis `ct/front-ct` (même machine que le clone git) :
+Depuis `ct/next-journal-numerique` (même machine que le clone git) :
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/deploy-vps.ps1
@@ -316,6 +316,6 @@ powershell -ExecutionPolicy Bypass -File scripts/deploy-vps.ps1 -SkipGitPush
 Le script :
 1. (optionnel) `git push origin main`
 2. Upload un petit script shell sur le VPS
-3. Sur VPS : `cd /tmp/front-ct && git reset --hard origin/main && docker build ... && docker compose up -d --no-deps nextjs-ct`
+3. Sur VPS : `cd /tmp/next-journal-numerique && git reset --hard origin/main && docker build ... && docker compose up -d --no-deps next-journal-numerique`
 
 C'est l'équivalent des étapes manuelles ci-dessus, déclenchable directement depuis ton poste.

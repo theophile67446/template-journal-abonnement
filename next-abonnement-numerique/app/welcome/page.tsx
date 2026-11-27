@@ -8,7 +8,7 @@ function ctWelcomeUrl(): string {
   return `${base.replace(/\/$/, "")}/welcome`;
 }
 
-/** Landing déplacée sur front-ct — redirect permanent. */
+/** Landing déplacée sur next-journal-numerique — redirect permanent. */
 export default function WelcomeRedirectPage() {
   permanentRedirect(ctWelcomeUrl());
 }

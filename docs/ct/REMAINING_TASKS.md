@@ -22,8 +22,8 @@
 
 **Fichiers concernés :**
 - `front-abonnement/` (intégration checkout)
-- `back-abonnement/` (API transactions)
-- `custom-back-ct/` (dashboard transactions)
+- `strapi-abonnement-numerique/` (API transactions)
+- `react-dashboard-journal-numerique/` (dashboard transactions)
 
 **Note** : Les modèles `subscription-plan` et `promo-code` sont déjà prêts.
 
@@ -44,9 +44,9 @@
 - [ ] Dashboard admin : stats newsletters
 
 **Fichiers concernés :**
-- `back-ct/` (API envoi email)
-- `back-abonnement/` (confirmation abonnement)
-- `custom-back-ct/` (gestion newsletters)
+- `strapi-journal-numerique/` (API envoi email)
+- `strapi-abonnement-numerique/` (confirmation abonnement)
+- `react-dashboard-journal-numerique/` (gestion newsletters)
 
 **Note** : Collection `newsletter-subscriber` existe, manque service d'envoi.
 
@@ -65,13 +65,13 @@
 - [ ] Intégrer hero section (homepage)
 - [ ] Styles responsive pour différents placements
 - [ ] Tracking impressions/clics
-- [ ] Dashboard analytics (custom-back-ct)
+- [ ] Dashboard analytics (react-dashboard-journal-numerique)
 
 **Fichiers concernés :**
-- `front-ct/components/AdPlaceholder.tsx` (existe)
-- `front-ct/app/article/[slug]/page.tsx`
-- `front-ct/app/rubrique/[slug]/page.tsx`
-- `front-ct/app/page.tsx`
+- `next-journal-numerique/components/AdPlaceholder.tsx` (existe)
+- `next-journal-numerique/app/article/[slug]/page.tsx`
+- `next-journal-numerique/app/rubrique/[slug]/page.tsx`
+- `next-journal-numerique/app/page.tsx`
 
 **Note** : `AdPlaceholder.tsx` et réservations existent, manque intégration UI.
 
@@ -92,10 +92,10 @@
 - [ ] Modération (épinglage visible)
 
 **Fichiers concernés :**
-- `front-ct/components/CommentSection.tsx` (existe)
-- `front-ct/components/CommentItem.tsx` (existe)
-- `front-ct/components/CommentForm.tsx` (existe)
-- `front-ct/app/article/[slug]/page.tsx`
+- `next-journal-numerique/components/CommentSection.tsx` (existe)
+- `next-journal-numerique/components/CommentItem.tsx` (existe)
+- `next-journal-numerique/components/CommentForm.tsx` (existe)
+- `next-journal-numerique/app/article/[slug]/page.tsx`
 
 **Note** : Composants existent, manque intégration dans article.tsx.
 
@@ -115,7 +115,7 @@
 - [ ] Liens vers articles associés
 
 **Technos** : Framer Motion (déjà disponible)  
-**Fichiers** : `front-ct/app/gouvernement/page.tsx`
+**Fichiers** : `next-journal-numerique/app/gouvernement/page.tsx`
 
 ---
 
@@ -147,7 +147,7 @@
 - [ ] CSV export
 
 **Technos** : Recharts (déjà dispo)  
-**Fichiers** : `custom-back-ct/app/admin/analytics/`
+**Fichiers** : `react-dashboard-journal-numerique/app/admin/analytics/`
 
 ---
 
@@ -244,7 +244,7 @@ Ces tâches peuvent être faites rapidement :
 3. **Analytics basique** — 6h
    ```
    - Tracker pageviews avec POST /api/analytics
-   - Chart Articles populaires dans custom-back-ct
+   - Chart Articles populaires dans react-dashboard-journal-numerique
    ```
 
 4. **Newsletter basic** — 5h
