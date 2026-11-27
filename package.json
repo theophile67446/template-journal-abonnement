@@ -4,12 +4,12 @@
   "private": true,
   "description": "Monorepo de la plateforme d'abonnement Cameroon Tribune (clone évolutif)",
   "scripts": {
-    "dev:abonnement": "npm --prefix abonnement run dev",
-    "dev:back-abonnement": "npm --prefix back-abonnement run dev",
-    "dev:front-ct": "npm --prefix front-ct run dev",
-    "dev:back-ct": "npm --prefix back-ct run dev",
-    "dev:custom-back-ct": "npm --prefix custom-back-ct run dev",
-    "dev:mobile": "npm --prefix mobile-ab-ct run start"
+    "dev:next-abonnement": "npm --prefix next-abonnement-numerique run dev",
+    "dev:strapi-abonnement": "npm --prefix strapi-abonnement-numerique run dev",
+    "dev:next-journal": "npm --prefix next-journal-numerique run dev",
+    "dev:strapi-journal": "npm --prefix strapi-journal-numerique run dev",
+    "dev:react-dashboard": "npm --prefix react-dashboard-journal-numerique run dev",
+    "dev:expo-abonnement": "npm --prefix expo-abonnement-numerique run start"
   },
   "dependencies": {
     "firebase-admin": "^13.8.0"

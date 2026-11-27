@@ -20,23 +20,23 @@ Monorepo (clone évolutif) de la plateforme **Cameroon Tribune / SOPECAM** : abo
 
 | Dossier | Rôle | Stack | Port dev |
 |---|---|---|---|
-| `abonnement` | Portail abonné (lecture des éditions, espace abonné, admin abonnements) | Next.js | 3000 |
-| `back-abonnement` | API des abonnements (contenus, abonnés, campagnes, WhatsApp/e-mail) | Strapi | 1337 |
-| `front-ct` | Site éditorial Cameroon Tribune (public, i18n) | Next.js | 3000 |
-| `back-ct` | API éditoriale (articles, breaking news, campagnes sponsorisées) | Strapi | 1337 |
-| `custom-back-ct` | Back-office custom du site CT | Next.js | 3001 |
-| `mobile-ab-ct` | Application mobile abonnés | Expo / React Native | 8081 |
+| `next-abonnement-numerique` | Portail abonné (lecture des éditions, espace abonné, admin abonnements) | Next.js | 3000 |
+| `strapi-abonnement-numerique` | API des abonnements (contenus, abonnés, campagnes, WhatsApp/e-mail) | Strapi | 1337 |
+| `next-journal-numerique` | Site éditorial Cameroon Tribune (public, i18n) | Next.js | 3000 |
+| `strapi-journal-numerique` | API éditoriale (articles, breaking news, campagnes sponsorisées) | Strapi | 1337 |
+| `react-dashboard-journal-numerique` | Back-office custom du site CT | Next.js | 3001 |
+| `expo-abonnement-numerique` | Application mobile abonnés | Expo / React Native | 8081 |
 
 ## Arborescence
 
 ```
 template-journal/
-├── abonnement/            # Front abonné (Next.js)
-├── back-abonnement/       # API abonnements (Strapi)
-├── front-ct/              # Site éditorial CT (Next.js)
-├── back-ct/               # API éditoriale CT (Strapi)
-├── custom-back-ct/        # Back-office custom (Next.js)
-├── mobile-ab-ct/          # Application mobile (Expo)
+├── next-abonnement-numerique/         # Front abonné (Next.js)
+├── strapi-abonnement-numerique/       # API abonnements (Strapi)
+├── next-journal-numerique/            # Site éditorial (Next.js)
+├── strapi-journal-numerique/          # API éditoriale (Strapi)
+├── react-dashboard-journal-numerique/ # Back-office custom (Next.js)
+├── expo-abonnement-numerique/         # Application mobile (Expo)
 ├── docs/                  # Cahiers des charges, plans, audits
 │   └── ct/                # Documentation du site éditorial
 ├── deploy/                # Compose, nginx et guides de déploiement
@@ -71,9 +71,9 @@ Les fichiers `.env` et `.env.local` ont été copiés **localement uniquement** 
 Seuls les `.env.example` sont versionnés. Après un clone, recréer les fichiers :
 
 ```powershell
-Copy-Item abonnement\.env.example abonnement\.env.local
-Copy-Item back-abonnement\.env.example back-abonnement\.env
-Copy-Item back-ct\.env.example back-ct\.env
+Copy-Item next-abonnement-numerique\.env.example next-abonnement-numerique\.env.local
+Copy-Item strapi-abonnement-numerique\.env.example strapi-abonnement-numerique\.env
+Copy-Item strapi-journal-numerique\.env.example strapi-journal-numerique\.env
 ```
 
 ## Démarrage rapide
@@ -81,12 +81,12 @@ Copy-Item back-ct\.env.example back-ct\.env
 Depuis la racine :
 
 ```powershell
-npm run dev:abonnement        # portail abonné  → http://localhost:3000
-npm run dev:back-abonnement   # API abonnements → http://localhost:1337
-npm run dev:front-ct          # site CT         → http://localhost:3000
-npm run dev:back-ct           # API éditoriale  → http://localhost:1337
-npm run dev:custom-back-ct    # back-office     → http://localhost:3001
-npm run dev:mobile            # Expo
+npm run dev:next-abonnement    # portail abonné  → http://localhost:3000
+npm run dev:strapi-abonnement  # API abonnements → http://localhost:1337
+npm run dev:next-journal       # site éditorial  → http://localhost:3000
+npm run dev:strapi-journal     # API éditoriale  → http://localhost:1337
+npm run dev:react-dashboard    # back-office     → http://localhost:3001
+npm run dev:expo-abonnement    # Expo
 ```
 
 Les services se connectent entre eux par HTTP : lancer l'API Strapi correspondante avant l'application front qui la consomme.
@@ -94,11 +94,11 @@ Les services se connectent entre eux par HTTP : lancer l'API Strapi correspondan
 ## Tests et vérifications
 
 ```powershell
-npm --prefix abonnement run test:all      # types + tests unitaires (Vitest)
-npm --prefix abonnement run lint
-npm --prefix back-abonnement run test:catalog
-npm --prefix back-ct run test:display-rules
-npm --prefix back-ct run test:lifecycle-rules
+npm --prefix next-abonnement-numerique run test:all      # types + tests unitaires (Vitest)
+npm --prefix next-abonnement-numerique run lint
+npm --prefix strapi-abonnement-numerique run test:catalog
+npm --prefix strapi-journal-numerique run test:display-rules
+npm --prefix strapi-journal-numerique run test:lifecycle-rules
 ```
 
 ## Déploiement
