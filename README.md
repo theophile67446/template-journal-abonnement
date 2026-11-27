@@ -26,9 +26,6 @@ Monorepo (clone évolutif) de la plateforme **Cameroon Tribune / SOPECAM** : abo
 | `back-ct` | API éditoriale (articles, breaking news, campagnes sponsorisées) | Strapi | 1337 |
 | `custom-back-ct` | Back-office custom du site CT | Next.js | 3001 |
 | `mobile-ab-ct` | Application mobile abonnés | Expo / React Native | 8081 |
-| `cameroon-tribune` | Variante historique « Manus » (client/server/shared) | Vite + Express | 5173 |
-
-Le dossier `cameroon-tribune` est un prototype conservé pour référence ; il n'est pas appelé par les applications actives.
 
 ## Arborescence
 
@@ -40,7 +37,6 @@ template-journal/
 ├── back-ct/               # API éditoriale CT (Strapi)
 ├── custom-back-ct/        # Back-office custom (Next.js)
 ├── mobile-ab-ct/          # Application mobile (Expo)
-├── cameroon-tribune/      # Prototype Manus (référence)
 ├── docs/                  # Cahiers des charges, plans, audits
 │   └── ct/                # Documentation du site éditorial
 ├── deploy/                # Compose, nginx et guides de déploiement
@@ -50,12 +46,12 @@ template-journal/
 └── package.json           # Raccourcis de lancement (pas de workspaces)
 ```
 
-Le monorepo n'utilise **pas** de workspaces npm/pnpm : chaque application conserve son gestionnaire et son fichier de verrouillage (`package-lock.json` ou `pnpm-lock.yaml`).
+Le monorepo n'utilise **pas** de workspaces : chaque application conserve son propre `package-lock.json`.
 
 ## Prérequis
 
 - **Node.js 20 → 24** (contrainte des back-offices Strapi)
-- **npm** (applications Next.js / Strapi) et **pnpm** pour `cameroon-tribune`
+- **npm** (toutes les applications)
 - **Docker** (déploiement, bases de données locales)
 - Pour le mobile : **Expo Go** ou un SDK Android/iOS
 
@@ -66,9 +62,6 @@ Les dépendances ne sont pas versionnées. À la racine de chaque application :
 ```powershell
 # Applications npm (Next.js, Strapi, Expo)
 npm install
-
-# Prototype cameroon-tribune (pnpm)
-pnpm install
 ```
 
 ## Variables d'environnement
