@@ -26,12 +26,9 @@ Monorepo (clone évolutif) de la plateforme **Cameroon Tribune / SOPECAM** : abo
 | `back-ct` | API éditoriale (articles, breaking news, campagnes sponsorisées) | Strapi | 1337 |
 | `custom-back-ct` | Back-office custom du site CT | Next.js | 3001 |
 | `mobile-ab-ct` | Application mobile abonnés | Expo / React Native | 8081 |
-| `sopecam-promote` | Plateforme de promotion / offres SOPECAM | Vite + Express (tRPC/Drizzle) | 5173 / 3000 |
-| `Journal-main` | Plateforme journal autonome (éditions, invités) | Next.js + Prisma + Supabase | 3000 |
 | `cameroon-tribune` | Variante historique « Manus » (client/server/shared) | Vite + Express | 5173 |
-| `abonnement-ct-main` | Variante historique « Manus » du portail abonnement | Vite + Express | 5173 |
 
-Les deux dossiers `cameroon-tribune` et `abonnement-ct-main` sont des prototypes conservés pour référence ; ils ne sont pas appelés par les applications actives.
+Le dossier `cameroon-tribune` est un prototype conservé pour référence ; il n'est pas appelé par les applications actives.
 
 ## Arborescence
 
@@ -43,10 +40,7 @@ template-journal/
 ├── back-ct/               # API éditoriale CT (Strapi)
 ├── custom-back-ct/        # Back-office custom (Next.js)
 ├── mobile-ab-ct/          # Application mobile (Expo)
-├── sopecam-promote/       # Plateforme promotion SOPECAM
-├── Journal-main/          # Plateforme journal autonome
 ├── cameroon-tribune/      # Prototype Manus (référence)
-├── abonnement-ct-main/    # Prototype Manus (référence)
 ├── docs/                  # Cahiers des charges, plans, audits
 │   └── ct/                # Documentation du site éditorial
 ├── deploy/                # Compose, nginx et guides de déploiement
@@ -61,7 +55,7 @@ Le monorepo n'utilise **pas** de workspaces npm/pnpm : chaque application conser
 ## Prérequis
 
 - **Node.js 20 → 24** (contrainte des back-offices Strapi)
-- **npm** (applications Next.js / Strapi) et **pnpm** pour `sopecam-promote`, `cameroon-tribune`, `abonnement-ct-main`
+- **npm** (applications Next.js / Strapi) et **pnpm** pour `cameroon-tribune`
 - **Docker** (déploiement, bases de données locales)
 - Pour le mobile : **Expo Go** ou un SDK Android/iOS
 
@@ -73,12 +67,8 @@ Les dépendances ne sont pas versionnées. À la racine de chaque application :
 # Applications npm (Next.js, Strapi, Expo)
 npm install
 
-# Prototypes / sopecam (pnpm)
+# Prototype cameroon-tribune (pnpm)
 pnpm install
-
-# Journal-main (Next.js + Prisma)
-npm install
-npm run prisma:generate
 ```
 
 ## Variables d'environnement
@@ -104,8 +94,6 @@ npm run dev:front-ct          # site CT         → http://localhost:3000
 npm run dev:back-ct           # API éditoriale  → http://localhost:1337
 npm run dev:custom-back-ct    # back-office     → http://localhost:3001
 npm run dev:mobile            # Expo
-npm run dev:journal           # plateforme journal
-npm run dev:sopecam           # plateforme promotion
 ```
 
 Les services se connectent entre eux par HTTP : lancer l'API Strapi correspondante avant l'application front qui la consomme.
@@ -118,7 +106,6 @@ npm --prefix abonnement run lint
 npm --prefix back-abonnement run test:catalog
 npm --prefix back-ct run test:display-rules
 npm --prefix back-ct run test:lifecycle-rules
-npm --prefix sopecam-promote run check
 ```
 
 ## Déploiement
