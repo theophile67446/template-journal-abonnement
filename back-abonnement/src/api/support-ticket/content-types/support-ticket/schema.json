@@ -1,0 +1,40 @@
+{
+    "kind": "collectionType",
+    "collectionName": "support_tickets",
+    "info": {
+        "singularName": "support-ticket",
+        "pluralName": "support-tickets",
+        "displayName": "Support Ticket"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "reference": {
+            "type": "string",
+            "required": true
+        },
+        "subscriberId": {
+            "type": "string"
+        },
+        "subject": {
+            "type": "string"
+        },
+        "message": {
+            "type": "text"
+        },
+        "ticketStatus": {
+            "type": "string",
+            "default": "ouvert"
+        },
+        "date": {
+            "type": "string"
+        },
+        "lastUpdatedAt": {
+            "type": "string"
+        },
+        "response": {
+            "type": "text"
+        }
+    }
+}

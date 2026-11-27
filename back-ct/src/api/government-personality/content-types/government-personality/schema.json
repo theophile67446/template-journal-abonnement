@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "government_personalities",
+  "info": {
+    "singularName": "government-personality",
+    "pluralName": "government-personalities",
+    "displayName": "Government Personality"
+  },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": {},
+  "attributes": {
+    "slug":             { "type": "uid", "targetField": "name" },
+    "name":             { "type": "string", "required": true },
+    "function":         { "type": "string" },
+    "institution":      { "type": "string" },
+    "branch": {
+      "type": "enumeration",
+      "enum": ["presidence", "primature", "ministeres", "assemblee", "senat", "judiciaire", "regional"],
+      "default": "ministeres"
+    },
+    "badge":            { "type": "string" },
+    "badgeColor":       { "type": "string" },
+    "category": {
+      "type": "enumeration",
+      "enum": ["politique", "economie", "international", "societe", "sports", "culture"],
+      "default": "politique"
+    },
+    "isActive":         { "type": "boolean", "default": true },
+    "photo":            { "type": "string" },
+    "avatar":           { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "birthDate":        { "type": "string" },
+    "birthPlace":       { "type": "string" },
+    "nationality":      { "type": "string" },
+    "bio":              { "type": "json" },
+    "tags":             { "type": "json" },
+    "articlesCount":    { "type": "integer", "default": 0 },
+    "views":            { "type": "integer", "default": 0 },
+    "relatedArticleSlugs": { "type": "json" }
+  }
+}

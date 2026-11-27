@@ -1,0 +1,10 @@
+{
+    "name": "Cameroon Tribune - Abonnements",
+    "short_name": "CT Abonnements",
+    "description": "Plateforme d'abonnement numérique du Cameroon Tribune",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#1B5E20",
+    "icons": []
+}

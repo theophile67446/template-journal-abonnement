@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ad_packages",
+  "info": {
+    "singularName": "ad-package",
+    "pluralName": "ad-packages",
+    "displayName": "Ad Package"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "code": { "type": "string", "required": true, "unique": true },
+    "name": { "type": "string", "required": true },
+    "placement": { "type": "string" },
+    "placementKey": { "type": "string" },
+    "format": { "type": "string" },
+    "description": { "type": "text" },
+    "pricingMonthly": { "type": "integer" },
+    "pricingWeekly": { "type": "integer" },
+    "cpm": { "type": "integer" },
+    "audience": { "type": "string" },
+    "isPremium": { "type": "boolean", "default": false },
+    "order": { "type": "integer", "default": 0 },
+    "isActive": { "type": "boolean", "default": false },
+    "advertiser": { "type": "string" },
+    "headline": { "type": "string" },
+    "body": { "type": "text" },
+    "ctaLabel": { "type": "string" },
+    "ctaUrl": { "type": "string" },
+    "imageUrl": { "type": "string" },
+    "backgroundColor": { "type": "string" },
+    "textColor": { "type": "string" },
+    "startsAt": { "type": "datetime" },
+    "endsAt": { "type": "datetime" },
+    "impressions":        { "type": "integer", "default": 0 },
+    "slug":               { "type": "string" },
+    "display_priority":   { "type": "integer", "default": 0 },
+    "min_duration_days":  { "type": "integer", "default": 1 },
+    "max_duration_days":  { "type": "integer", "default": 365 },
+    "price_per_day":      { "type": "decimal" },
+    "location_page":      { "type": "string" },
+    "reservations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::ad-reservation.ad-reservation",
+      "mappedBy": "ad_space"
+    }
+  }
+}

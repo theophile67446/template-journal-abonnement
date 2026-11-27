@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "newsletter_campaigns",
+  "info": {
+    "singularName": "newsletter-campaign",
+    "pluralName": "newsletter-campaigns",
+    "displayName": "Newsletter — Campagne"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "title":            { "type": "string", "required": true },
+    "subject":          { "type": "string", "required": true },
+    "previewText":      { "type": "string" },
+    "status":           { "type": "enumeration", "enum": ["draft","scheduled","sending","sent","cancelled"], "default": "draft" },
+    "targetTopics":     { "type": "json" },
+    "scheduledAt":      { "type": "datetime" },
+    "sentAt":           { "type": "datetime" },
+    "recipientCount":   { "type": "integer" },
+    "openCount":        { "type": "integer", "default": 0 },
+    "clickCount":       { "type": "integer", "default": 0 },
+    "htmlContent":      { "type": "text" },
+    "textContent":      { "type": "text" },
+    "articlesIncluded": { "type": "json" }
+  }
+}

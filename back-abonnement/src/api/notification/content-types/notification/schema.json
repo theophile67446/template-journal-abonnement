@@ -1,0 +1,35 @@
+{
+    "kind": "collectionType",
+    "collectionName": "notifications",
+    "info": {
+        "singularName": "notification",
+        "pluralName": "notifications",
+        "displayName": "Notification"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "subscriberId": {
+            "type": "string"
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "message": {
+            "type": "text"
+        },
+        "notificationType": {
+            "type": "string",
+            "default": "info"
+        },
+        "date": {
+            "type": "string"
+        },
+        "read": {
+            "type": "boolean",
+            "default": false
+        }
+    }
+}

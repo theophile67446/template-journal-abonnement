@@ -1,0 +1,200 @@
+# /opt/ct/docker-compose.yml
+# Ce fichier vit sur le VPS, pas dans le repo git.
+# Adapté pour hostname Hostinger : srv1603650.hstgr.cloud
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ct-net
+
+  strapi:
+    image: ghcr.io/theophile67446/back-abonnement-ct:latest
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 1337
+      APP_KEYS: ${STRAPI_APP_KEYS}
+      API_TOKEN_SALT: ${STRAPI_API_TOKEN_SALT}
+      ADMIN_JWT_SECRET: ${STRAPI_ADMIN_JWT_SECRET}
+      TRANSFER_TOKEN_SALT: ${STRAPI_TRANSFER_TOKEN_SALT}
+      JWT_SECRET: ${STRAPI_JWT_SECRET}
+      SMTP_EMAIL: ${SMTP_EMAIL}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      STRAPI_API_TOKEN: ${STRAPI_API_TOKEN}
+      STRAPI_RUN_MODE: ${STRAPI_RUN_MODE}
+      FRONTEND_URL: ${FRONTEND_URL}
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${POSTGRES_DB}
+      DATABASE_USERNAME: ${POSTGRES_USER}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      DATABASE_SSL: "false"
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY}
+      R2_BUCKET: ${R2_BUCKET}
+      R2_ENDPOINT: ${R2_ENDPOINT}
+      R2_PUBLIC_URL: ${R2_PUBLIC_URL}
+    volumes:
+      - strapi_uploads:/app/public/uploads
+    networks:
+      - ct-net
+
+  nextjs:
+    image: ghcr.io/theophile67446/abonnement-cameroun-tribune:latest
+    restart: unless-stopped
+    depends_on:
+      - strapi
+    environment:
+      NODE_ENV: production
+      STRAPI_URL: http://strapi:1337 # interne Docker
+      NEXT_PUBLIC_STRAPI_URL: https://srv1603650.hstgr.cloud:1337 # public (browser, HTTPS via nginx)
+      STRAPI_API_TOKEN: ${STRAPI_API_TOKEN}
+      SESSION_SECRET: ${SESSION_SECRET}
+      SSO_SHARED_SECRET: ${SSO_SHARED_SECRET}
+      NEXT_PUBLIC_CT_URL: ${NEXT_PUBLIC_CT_URL}
+      SSO_CORS_ORIGINS: ${SSO_CORS_ORIGINS}
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+    networks:
+      - ct-net
+
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - ct-net
+
+  strapi-ct:
+    image: ghcr.io/theophile67446/back-blog-ct:latest
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 1337
+      APP_KEYS: ${CT_STRAPI_APP_KEYS}
+      API_TOKEN_SALT: ${CT_STRAPI_API_TOKEN_SALT}
+      ADMIN_JWT_SECRET: ${CT_STRAPI_ADMIN_JWT_SECRET}
+      TRANSFER_TOKEN_SALT: ${CT_STRAPI_TRANSFER_TOKEN_SALT}
+      JWT_SECRET: ${CT_STRAPI_JWT_SECRET}
+      DATABASE_CLIENT: mysql
+      DATABASE_HOST: mysql
+      DATABASE_PORT: 3306
+      DATABASE_NAME: ${MYSQL_DATABASE}
+      DATABASE_USERNAME: ${MYSQL_USER}
+      DATABASE_PASSWORD: ${MYSQL_PASSWORD}
+      DATABASE_SSL: "false"
+      STRAPI_API_TOKEN: ${CT_STRAPI_API_TOKEN}
+      SPONSORED_ARTICLES_ENABLED: ${SPONSORED_ARTICLES_ENABLED:-true}
+      SPONSORED_LIFECYCLE_CRON_ENABLED: ${SPONSORED_LIFECYCLE_CRON_ENABLED:-true}
+      NEXT_PUBLIC_FRONT_URL: https://srv1603650.hstgr.cloud:444
+    volumes:
+      - strapi_ct_uploads:/app/public/uploads
+    networks:
+      - ct-net
+
+  nextjs-ct:
+    image: ghcr.io/theophile67446/front-blog-ct:latest
+    restart: unless-stopped
+    depends_on:
+      - strapi-ct
+    environment:
+      NODE_ENV: production
+      STRAPI_URL: http://strapi-ct:1337
+      NEXT_PUBLIC_STRAPI_URL: https://srv1603650.hstgr.cloud:1338
+      STRAPI_API_TOKEN: ${CT_STRAPI_API_TOKEN}
+      SESSION_SECRET: ${SESSION_SECRET}
+      SSO_SHARED_SECRET: ${SSO_SHARED_SECRET}
+      ABONNEMENT_STRAPI_API_TOKEN: ${STRAPI_API_TOKEN}
+      ABONNEMENT_URL: http://nextjs:3000
+      NEXT_PUBLIC_ABONNEMENT_URL: ${NEXT_PUBLIC_ABONNEMENT_URL}
+      ABONNEMENT_API_URL: http://nextjs:3000
+      NEXT_PUBLIC_CT_URL: ${NEXT_PUBLIC_CT_URL}
+      NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED: ${NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED:-true}
+    networks:
+      - ct-net
+
+  admin-ct:
+    image: ghcr.io/theophile67446/admin-ct:latest
+    restart: unless-stopped
+    depends_on:
+      - strapi-ct
+    environment:
+      NODE_ENV: production
+      STRAPI_URL: http://strapi-ct:1337
+      SESSION_SECRET: ${ADMIN_CT_SESSION_SECRET}
+      NEXT_PUBLIC_STRAPI_URL: https://srv1603650.hstgr.cloud:1338
+    networks:
+      - ct-net
+
+  custom-back-ct:
+    image: ghcr.io/theophile67446/custom-back-ct:latest
+    restart: unless-stopped
+    depends_on:
+      - strapi-ct
+    environment:
+      NODE_ENV: production
+      STRAPI_URL: http://strapi-ct:1337
+      SESSION_SECRET: ${CUSTOM_BACK_CT_SESSION_SECRET}
+      NEXT_PUBLIC_STRAPI_URL: https://srv1603650.hstgr.cloud:1338
+      NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED: ${NEXT_PUBLIC_SPONSORED_ARTICLES_ENABLED:-true}
+    networks:
+      - ct-net
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "444:444"
+      - "445:445"
+      - "446:446"
+      - "1337:1337"
+      - "1338:1338"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      - nextjs
+      - nextjs-ct
+      - admin-ct
+      - custom-back-ct
+    networks:
+      - ct-net
+
+volumes:
+  postgres_data:
+  strapi_uploads:
+  mysql_data:
+  strapi_ct_uploads:
+
+networks:
+  ct-net:

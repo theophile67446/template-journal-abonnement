@@ -1,0 +1,127 @@
+# CT-DIGITAL-2026 — mobile-ab-ct (Application Mobile Cameroon Tribune)
+# Windsurf Rules — IA Context
+
+## PROJET
+Application mobile React Native / Expo — portail abonné mobile de Cameroon Tribune (SOPECAM).
+Authentification, lecture d'articles, kiosque PDF, gestion d'abonnement, notifications push.
+Données via back-abonnement (Strapi v5, :1337).
+
+## STACK
+- Expo SDK 52 — Expo Router (file-based routing)
+- React Native + TypeScript 5
+- StyleSheet.create — styles natifs UNIQUEMENT (pas de Tailwind)
+- Ionicons / @expo/vector-icons — icônes
+- SecureStore — stockage sécurisé du token
+- expo-notifications — notifications push
+- Bundle ID : com.cameroontribune.abonnement
+
+## ARCHITECTURE
+```
+app/
+  _layout.tsx           → RootLayout, auth guard
+  (subscriber)/         → groupe authentifié abonné
+    _layout.tsx         → guard session
+    (tabs)/             → onglets : index, kiosque, abonnement, profil, recherche
+                          compte, facturation, appareils, notifications, securite, support
+    lecteur/            → lecteur PDF/article
+    abonnement-new.tsx  → souscription
+  (admin)/              → groupe admin
+    (tabs)/             → abonnements, abonnes, analytics, campagnes, editions...
+  connexion.tsx
+  index.tsx             → splash / redirection
+  onboarding.tsx
+  premiere-connexion.tsx
+  changer-mot-de-passe.tsx
+  reinitialiser-mot-de-passe.tsx
+components/
+  ct-ui.tsx             → CTButton, CTCard, CTHero, CTScreen
+  edition-card.tsx
+  page-header.tsx
+  themed-text.tsx themed-view.tsx
+  ui/
+constants/
+  theme.ts              → Colors, Spacing, Radius, Typography
+contexts/ hooks/ lib/
+```
+
+## CONVENTIONS ABSOLUES
+
+### Styles — StyleSheet.create obligatoire
+```typescript
+import { StyleSheet } from "react-native";
+import { Colors, Spacing, Radius } from "@/constants/theme";
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: Colors.light.background,
+    padding: Spacing.md,
+    borderRadius: Radius.md,
+  },
+});
+```
+
+### Expo Router — Navigation
+```typescript
+import { router } from "expo-router";
+
+router.push("/(subscriber)/(tabs)/kiosque");
+router.replace("/connexion");
+router.back();
+```
+
+### Session — SecureStore
+```typescript
+import * as SecureStore from "expo-secure-store";
+
+await SecureStore.setItemAsync("ct-token", token);
+const token = await SecureStore.getItemAsync("ct-token");
+await SecureStore.deleteItemAsync("ct-token"); // déconnexion
+```
+
+### Appels API back-abonnement
+```typescript
+const token = await SecureStore.getItemAsync("ct-token");
+const res = await fetch(`${process.env.EXPO_PUBLIC_BACK_URL}/api/[endpoint]`, {
+  headers: {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json",
+  },
+});
+```
+
+### Composants CT natifs (ct-ui.tsx)
+```typescript
+<CTButton label="Se connecter" variant="primary" onPress={fn} loading={false} />
+<CTCard elevation={1}><CTCardContent>{children}</CTCardContent></CTCard>
+<CTScreen title="Kiosque" showBack scrollable>{children}</CTScreen>
+```
+
+### mustChangePassword
+```typescript
+if (payload.mustChangePassword) {
+  router.replace("/changer-mot-de-passe");
+}
+```
+
+## VARIABLES D'ENVIRONNEMENT
+- `EXPO_PUBLIC_BACK_URL` — URL back-abonnement :1337
+- `EXPO_PUBLIC_STRAPI_URL` — URL back-ct :1338
+
+## IDENTITÉ VISUELLE
+- CT Green #0A8A43, CT Red #F21F26, CT Blue #1FA9E1
+- CT Yellow #E8C21A, CT Anthracite #1D2939, CT Cream #F8F8F5
+- Dark mode : fond #121212, carte #1E1E1E, texte #F5F5F5
+
+## RÈGLES CRITIQUES — NE JAMAIS FAIRE
+- ❌ Styles inline — toujours StyleSheet.create()
+- ❌ AsyncStorage pour le token — toujours SecureStore
+- ❌ Appels API sans token Authorization
+- ❌ Ignorer mustChangePassword
+- ❌ id integer depuis l'API — toujours documentId
+- ❌ Dupliquer les tokens design — toujours constants/theme.ts
+- ❌ useEffect pour navigation — toujours router
+
+## RELATIONS INTER-PROJETS
+- back-abonnement (../back-abonnement) : source principale, :1337
+- back-ct (../ct/back-ct) : articles, :1338
+- abonnement (../abonnement) : portail web équivalent, :443

@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "archive_items",
+  "info": {
+    "singularName": "archive-item",
+    "pluralName": "archive-items",
+    "displayName": "Archive — Item"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "title":       { "type": "string", "required": true },
+    "date":        { "type": "string", "required": true },
+    "type":        { "type": "enumeration", "enum": ["DOCUMENT","PHOTO","DOSSIER","VIDEO","UNE"], "required": true },
+    "image":       { "type": "media", "multiple": false, "allowedTypes": ["images","videos"] },
+    "description": { "type": "text" },
+    "collection":  {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::archive-collection.archive-collection",
+      "inversedBy": "items"
+    },
+    "isPublished": { "type": "boolean", "default": false },
+    "sortOrder":   { "type": "integer", "default": 0 }
+  }
+}

@@ -1,0 +1,73 @@
+{
+    "kind": "collectionType",
+    "collectionName": "subscriptions",
+    "info": {
+        "singularName": "subscription",
+        "pluralName": "subscriptions",
+        "displayName": "Subscription"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "subscriberId": {
+            "type": "string"
+        },
+        "subscriberName": {
+            "type": "string"
+        },
+        "offerId": {
+            "type": "string"
+        },
+        "offer": {
+            "type": "string"
+        },
+        "startDate": {
+            "type": "string"
+        },
+        "endDate": {
+            "type": "string"
+        },
+        "subscriptionStatus": {
+            "type": "string",
+            "default": "en_attente"
+        },
+        "amount": {
+            "type": "string"
+        },
+        "paymentMethod": {
+            "type": "string"
+        },
+        "renewalIntentId": {
+            "type": "string"
+        },
+        "source": {
+            "type": "enumeration",
+            "enum": [
+                "subscriber",
+                "admin",
+                "system",
+                "migration"
+            ]
+        },
+        "activationReason": {
+            "type": "text"
+        },
+        "activatedAt": {
+            "type": "datetime"
+        },
+        "organizationId": {
+            "type": "string"
+        },
+        "billingScope": {
+            "type": "enumeration",
+            "enum": ["individual", "organization"],
+            "default": "individual"
+        },
+        "seatCount": {
+            "type": "integer",
+            "default": 1,
+            "min": 1
+        }
+    }
+}

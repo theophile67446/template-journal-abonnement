@@ -1,0 +1,34 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "REPLACE_TEAMID.com.cameroontribune.abonnement"
+        ],
+        "components": [
+          {
+            "/": "/connexion",
+            "comment": "Page de connexion"
+          },
+          {
+            "/": "/inscription",
+            "comment": "Page d'inscription"
+          },
+          {
+            "/": "/reinitialiser-mot-de-passe*",
+            "comment": "Reinitialisation mot de passe"
+          },
+          {
+            "/": "/first-login*",
+            "comment": "Premiere connexion"
+          },
+          {
+            "/": "/espace-abonne/*",
+            "comment": "Espace abonne (kiosque, lecture, etc.)"
+          }
+        ]
+      }
+    ]
+  }
+}

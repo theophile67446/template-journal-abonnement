@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "government_mandates",
+  "info": {
+    "singularName": "government-mandate",
+    "pluralName": "government-mandates",
+    "displayName": "Government Mandate"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "mandateId": { "type": "string", "required": true, "unique": true },
+    "startDate": { "type": "date", "required": true },
+    "endDate": { "type": "date" },
+    "startLabel": { "type": "string" },
+    "endLabel": { "type": "string" },
+    "context": { "type": "text" },
+    "isCurrent": { "type": "boolean", "default": false },
+    "governmentFunction": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::government-function.government-function"
+    },
+    "personality": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::government-personality.government-personality"
+    },
+    "event": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::government-event.government-event"
+    }
+  }
+}

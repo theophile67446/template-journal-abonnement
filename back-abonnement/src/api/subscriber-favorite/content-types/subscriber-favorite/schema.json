@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "subscriber_favorites",
+  "info": {
+    "singularName": "subscriber-favorite",
+    "pluralName": "subscriber-favorites",
+    "displayName": "Subscriber Favorite"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "subscriberId": {
+      "type": "string",
+      "required": true
+    },
+    "articleSlug": {
+      "type": "string",
+      "required": true
+    },
+    "articleTitle": {
+      "type": "string"
+    },
+    "rubricSlug": {
+      "type": "string"
+    },
+    "savedAt": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}

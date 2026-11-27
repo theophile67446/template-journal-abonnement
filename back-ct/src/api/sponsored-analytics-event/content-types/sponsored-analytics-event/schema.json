@@ -1,0 +1,52 @@
+{
+  "_comment": "RÈGLE T-01 : Les événements analytics sont APPEND-ONLY. Jamais de UPDATE ni DELETE. La suppression est interdite via les routes (voir routes/sponsored-analytics-event.ts). Si l'article est supprimé, les events restent intacts grâce aux champs dénormalisés articleDocumentId et advertiserDocumentId (R-02).",
+  "_index_hints": [
+    "(campaign, eventAt) — requêtes stats par campagne sur plage temporelle",
+    "(advertiserDocumentId, eventAt) — requêtes stats annonceur",
+    "(articleDocumentId, eventAt) — requêtes stats article",
+    "(sessionId, eventAt) — rate limiting par session"
+  ],
+  "kind": "collectionType",
+  "collectionName": "sponsored_analytics_events",
+  "info": {
+    "singularName": "sponsored-analytics-event",
+    "pluralName": "sponsored-analytics-events",
+    "displayName": "Événement analytics sponsorisé",
+    "description": "Événements de tracking append-only — jamais modifiés ni supprimés (T-01, R-02)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "campaign": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::sponsored-campaign.sponsored-campaign",
+      "required": true
+    },
+    "articleDocumentId": {
+      "type": "string",
+      "required": true
+    },
+    "advertiserDocumentId": {
+      "type": "string",
+      "required": true
+    },
+    "eventType": {
+      "type": "enumeration",
+      "enum": ["page_view", "outbound_click", "read_progress", "read_complete"],
+      "required": true
+    },
+    "eventAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "json"
+    }
+  }
+}

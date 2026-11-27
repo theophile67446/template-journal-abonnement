@@ -1,0 +1,74 @@
+{
+  "kind": "collectionType",
+  "collectionName": "organizations",
+  "info": {
+    "singularName": "organization",
+    "pluralName": "organizations",
+    "displayName": "Organization",
+    "description": "Référentiel entreprises et institutions (B2B)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "legalName": {
+      "type": "string"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "entreprise",
+        "institution",
+        "organisation_internationale"
+      ],
+      "default": "entreprise"
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "address": {
+      "type": "text"
+    },
+    "taxId": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "emailDomains": {
+      "type": "json",
+      "default": []
+    },
+    "deviceLimit": {
+      "type": "integer"
+    },
+    "samlEnabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "samlMetadataUrl": {
+      "type": "string"
+    },
+    "deletedAt": {
+      "type": "datetime",
+      "configurable": false
+    },
+    "subscribers": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::subscriber.subscriber",
+      "mappedBy": "organization"
+    }
+  }
+}

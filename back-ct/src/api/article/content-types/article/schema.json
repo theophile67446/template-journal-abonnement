@@ -1,0 +1,104 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "Article",
+    "description": "Articles editoriaux de Cameroon Tribune"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "text" },
+    "description": { "type": "text", "maxLength": 280 },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "files", "videos"]
+    },
+    "imageCaption": { "type": "string" },
+    "imageUrl": { "type": "string" },
+    "body": {
+      "type": "customField",
+      "customField": "plugin::ckeditor.CKEditor",
+      "options": {
+        "licenseKey": "GPL",
+        "preset": "rich",
+        "output": "HTML"
+      }
+    },
+    "author": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::author.author",
+      "inversedBy": "articles"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "articles"
+    },
+    "rubric": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::rubric.rubric",
+      "inversedBy": "articles"
+    },
+    "subRubric": { "type": "string" },
+    "region": {
+      "type": "enumeration",
+      "enum": [
+        "Adamaoua",
+        "Centre",
+        "Est",
+        "Extrême-Nord",
+        "Littoral",
+        "Nord",
+        "Nord-Ouest",
+        "Ouest",
+        "Sud",
+        "Sud-Ouest"
+      ]
+    },
+    "isPremium": { "type": "boolean", "default": false },
+    "isSponsored": { "type": "boolean", "default": false },
+    "isBreaking": { "type": "boolean", "default": false },
+    "isFeatured":  { "type": "boolean", "default": false },
+    "isHighlight": { "type": "boolean", "default": false },
+    "isArchived":  { "type": "boolean", "default": false },
+    "readTime": { "type": "integer" },
+    "views": { "type": "integer", "default": 0 },
+    "tags": { "type": "json" },
+    "publishedDate": { "type": "datetime" },
+    "blocks": {
+      "type": "dynamiczone",
+      "components": ["shared.media", "shared.quote", "shared.rich-text", "shared.slider"]
+    },
+    "sponsoredCampaign": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::sponsored-campaign.sponsored-campaign",
+      "mappedBy": "article"
+    },
+    "sponsoredCampaignDocumentId": { "type": "string" },
+    "sponsoredCampaignStatus": { "type": "string" },
+    "sponsoredBadgeActive": {
+      "type": "boolean",
+      "default": false
+    },
+    "featuredUntil": {
+      "type": "datetime"
+    },
+    "outboundLinks": {
+      "type": "json"
+    }
+  }
+}
+

@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sponsored_reboosts",
+  "info": {
+    "singularName": "sponsored-reboost",
+    "pluralName": "sponsored-reboosts",
+    "displayName": "Re-boost sponsorisé",
+    "description": "Historique des réactivations de mise en avant pour les campagnes evergreen (M10)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "campaign": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::sponsored-campaign.sponsored-campaign",
+      "required": true
+    },
+    "startedAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "durationHours": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "endsAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "triggeredBy": {
+      "type": "string"
+    }
+  }
+}

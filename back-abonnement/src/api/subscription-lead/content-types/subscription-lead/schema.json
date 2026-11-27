@@ -1,0 +1,77 @@
+{
+    "kind": "collectionType",
+    "collectionName": "subscription_leads",
+    "info": {
+        "singularName": "subscription-lead",
+        "pluralName": "subscription-leads",
+        "displayName": "Subscription Lead",
+        "description": "Demandes de souscription ou devis depuis la landing SOPECAM /promote"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "fullName": {
+            "type": "string",
+            "required": true
+        },
+        "email": {
+            "type": "email",
+            "required": true
+        },
+        "phone": {
+            "type": "string",
+            "required": true
+        },
+        "productCode": {
+            "type": "string",
+            "required": true
+        },
+        "productLabel": {
+            "type": "string",
+            "required": true
+        },
+        "productCategory": {
+            "type": "enumeration",
+            "enum": [
+                "pub_meta",
+                "abonnement",
+                "prestation",
+                "offre_speciale"
+            ],
+            "required": true
+        },
+        "priceLabel": {
+            "type": "string"
+        },
+        "status": {
+            "type": "enumeration",
+            "enum": [
+                "pending",
+                "contacted",
+                "converted",
+                "rejected"
+            ],
+            "default": "pending",
+            "required": true
+        },
+        "source": {
+            "type": "string",
+            "default": "promote-landing",
+            "required": true
+        },
+        "adminNotes": {
+            "type": "text"
+        },
+        "ipHash": {
+            "type": "string"
+        },
+        "userAgent": {
+            "type": "string"
+        },
+        "submittedAt": {
+            "type": "datetime",
+            "required": true
+        }
+    }
+}

@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "breaking_news_audit_logs",
+  "info": {
+    "singularName": "breaking-news-audit-log",
+    "pluralName": "breaking-news-audit-logs",
+    "displayName": "Breaking News Audit Log",
+    "description": "Historique immuable des actions breaking news (R-BN-06) — append-only"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "breakingNews": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::breaking-news.breaking-news",
+      "required": true
+    },
+    "action": {
+      "type": "enumeration",
+      "enum": [
+        "created",
+        "updated",
+        "activated",
+        "deactivated",
+        "expired",
+        "archived",
+        "duplicated",
+        "push_sent",
+        "deleted_soft"
+      ],
+      "required": true
+    },
+    "actorEmail": {
+      "type": "string",
+      "required": true
+    },
+    "previousSnapshot": {
+      "type": "json"
+    },
+    "newSnapshot": {
+      "type": "json"
+    },
+    "occurredAt": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}

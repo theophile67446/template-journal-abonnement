@@ -1,0 +1,140 @@
+{
+    "kind": "collectionType",
+    "collectionName": "subscribers",
+    "info": {
+        "singularName": "subscriber",
+        "pluralName": "subscribers",
+        "displayName": "Subscriber",
+        "description": "Abonnés de Cameroon Tribune"
+    },
+    "options": {
+        "increments": true,
+        "timestamps": [
+            "createdAt",
+            "updatedAt"
+        ],
+        "draftandpublish": false
+    },
+    "pluginOptions": {
+        "i18n": {
+            "localized": false
+        }
+    },
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "newEditionNotificationChannel": {
+            "type": "enumeration",
+            "enum": ["email", "whatsapp"],
+            "default": "email"
+        },
+        "email": {
+            "type": "email",
+            "required": true,
+            "unique": true,
+            "minLength": 6,
+            "maxLength": 254
+        },
+        "phone": {
+            "type": "string"
+        },
+        "phoneNumber": {
+            "type": "string"
+        },
+        "preferredResetChannel": {
+            "type": "enumeration",
+            "enum": [
+                "email",
+                "sms",
+                "whatsapp"
+            ],
+            "default": "email"
+        },
+        "company": {
+            "type": "string"
+        },
+        "organization": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::organization.organization",
+            "inversedBy": "subscribers"
+        },
+        "organizationRole": {
+            "type": "enumeration",
+            "enum": ["member", "org_admin", "billing"],
+            "default": "member"
+        },
+        "category": {
+            "type": "string",
+            "default": "personnel"
+        },
+        "accountStatus": {
+            "type": "string",
+            "default": "actif"
+        },
+        "subscription": {
+            "type": "string"
+        },
+        "expiry": {
+            "type": "string"
+        },
+        "registeredAt": {
+            "type": "string"
+        },
+        "lastAccess": {
+            "type": "string"
+        },
+        "password": {
+            "type": "string",
+            "private": true
+        },
+        "passwordHistoryHashes": {
+            "type": "json",
+            "private": true
+        },
+        "failedLoginAttempts": {
+            "type": "integer",
+            "default": 0,
+            "private": true
+        },
+        "lockedUntil": {
+            "type": "datetime",
+            "private": true
+        },
+        "defaultPasswordHash": {
+            "type": "string",
+            "private": true
+        },
+        "mustChangePassword": {
+            "type": "boolean",
+            "default": true
+        },
+        "resetToken": {
+            "type": "string",
+            "private": true
+        },
+        "resetTokenExpiry": {
+            "type": "string",
+            "private": true
+        },
+        "readingProgress": {
+            "type": "json"
+        },
+        "readingBookmarks": {
+            "type": "json"
+        },
+        "isActive": {
+            "type": "boolean",
+            "default": true
+        },
+        "lastDeviceRevocationAt": {
+            "type": "datetime"
+        },
+        "deletedAt": {
+            "type": "datetime",
+            "configurable": false
+        }
+    }
+}

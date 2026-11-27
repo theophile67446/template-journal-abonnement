@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contact_services",
+  "info": {
+    "singularName": "contact-service",
+    "pluralName": "contact-services",
+    "displayName": "Service Contact"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name":        { "type": "string", "required": true },
+    "description": { "type": "text", "required": true },
+    "email":       { "type": "email", "required": true },
+    "phone":       { "type": "string" },
+    "hours":       { "type": "string" },
+    "icon":        { "type": "enumeration", "enum": ["Newspaper","Megaphone","CreditCard","Users","Globe","Headphones","Briefcase","MessageSquare","FileText","Phone"] },
+    "color":       { "type": "string" },
+    "sortOrder":   { "type": "integer", "default": 0 },
+    "isActive":    { "type": "boolean", "default": true }
+  }
+}

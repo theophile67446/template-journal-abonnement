@@ -1,0 +1,53 @@
+{
+    "kind": "collectionType",
+    "collectionName": "subscription_offers",
+    "info": {
+        "singularName": "subscription-offer",
+        "pluralName": "subscription-offers",
+        "displayName": "Subscription Offer"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "duration": {
+            "type": "string"
+        },
+        "durationMonths": {
+            "type": "integer"
+        },
+        "price": {
+            "type": "string"
+        },
+        "priceNum": {
+            "type": "integer"
+        },
+        "active": {
+            "type": "boolean",
+            "default": true
+        },
+        "description": {
+            "type": "text"
+        },
+        "billingType": {
+            "type": "enumeration",
+            "enum": ["individual", "organization", "both"],
+            "default": "individual"
+        },
+        "defaultSeatCount": {
+            "type": "integer",
+            "default": 1,
+            "min": 1
+        },
+        "pricePerSeat": {
+            "type": "integer"
+        },
+        "maxSeats": {
+            "type": "integer"
+        }
+    }
+}

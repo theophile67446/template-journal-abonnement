@@ -1,0 +1,109 @@
+{
+  "kind": "collectionType",
+  "collectionName": "breaking_news_items",
+  "info": {
+    "singularName": "breaking-news",
+    "pluralName": "breaking-news-items",
+    "displayName": "Breaking News"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "link": {
+      "type": "string"
+    },
+    "level": {
+      "type": "enumeration",
+      "enum": ["minor", "info", "major", "urgent"],
+      "default": "info"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    },
+    "publishedDate": {
+      "type": "datetime"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 250
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "article": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::article.article"
+    },
+    "externalUrl": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "enumeration",
+      "enum": ["critical", "elevated", "normal"],
+      "default": "normal"
+    },
+    "displayModes": {
+      "type": "json",
+      "default": ["ticker"]
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["draft", "scheduled", "active", "expired", "archived", "disabled"],
+      "default": "draft"
+    },
+    "startAt": {
+      "type": "datetime"
+    },
+    "expiresAt": {
+      "type": "datetime"
+    },
+    "popupDurationSec": {
+      "type": "enumeration",
+      "enum": ["sec_5", "sec_10", "sec_15", "permanent"],
+      "default": "sec_10"
+    },
+    "pushSentAt": {
+      "type": "datetime"
+    },
+    "webPushSentAt": {
+      "type": "datetime"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "createdByAdmin": {
+      "type": "string"
+    },
+    "activatedAt": {
+      "type": "datetime"
+    },
+    "expiredAt": {
+      "type": "datetime"
+    },
+    "archivedAt": {
+      "type": "datetime"
+    }
+  }
+}

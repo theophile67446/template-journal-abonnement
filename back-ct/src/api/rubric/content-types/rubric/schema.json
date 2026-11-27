@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "rubrics",
+  "info": {
+    "singularName": "rubric",
+    "pluralName": "rubrics",
+    "displayName": "Rubric",
+    "description": "Rubriques editoriales"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "title": { "type": "string", "required": true },
+    "shortDescription": { "type": "text" },
+    "longDescription": { "type": "text" },
+    "primaryColor": { "type": "string" },
+    "secondaryColor": { "type": "string" },
+    "accentColor": { "type": "string" },
+    "backgroundColor": { "type": "string" },
+    "textColor": { "type": "string" },
+    "heroStyle": {
+      "type": "enumeration",
+      "enum": ["institutional", "immersive", "dynamic", "data-driven", "visual", "timeline"]
+    },
+    "isVisible": { "type": "boolean", "default": true },
+    "newsletterTitle": { "type": "string" },
+    "newsletterDescription": { "type": "text" },
+    "subRubrics": { "type": "json" },
+    "topArticles": { "type": "json" },
+    "order": { "type": "integer", "default": 0 },
+    "articles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::article.article",
+      "mappedBy": "rubric"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# SNIPPET — service custom-back-ct à insérer dans /opt/ct/docker-compose.yml
+#
+# 1. Coller ce bloc dans la section "services:" du docker-compose VPS,
+#    après le service strapi-ct.
+#
+# 2. Dans le service "nginx", ajouter :
+#    - ports: "446:446"
+#    - depends_on: custom-back-ct
+#
+# 3. S'assurer que CUSTOM_BACK_CT_SESSION_SECRET est défini dans /opt/ct/.env
+# ─────────────────────────────────────────────────────────────────────────────
+
+  custom-back-ct:
+    image: ghcr.io/theophile67446/custom-back-ct:latest
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      # URL interne Docker (serveur → serveur, jamais exposée)
+      STRAPI_URL: http://strapi-ct:1337
+      # URL publique (utilisée dans le navigateur)
+      NEXT_PUBLIC_STRAPI_URL: https://srv1603650.hstgr.cloud:1338
+      # Secret de session — défini dans /opt/ct/.env
+      SESSION_SECRET: ${CUSTOM_BACK_CT_SESSION_SECRET}
+    depends_on:
+      - strapi-ct
+    networks:
+      - ct-net
+    # Pas de "ports" exposés : nginx seul proxifie vers ce service

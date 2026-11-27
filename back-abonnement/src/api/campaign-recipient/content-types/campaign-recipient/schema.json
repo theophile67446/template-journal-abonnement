@@ -1,0 +1,58 @@
+{
+    "kind": "collectionType",
+    "collectionName": "campaign_recipients",
+    "info": {
+        "singularName": "campaign-recipient",
+        "pluralName": "campaign-recipients",
+        "displayName": "Campaign Recipient"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "campaign": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::campaign.campaign",
+            "inversedBy": "campaignRecipients"
+        },
+        "subscriberId": {
+            "type": "string"
+        },
+        "email": {
+            "type": "string",
+            "required": true
+        },
+        "name": {
+            "type": "string"
+        },
+        "provider": {
+            "type": "string"
+        },
+        "providerMessageId": {
+            "type": "string"
+        },
+        "recipientStatus": {
+            "type": "string",
+            "default": "queued"
+        },
+        "errorMessage": {
+            "type": "text"
+        },
+        "sentAt": {
+            "type": "datetime"
+        },
+        "deliveredAt": {
+            "type": "datetime"
+        },
+        "openedAt": {
+            "type": "datetime"
+        },
+        "clickedAt": {
+            "type": "datetime"
+        },
+        "lastSyncedAt": {
+            "type": "datetime"
+        }
+    }
+}

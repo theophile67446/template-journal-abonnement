@@ -1,0 +1,17 @@
+{
+  "kind": "collectionType",
+  "collectionName": "faqs",
+  "info": {
+    "singularName": "faq",
+    "pluralName": "faqs",
+    "displayName": "FAQ"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "question":  { "type": "string", "required": true },
+    "answer":    { "type": "text", "required": true },
+    "category":  { "type": "enumeration", "enum": ["general","abonnement","numerique","publicite","technique"], "default": "general" },
+    "sortOrder": { "type": "integer", "default": 0 },
+    "isActive":  { "type": "boolean", "default": true }
+  }
+}

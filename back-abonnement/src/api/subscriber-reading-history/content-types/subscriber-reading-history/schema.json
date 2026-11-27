@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "subscriber_reading_histories",
+  "info": {
+    "singularName": "subscriber-reading-history",
+    "pluralName": "subscriber-reading-histories",
+    "displayName": "Subscriber Reading History"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "subscriberId": {
+      "type": "string",
+      "required": true
+    },
+    "articleSlug": {
+      "type": "string",
+      "required": true
+    },
+    "articleTitle": {
+      "type": "string"
+    },
+    "rubricSlug": {
+      "type": "string"
+    },
+    "progress": {
+      "type": "decimal",
+      "default": 0
+    },
+    "readAt": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}

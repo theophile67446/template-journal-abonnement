@@ -1,0 +1,63 @@
+{
+  "kind": "collectionType",
+  "collectionName": "password_resets",
+  "info": {
+    "singularName": "password-reset",
+    "pluralName": "password-resets",
+    "displayName": "Password Reset",
+    "description": "Historique des réinitialisations de mot de passe abonné"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "subscriberId": {
+      "type": "string",
+      "required": true
+    },
+    "subscriberEmail": {
+      "type": "email"
+    },
+    "tokenHash": {
+      "type": "string",
+      "required": true,
+      "private": true
+    },
+    "method": {
+      "type": "enumeration",
+      "enum": [
+        "email",
+        "code",
+        "sms",
+        "whatsapp"
+      ],
+      "required": true
+    },
+    "createdByAdmin": {
+      "type": "string"
+    },
+    "createdByAdminEmail": {
+      "type": "email"
+    },
+    "createdByAdminName": {
+      "type": "string"
+    },
+    "expiresAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "usedAt": {
+      "type": "datetime"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "used",
+        "expired"
+      ],
+      "default": "pending",
+      "required": true
+    }
+  }
+}

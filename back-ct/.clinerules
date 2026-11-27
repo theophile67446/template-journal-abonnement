@@ -1,0 +1,218 @@
+# CT-DIGITAL-2026 — back-ct (API éditoriale Cameroon Tribune)
+# Cline Rules — IA Context
+
+## PROJET
+Strapi v5 — API REST éditoriale de Cameroon Tribune (SOPECAM).
+Backend de front-ct : contenu éditorial, rubriques, auteurs, kiosque PDF, gouvernement.
+Base de données MySQL 8.0. 21 types de contenu.
+
+## STACK
+- Strapi v5.46.0 — App Router, Document Service API
+- TypeScript 5 — typage strict
+- MySQL 8.0 — base de données principale (jamais accès direct externe)
+- Node.js 18 LTS
+- Docker — conteneur strapi-ct, réseau ct-net
+- Cloudflare R2 — stockage médias (plugin strapi-provider-upload-aws-s3)
+
+## ARCHITECTURE
+```
+src/
+  api/                  → 21 types de contenu
+    article/            → draftAndPublish:true (SEUL avec workflow)
+    rubric/             → 8 rubriques éditoriales
+    author/
+    category/
+    kiosque-edition/    → éditions PDF
+    government-personality/
+    government-function/
+    government-event/
+    government-mandate/
+    breaking-news/      → single type
+    global/             → single type
+    about/
+    ad-package/
+    fact-check/
+    institutional-page/
+    job/
+    multimedia-item/
+    personality/
+    promo-code/
+    subscription-plan/
+    tender/
+  admin/                → panneau Strapi
+  components/           → composants réutilisables
+  extensions/           → extensions Strapi
+  index.ts              → bootstrap + register
+config/
+  admin.ts
+  api.ts
+  database.ts           → MySQL config
+  middlewares.ts
+  plugins.ts
+  server.ts
+```
+
+## CONVENTIONS ABSOLUES
+
+### Strapi v5 — Document Service API
+- TOUJOURS utiliser Document Service : `strapi.documents("api::article.article")`
+- JAMAIS Entity Service (v4) : `strapi.entityService` — API dépréciée
+- documentId (UUID string) — PAS id (integer) dans les relations et URLs
+- Factory defaults : controllers, services, routes sont auto-générés si non surchargés
+- Seul `article` a `draftAndPublish: true` — les autres types sont published-only
+- Lifecycle hooks dans `src/api/<type>/content-types/<type>/lifecycles.ts`
+
+### Document Service — Patterns CRUD
+```typescript
+// findMany avec filtres
+const articles = await strapi.documents("api::article.article").findMany({
+  filters: { rubric: { documentId: rubricId }, publishedAt: { $notNull: true } },
+  populate: { author: true, rubric: true, cover: true },
+  sort: { publishedDate: "desc" },
+  limit: 25,
+});
+
+// findOne
+const article = await strapi.documents("api::article.article").findOne({
+  documentId: "xxxx-uuid",
+  populate: { author: true },
+});
+
+// create
+const newDoc = await strapi.documents("api::article.article").create({
+  data: { title, content, publishedDate },
+});
+
+// update
+await strapi.documents("api::article.article").update({
+  documentId: "xxxx-uuid",
+  data: { title: "Nouveau titre" },
+});
+
+// publish (article uniquement — draftAndPublish)
+await strapi.documents("api::article.article").publish({ documentId: "xxxx-uuid" });
+
+// delete
+await strapi.documents("api::article.article").delete({ documentId: "xxxx-uuid" });
+```
+
+### Routes & Controllers — factory defaults
+```typescript
+// controller — surcharger uniquement ce qui est nécessaire
+export default factories.createCoreController(
+  "api::article.article",
+  ({ strapi }) => ({
+    async find(ctx) {
+      const { data, meta } = await super.find(ctx);
+      return { data, meta };
+    },
+  })
+);
+
+// service personnalisé
+export default factories.createCoreService(
+  "api::article.article",
+  ({ strapi }) => ({
+    async countByRubric(rubricDocumentId: string) {
+      return strapi.documents("api::article.article").count({
+        filters: { rubric: { documentId: rubricDocumentId } },
+      });
+    },
+  })
+);
+
+// route custom
+export default {
+  routes: [
+    {
+      method: "GET",
+      path: "/articles/breaking",
+      handler: "article.findBreaking",
+      config: { auth: false },
+    },
+  ],
+};
+```
+
+### Middlewares Strapi v5
+```typescript
+export default (_config: unknown, { strapi }: { strapi: Strapi.Strapi }) =>
+  async (ctx: Koa.Context, next: Koa.Next) => {
+    await next();
+  };
+```
+
+### Variables d'environnement (back-ct)
+- `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`
+- `JWT_SECRET` — Strapi admin JWT
+- `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`
+- `AWS_ACCESS_KEY_ID`, `AWS_ACCESS_SECRET`, `AWS_BUCKET`, `AWS_REGION` — R2 upload
+- Port d'écoute : 1338
+
+## IDENTITÉ DES TYPES DE CONTENU
+
+### Types éditoriaux principaux
+- `article` — title, slug, content (RichText), excerpt, cover, author(relation), rubric(relation), category(relation), publishedDate, viewCount, isPremium, isFeatured, isBreaking, draftAndPublish:true
+- `rubric` — name, slug, color, description (8 rubriques)
+- `author` — name, bio, avatar
+- `category` — name, slug, rubric(relation)
+- `kiosque-edition` — title, editionNumber, publicationDate, pdfFile(media), coverImage, isPublished
+
+### Types gouvernement
+- `government-personality`, `government-function`, `government-event`, `government-mandate`
+
+### Single types
+- `breaking-news` — headline, isActive, expiresAt
+- `global` — siteName, description, logo, favicon
+
+### Types complémentaires
+- `ad-package`, `fact-check`, `institutional-page`, `job`, `multimedia-item`, `personality`, `promo-code`, `subscription-plan`, `tender`, `about`
+
+## CONTEXTE FONCTIONNEL
+
+### Qui utilise ce projet ?
+- **Journalistes CT** — rédigent les articles via Strapi admin (:1338/admin)
+- **Rédacteurs en chef** — valident et publient (workflow draft → publish)
+- **front-ct** — consomme l'API REST pour tout le contenu éditorial
+- **Portail abonné** — lit les articles premium via l'API
+
+### Workflow éditorial
+1. Journaliste crée un article `draft`
+2. Rédacteur en chef révise et publie (`publish` → `publishedAt` renseigné)
+3. Article visible sur front-ct immédiatement après publication
+4. Retour en draft possible pour corrections
+
+### Contenu géré
+- **Articles** : corps éditorial (seul type avec draftAndPublish)
+- **Rubriques** : 8 catégories avec couleur et identité visuelle propre
+- **Kiosque** : éditions PDF du journal imprimé quotidien
+- **Gouvernement** : trombinoscope personnalités/fonctions/mandats/événements
+- **Breaking news** : single type activable en temps réel
+- **Emploi, appels d'offres, faits vérifiés, multimédia**
+
+## PHILOSOPHIE DE L'API
+
+### Performance
+- Populate sélectif — jamais `populate: "*"`
+- Pagination obligatoire sur les listes
+- `documentId` (UUID) stable après migrations
+
+### Séparation des responsabilités
+- back-ct = contenu éditorial public uniquement
+- Toute donnée abonné (identité, paiement) → back-abonnement
+
+## RÈGLES CRITIQUES — NE JAMAIS FAIRE
+- ❌ Utiliser `strapi.entityService` (v4) — toujours `strapi.documents()` (v5)
+- ❌ Utiliser `id` integer dans les filtres ou relations — toujours `documentId`
+- ❌ Activer `draftAndPublish: true` sur un nouveau type sans validation — seul `article` l'a
+- ❌ Exposer la DB MySQL directement (hors réseau Docker ct-net)
+- ❌ `populate: "*"` dans les controllers — toujours populate sélectif
+- ❌ Stocker des données sensibles abonnés dans back-ct — c'est le rôle de back-abonnement
+- ❌ Modifier `config/database.ts` sans tester la migration en staging
+- ❌ Créer des routes sans policy d'authentification appropriée
+
+## RELATIONS INTER-PROJETS
+- front-ct (../front-ct) : consomme cette API via REST, port :1338
+- back-abonnement (../../back-abonnement) : API séparée pour abonnés, port :1337
+- abonnement (../../abonnement) : portail abonné Next.js, lit aussi back-ct
+- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx → :1338/api

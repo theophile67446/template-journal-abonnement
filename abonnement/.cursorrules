@@ -1,0 +1,194 @@
+# CT-DIGITAL-2026 — abonnement (Portail Abonné Cameroon Tribune)
+# Cursor Rules — IA Context
+
+## PROJET
+Application Next.js — portail abonné de Cameroon Tribune (SOPECAM).
+Authentification abonnés et admins, lecture d'articles et d'éditions PDF, gestion d'abonnements.
+Données via back-abonnement (Strapi v5, PostgreSQL, port :1337) et back-ct (Strapi v5, MySQL, port :1338).
+
+## STACK
+- Next.js (App Router) — Server Components, route handlers
+- React + TypeScript 5
+- Tailwind CSS v4 — @theme inline dans app/globals.css (PAS de tailwind.config.js)
+- jose — JWT HS256, cookie httpOnly `ct-session`
+- Radix UI + shadcn/ui — composants UI
+- Lucide React — icônes SVG
+- Port d'écoute : 443
+
+## ARCHITECTURE
+```
+app/
+  layout.tsx            → RootLayout + Providers
+  page.tsx              → landing / redirection
+  connexion/            → login page (abonné + admin)
+  inscription/          → création de compte
+  first-login/          → mustChangePassword redirect
+  changer-mot-de-passe/ → changement mdp forcé
+  mot-de-passe-oublie/  → demande reset
+  reinitialiser-mot-de-passe/ → reset par token/code
+  (user)/               → groupe authentifié abonné
+    espace-abonne/
+      page.tsx          → dashboard abonné
+      abonnement/       → gestion abonnement
+      appareils/        → gestion appareils
+      facturation/      → factures
+      kiosque/          → éditions PDF
+      lecture/          → lecture article
+      notifications/    → préférences notifications
+      profil/           → profil utilisateur
+      recherche/        → recherche articles
+      support/          → tickets support
+  admin/                → groupe admin
+  api/                  → route handlers Next.js
+    auth/ reader/ strapi/ devices/ push/ analytics/
+    platform-state/ errors/ health/ client-ip/ upload/
+components/
+  UserSidebar.tsx       → navigation abonné
+  AdminSidebar.tsx      → navigation admin
+  ui/                   → shadcn/ui
+  pages/ user/ admin/
+lib/
+  session.ts            → JWT HS256 + cookie ct-session (jose)
+  api.ts                → fetch vers back-abonnement
+  data.ts               → fetch vers back-ct (articles)
+  session.ts → getSession(), createSession(), verifySession()
+```
+
+## CONVENTIONS ABSOLUES
+
+### Session & Authentification
+- Cookie : `ct-session`, httpOnly, Secure, SameSite:Lax, 30 jours
+- JWT HS256 via `jose` — secret depuis `SESSION_SECRET` env var
+- `getSession()` — lecture depuis `cookies()` (Server Component) ou `request` (route handler)
+- SessionPayload : `{ userId, email, accountType: "admin"|"subscriber", role?, mustChangePassword? }`
+- Si `mustChangePassword === true` → rediriger vers `/changer-mot-de-passe`
+- Ne JAMAIS exposer le token JWT au client JavaScript
+
+```typescript
+// lib/session.ts — pattern de base
+import { SignJWT, jwtVerify } from "jose";
+import { cookies } from "next/headers";
+
+export interface SessionPayload {
+  userId: string;
+  email: string;
+  accountType: "admin" | "subscriber";
+  role?: string;
+  mustChangePassword?: boolean;
+}
+
+export async function getSession(): Promise<SessionPayload | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("ct-session")?.value;
+  if (!token) return null;
+  return verifySession(token);
+}
+```
+
+### Headers vers back-abonnement
+```typescript
+// Route handlers — propager l'identité abonné
+const session = await getSession();
+const res = await fetch(`${process.env.BACK_ABONNEMENT_URL}/api/...`, {
+  headers: {
+    Authorization: `Bearer ${process.env.BACK_ABONNEMENT_API_TOKEN}`,
+    "X-Account-Id": session.userId,
+    "X-Account-Type": session.accountType,
+    "Content-Type": "application/json",
+  },
+});
+```
+
+### Fetch back-ct (articles publics)
+```typescript
+// Server Component — lecture éditoriale
+const res = await fetch(
+  `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/articles?populate[0]=author&populate[1]=rubric`,
+  {
+    headers: { Authorization: `Bearer ${process.env.CT_STRAPI_API_TOKEN}` },
+    next: { revalidate: 3600 },
+  }
+);
+const { data } = await res.json();
+// data[i].documentId — PAS data[i].id
+```
+
+### Next.js App Router
+- Server Components PAR DÉFAUT — "use client" uniquement si hooks/état/effets
+- Route handlers dans `app/api/` — gèrent les appels vers back-abonnement
+- `generateMetadata()` pour SEO dynamique
+- `notFound()` si ressource introuvable
+- Middleware dans `middleware.ts` — protection des routes authentifiées
+
+### Tailwind v4
+- JAMAIS de tailwind.config.js — tokens dans app/globals.css @theme inline
+- Couleurs CT disponibles : bg-ct-green, text-ct-red, etc.
+
+## FLUX CRITIQUES
+
+### Connexion abonné
+1. POST `/api/auth` → back-abonnement `/api/auth/login`
+2. Réponse : `{ token, subscriber }` → créer session JWT → set cookie `ct-session`
+3. Si `mustChangePassword` → redirect `/changer-mot-de-passe`
+4. Sinon → redirect `/espace-abonne`
+
+### Protection de route
+```typescript
+// layout.tsx du groupe (user)
+import { getSession } from "@/lib/session";
+import { redirect } from "next/navigation";
+
+export default async function UserLayout({ children }) {
+  const session = await getSession();
+  if (!session) redirect("/connexion");
+  if (session.mustChangePassword) redirect("/changer-mot-de-passe");
+  return <>{children}</>;
+}
+```
+
+### Changement de mot de passe forcé
+```typescript
+// page changer-mot-de-passe — appel back-abonnement
+const res = await fetch(`${BACK_URL}/api/auth/change-password`, {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${API_TOKEN}`,
+    "X-Account-Id": session.userId,
+    "X-Account-Type": "subscriber",
+  },
+  body: JSON.stringify({ currentPassword, newPassword }),
+});
+// Succès → recréer session avec mustChangePassword: false
+```
+
+## VARIABLES D'ENVIRONNEMENT
+- `SESSION_SECRET` — clé JWT, serveur uniquement
+- `BACK_ABONNEMENT_URL` — URL back-abonnement (ex: https://srv1603650.hstgr.cloud:1337)
+- `BACK_ABONNEMENT_API_TOKEN` — token Strapi back-abonnement, serveur uniquement
+- `NEXT_PUBLIC_STRAPI_URL` — URL back-ct (public, lecture éditoriale)
+- `CT_STRAPI_API_TOKEN` — token Strapi back-ct, serveur uniquement
+
+## IDENTITÉ VISUELLE
+Couleurs :
+- #0A8A43  CT Green (primaire)
+- #F21F26  CT Red (alerte)
+- #1FA9E1  CT Blue
+- #E8C21A  CT Yellow (premium)
+- #1D2939  CT Anthracite (fond header)
+- #F8F8F5  CT Cream (fond article)
+
+## RÈGLES CRITIQUES — NE JAMAIS FAIRE
+- ❌ Stocker le JWT dans localStorage — cookie httpOnly uniquement
+- ❌ Appeler back-abonnement depuis le client — toujours via route handlers Next.js
+- ❌ Exposer `SESSION_SECRET` ou `BACK_ABONNEMENT_API_TOKEN` côté client (NEXT_PUBLIC_*)
+- ❌ Ignorer `mustChangePassword` — toujours vérifier et rediriger
+- ❌ Utiliser `id` integer depuis Strapi — toujours `documentId`
+- ❌ fetch() sans cache stratégie
+- ❌ Dupliquer la logique session — toujours via `lib/session.ts`
+- ❌ `populate: "*"` — toujours populate sélectif
+
+## RELATIONS INTER-PROJETS
+- back-abonnement (../back-abonnement) : données abonnés, auth, port :1337
+- back-ct (../ct/back-ct) : données éditoriales, port :1338
+- mobile-ab-ct (../mobile-ab-ct) : même back-abonnement, API mobile
+- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx → :443

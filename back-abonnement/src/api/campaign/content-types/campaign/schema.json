@@ -1,0 +1,69 @@
+{
+    "kind": "collectionType",
+    "collectionName": "campaigns",
+    "info": {
+        "singularName": "campaign",
+        "pluralName": "campaigns",
+        "displayName": "Campaign"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "subject": {
+            "type": "string"
+        },
+        "content": {
+            "type": "text"
+        },
+        "campaignStatus": {
+            "type": "string",
+            "default": "brouillon"
+        },
+        "date": {
+            "type": "string"
+        },
+        "audience": {
+            "type": "string"
+        },
+        "recipients": {
+            "type": "integer",
+            "default": 0
+        },
+        "opened": {
+            "type": "integer",
+            "default": 0
+        },
+        "clicked": {
+            "type": "integer",
+            "default": 0
+        },
+        "delivered": {
+            "type": "integer",
+            "default": 0
+        },
+        "failed": {
+            "type": "integer",
+            "default": 0
+        },
+        "provider": {
+            "type": "string"
+        },
+        "sentAt": {
+            "type": "datetime"
+        },
+        "lastMetricsSyncAt": {
+            "type": "datetime"
+        },
+        "campaignRecipients": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::campaign-recipient.campaign-recipient",
+            "mappedBy": "campaign"
+        }
+    }
+}

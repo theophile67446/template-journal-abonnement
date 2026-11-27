@@ -1,0 +1,119 @@
+# CT-DIGITAL-2026 — back-abonnement (API Abonnés Cameroon Tribune)
+# Windsurf Rules — IA Context
+
+## PROJET
+Strapi v5 — API REST abonnés de Cameroon Tribune (SOPECAM).
+Gère : authentification, abonnements, éditions, paiements, notifications, support.
+Base de données PostgreSQL. Consommé par abonnement (Next.js :443) et mobile-ab-ct (Expo).
+
+## STACK
+- Strapi v5.46.0 — Document Service API
+- TypeScript 5
+- PostgreSQL — base de données
+- Node.js 18 LTS, Docker ct-net, Cloudflare R2
+- bcrypt cost 12 — hachage mots de passe
+- Port d'écoute : 1337
+
+## ARCHITECTURE
+```
+src/
+  api/
+    auth/               → login, logout, change-password, reset-password
+    subscriber/         → profil abonné, soft delete
+    subscription/       → abonnements actifs
+    subscription-offer/ → offres disponibles
+    password-reset/     → tokens email + codes XXXX-XXXX
+    device/             → appareils
+    edition/            → éditions kiosque
+    notification/ notification-batch/ invoice/
+    payment-transaction/ renewal-intent/
+    blacklist/ campaign/ campaign-recipient/
+    activity-log/ admin-account/ support-ticket/
+    platform-setting/ platform-state/ push/
+  middlewares/
+    auth-check.ts       → X-Account-Id + X-Account-Type
+    rate-limit.ts       → 10 req/15min, in-memory Map
+  index.ts              → bootstrap + 3 crons
+config/
+  database.ts           → PostgreSQL
+```
+
+## CONVENTIONS ABSOLUES
+
+### Strapi v5 — Document Service
+- TOUJOURS `strapi.documents("api::subscriber.subscriber")` — JAMAIS `strapi.entityService`
+- documentId (UUID string) — PAS id integer
+- Factory defaults pour controllers/services/routes
+
+### Sécurité — Mots de passe (bcrypt cost 12)
+```typescript
+import bcrypt from "bcrypt";
+const BCRYPT_COST = 12;
+
+const hash = await bcrypt.hash(plainPassword, BCRYPT_COST);
+const valid = await bcrypt.compare(plainPassword, hash);
+
+function assertPasswordPolicy(password: string): void {
+  if (password.length < 8) throw new Error("8 caractères minimum");
+  if (!/[A-Z]/.test(password)) throw new Error("1 majuscule requise");
+  if (!/[0-9]/.test(password)) throw new Error("1 chiffre requis");
+}
+
+async function assertNotRecentlyUsed(password: string, hashes: string[]): Promise<void> {
+  for (const h of hashes.slice(-3)) {
+    if (await bcrypt.compare(password, h)) throw new Error("Récemment utilisé");
+  }
+}
+```
+
+### Middleware auth-check (global)
+```typescript
+export default (_config, { strapi }) => async (ctx, next) => {
+  const accountId = ctx.request.headers["x-account-id"];
+  const accountType = ctx.request.headers["x-account-type"];
+  if (!accountId || !accountType) return ctx.unauthorized("Headers manquants");
+  if (accountType === "subscriber") {
+    const [sub] = await strapi.documents("api::subscriber.subscriber").findMany({
+      filters: { id: parseInt(accountId), deletedAt: { $null: true }, isActive: true },
+    });
+    if (!sub) return ctx.forbidden("Compte introuvable");
+    ctx.state.subscriber = sub;
+  }
+  await next();
+};
+```
+
+### Subscriber — champs clés
+Publics : email, firstName, lastName, phone, isActive, subscriptionStatus,
+mustChangePassword, preferredResetChannel
+
+PRIVÉS (jamais dans les réponses) :
+password, passwordHistoryHashes, defaultPasswordHash,
+failedLoginAttempts, lockedUntil, deletedAt
+
+### Crons (3 tâches)
+1. Horaire : cleanup tokens/codes expirés
+2. Quotidien 08:00 WAT : pipeline expiration (J-30→J+7 emails + désactivation)
+3. Toutes les 15min : notifications nouvelles éditions
+
+## VARIABLES D'ENVIRONNEMENT
+- `DATABASE_HOST/PORT/NAME/USERNAME/PASSWORD` — PostgreSQL
+- `JWT_SECRET`, `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`
+- `SMTP_HOST/PORT/USER/PASS` — envoi emails
+- `AWS_ACCESS_KEY_ID/SECRET/BUCKET` — R2 upload
+
+## RÈGLES CRITIQUES — NE JAMAIS FAIRE
+- ❌ `strapi.entityService` — toujours `strapi.documents()`
+- ❌ Stocker un mot de passe en clair — toujours bcrypt cost 12
+- ❌ Retourner `password`, `passwordHistoryHashes`, `tokenHash` dans les réponses
+- ❌ Supprimer physiquement un abonné — toujours soft delete (`deletedAt`)
+- ❌ Exposer la DB PostgreSQL hors réseau Docker ct-net
+- ❌ Désactiver auth-check sur les routes protégées
+- ❌ `populate: "*"` — toujours populate sélectif
+- ❌ Ignorer `failedLoginAttempts` — verrouiller après 5 échecs
+
+## RELATIONS INTER-PROJETS
+- abonnement (../abonnement) : consomme via route handlers, :443
+- mobile-ab-ct (../mobile-ab-ct) : consomme directement, :1337
+- back-ct (../ct/back-ct) : API éditoriale séparée, :1338
+- VPS : srv1603650.hstgr.cloud, Docker ct-net, Nginx → :1337/api

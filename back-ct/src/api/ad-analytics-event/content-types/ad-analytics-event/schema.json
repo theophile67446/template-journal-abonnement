@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ad_analytics_events",
+  "info": {
+    "singularName": "ad-analytics-event",
+    "pluralName": "ad-analytics-events",
+    "displayName": "Événement analytics publicitaire",
+    "description": "Impressions et clics publicitaires — append-only"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "reservation": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ad-reservation.ad-reservation",
+      "required": true
+    },
+    "reservationDocumentId": { "type": "string", "required": true },
+    "placementKey": { "type": "string" },
+    "advertiserDocumentId": { "type": "string" },
+    "eventType": {
+      "type": "enumeration",
+      "enum": ["impression", "click"],
+      "required": true
+    },
+    "eventAt": { "type": "datetime", "required": true },
+    "sessionId": { "type": "string" },
+    "payload": { "type": "json" }
+  }
+}

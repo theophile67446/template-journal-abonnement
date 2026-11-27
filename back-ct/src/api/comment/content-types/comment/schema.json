@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "comments",
+  "info": {
+    "singularName": "comment",
+    "pluralName": "comments",
+    "displayName": "Comment",
+    "description": "Commentaires des lecteurs sous les articles"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "authorName": { "type": "string", "required": true },
+    "authorEmail": { "type": "email" },
+    "body": { "type": "text", "required": true },
+    "article": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::article.article"
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::comment.comment",
+      "inversedBy": "replies"
+    },
+    "replies": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::comment.comment",
+      "mappedBy": "parent"
+    },
+    "likes": { "type": "integer", "default": 0 },
+    "dislikes": { "type": "integer", "default": 0 },
+    "isPinned": { "type": "boolean", "default": false },
+    "isActive": { "type": "boolean", "default": true }
+  }
+}

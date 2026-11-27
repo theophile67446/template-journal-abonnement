@@ -1,0 +1,282 @@
+{
+    "kind": "singleType",
+    "collectionName": "platform_settings",
+    "info": {
+        "singularName": "platform-setting",
+        "pluralName": "platform-settings",
+        "displayName": "Platform Setting"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "platformName": {
+            "type": "string",
+            "default": "Cameroon Tribune"
+        },
+        "subscriberEmailTemplates": {
+            "type": "json"
+        },
+        "contactEmail": {
+            "type": "string"
+        },
+        "phone": {
+            "type": "string"
+        },
+        "address": {
+            "type": "string"
+        },
+        "archiveBeforeDate": {
+            "type": "string"
+        },
+        "deviceLimit": {
+            "type": "integer",
+            "default": 3
+        },
+        "autoBlock": {
+            "type": "boolean",
+            "default": true
+        },
+        "twoFactorForAdmins": {
+            "type": "boolean",
+            "default": false
+        },
+        "watermarkPdf": {
+            "type": "boolean",
+            "default": false
+        },
+        "notifReminder30": {
+            "type": "boolean",
+            "default": false
+        },
+        "notifReminder7": {
+            "type": "boolean",
+            "default": false
+        },
+        "notifNewEdition": {
+            "type": "boolean",
+            "default": false
+        },
+        "notifPaymentConfirmation": {
+            "type": "boolean",
+            "default": false
+        },
+        "notifDeviceOverflow": {
+            "type": "boolean",
+            "default": false
+        },
+        "enableStructuredView": {
+            "type": "boolean",
+            "default": true
+        },
+        "enableAdvancedSearch": {
+            "type": "boolean",
+            "default": true
+        },
+        "openaiEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "openaiApiKey": {
+            "type": "string"
+        },
+        "googleVisionEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "googleVisionApiKey": {
+            "type": "string"
+        },
+        "xaiEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "xaiApiKey": {
+            "type": "string"
+        },
+        "editionOcrProvider": {
+            "type": "enumeration",
+            "enum": [
+                "none",
+                "google-vision",
+                "openai"
+            ],
+            "default": "none"
+        },
+        "editionAnalysisProvider": {
+            "type": "enumeration",
+            "enum": [
+                "none",
+                "openai",
+                "xai"
+            ],
+            "default": "none"
+        },
+        "editionAudioEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "editionAudioModel": {
+            "type": "string"
+        },
+        "editionAudioVoice": {
+            "type": "string"
+        },
+        "editionAiSearchEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "mailProvider": {
+            "type": "enumeration",
+            "enum": [
+                "gmail",
+                "mailersend",
+                "resend"
+            ],
+            "default": "gmail"
+        },
+        "gmailUser": {
+            "type": "string"
+        },
+        "gmailPassword": {
+            "type": "string"
+        },
+        "mailersendApiKey": {
+            "type": "string"
+        },
+        "mailersendSenderEmail": {
+            "type": "string"
+        },
+        "mailersendSenderName": {
+            "type": "string",
+            "default": "Cameroon Tribune"
+        },
+        "resendApiKey": {
+            "type": "string"
+        },
+        "resendSenderEmail": {
+            "type": "string"
+        },
+        "resendSenderName": {
+            "type": "string",
+            "default": "Cameroon Tribune"
+        },
+        "pushNotificationsEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "firebaseProjectId": {
+            "type": "string"
+        },
+        "firebaseClientEmail": {
+            "type": "string"
+        },
+        "firebasePrivateKey": {
+            "type": "text"
+        },
+        "firebaseWebApiKey": {
+            "type": "string"
+        },
+        "firebaseAuthDomain": {
+            "type": "string"
+        },
+        "firebaseAppId": {
+            "type": "string"
+        },
+        "firebaseMessagingSenderId": {
+            "type": "string"
+        },
+        "firebaseStorageBucket": {
+            "type": "string"
+        },
+        "firebaseVapidKey": {
+            "type": "string"
+        },
+        "paymentOrangeMoneyEnabled": {
+            "type": "boolean",
+            "default": true
+        },
+        "paymentMtnMomoEnabled": {
+            "type": "boolean",
+            "default": true
+        },
+        "paymentCreditCardEnabled": {
+            "type": "boolean",
+            "default": true
+        },
+        "paymentProvidersOm": {
+            "type": "json"
+        },
+        "paymentProvidersMomo": {
+            "type": "json"
+        },
+        "paymentProvidersCard": {
+            "type": "json"
+        },
+        "paymentProviderConfigs": {
+            "type": "json"
+        },
+        "subscriberRegistrationEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "subscriberSubscriptionEnabled": {
+            "type": "boolean",
+            "default": true
+        },
+        "subscriberCategories": {
+            "type": "json"
+        },
+        "renewalV2Enabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "paymentTransactionsEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "paymentWebhooksEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "softExpirationEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "whatsappRemindersEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "whatsappNotificationsEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "whatsappPhoneNumberId": {
+            "type": "string"
+        },
+        "whatsappAccessToken": {
+            "type": "text"
+        },
+        "whatsappApiBaseUrl": {
+            "type": "string",
+            "default": "https://graph.facebook.com/v20.0"
+        },
+        "whatsappTemplateNewEdition": {
+            "type": "string",
+            "default": "new_edition_highlight"
+        },
+        "whatsappTemplateLanguage": {
+            "type": "string",
+            "default": "fr"
+        },
+        "leadNotifyEmails": {
+            "type": "json"
+        },
+        "kioskDemoPageLimit": {
+            "type": "integer",
+            "default": 5,
+            "min": 1,
+            "max": 5
+        }
+    }
+}

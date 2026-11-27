@@ -1,0 +1,35 @@
+{
+    "kind": "collectionType",
+    "collectionName": "signup_otps",
+    "info": {
+        "singularName": "signup-otp",
+        "pluralName": "signup-otps",
+        "displayName": "Signup OTP",
+        "description": "Codes OTP pour la vérification d'email lors de l'inscription self-service"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "email": {
+            "type": "string",
+            "required": true
+        },
+        "otpHash": {
+            "type": "string",
+            "required": true
+        },
+        "otpExpiry": {
+            "type": "datetime",
+            "required": true
+        },
+        "attempts": {
+            "type": "integer",
+            "default": 0
+        },
+        "verified": {
+            "type": "boolean",
+            "default": false
+        }
+    }
+}

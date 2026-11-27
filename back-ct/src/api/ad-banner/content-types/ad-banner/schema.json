@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ad_banners",
+  "info": {
+    "singularName": "ad-banner",
+    "pluralName": "ad-banners",
+    "displayName": "Bannière publicitaire"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "image_url": { "type": "string" },
+    "link_url": { "type": "string", "required": true },
+    "alt_text": { "type": "string" },
+    "status": {
+      "type": "enumeration",
+      "enum": ["draft", "approved", "active", "archived"],
+      "default": "draft"
+    },
+    "advertiser": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::advertiser.advertiser",
+      "inversedBy": "banners"
+    }
+  }
+}

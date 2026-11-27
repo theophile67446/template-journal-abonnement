@@ -1,0 +1,363 @@
+/**
+ * ANIMATIONS DIFFÉRENCIÉES PAR RUBRIQUE
+ * Chaque rubrique a ses propres animations et micro-interactions
+ * pour renforcer son identité visuelle et son engagement
+ */
+
+/* ─── ANIMATIONS HERO ─── */
+
+@keyframes parallax {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slide-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoom-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-parallax {
+  animation: parallax 0.8s ease-out forwards;
+}
+
+.animate-slide-in-up {
+  animation: slide-in-up 0.6s ease-out forwards;
+}
+
+.animate-zoom-in {
+  animation: zoom-in 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
+}
+
+/* ─── CARD HOVER EFFECTS ─── */
+
+/* Lift effect - Politique, Culture, Société */
+@keyframes lift {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  100% {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Glow effect - Économie */
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(31, 169, 225, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(31, 169, 225, 0);
+  }
+}
+
+/* Scale effect - Sports */
+@keyframes scale-up {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+/* Slide effect - International */
+@keyframes slide-right {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(4px);
+  }
+}
+
+.hover-lift:hover {
+  animation: lift 0.3s ease-out forwards;
+}
+
+.hover-glow:hover {
+  animation: glow 0.6s ease-out;
+}
+
+.hover-scale:hover {
+  animation: scale-up 0.3s ease-out forwards;
+}
+
+.hover-slide:hover {
+  animation: slide-right 0.3s ease-out forwards;
+}
+
+/* ─── TRANSITION SPEEDS ─── */
+
+.transition-fast {
+  transition-duration: 150ms;
+}
+
+.transition-normal {
+  transition-duration: 300ms;
+}
+
+.transition-slow {
+  transition-duration: 500ms;
+}
+
+/* ─── RUBRIC-SPECIFIC ANIMATIONS ─── */
+
+/* Politique - Institutionnel */
+.rubric-politique .hero-title {
+  animation: slide-in-up 0.6s ease-out 0.1s backwards;
+}
+
+.rubric-politique .hero-subtitle {
+  animation: fade-in 0.8s ease-out 0.2s backwards;
+}
+
+/* Économie - Data-driven */
+.rubric-economie .hero-title {
+  animation: zoom-in 0.5s ease-out;
+}
+
+.rubric-economie .stat-card {
+  animation: slide-in-up 0.6s ease-out;
+}
+
+.rubric-economie .stat-card:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.rubric-economie .stat-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.rubric-economie .stat-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.rubric-economie .stat-card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* International - Immersive */
+.rubric-international .hero-title {
+  animation: parallax 0.8s ease-out;
+}
+
+.rubric-international .map-container {
+  animation: fade-in 0.8s ease-out 0.3s backwards;
+}
+
+/* Sports - Dynamic */
+.rubric-sports .hero-title {
+  animation: slide-in-up 0.4s ease-out;
+}
+
+.rubric-sports .score-card {
+  animation: slide-in-up 0.5s ease-out;
+}
+
+.rubric-sports .score-card:hover {
+  transform: scale(1.02);
+  transition: transform 0.2s ease-out;
+}
+
+/* Culture - Visual */
+.rubric-culture .hero-title {
+  animation: fade-in 0.8s ease-out;
+}
+
+.rubric-culture .gallery-item {
+  animation: fade-in 0.6s ease-out;
+}
+
+.rubric-culture .gallery-item:hover {
+  transform: scale(1.03);
+  transition: transform 0.5s ease-out;
+}
+
+/* Société - Immersive */
+.rubric-societe .hero-title {
+  animation: fade-in 0.8s ease-out;
+}
+
+/* Régions - Geographic */
+.rubric-regions .hero-title {
+  animation: parallax 0.8s ease-out;
+}
+
+.rubric-regions .region-card {
+  animation: slide-in-up 0.6s ease-out;
+}
+
+/* Présidentiel - Institutional */
+.rubric-presidentiel .hero-title {
+  animation: parallax 0.8s ease-out;
+}
+
+.rubric-presidentiel .timeline-item {
+  animation: slide-in-up 0.6s ease-out;
+}
+
+/* ─── ARTICLE CARD ANIMATIONS ─── */
+
+.article-card {
+  transition: all 0.3s ease-out;
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.article-card img {
+  transition: transform 0.5s ease-out;
+}
+
+.article-card:hover img {
+  transform: scale(1.05);
+}
+
+/* ─── BUTTON ANIMATIONS ─── */
+
+.btn-primary {
+  transition: all 0.3s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ─── LOADING ANIMATIONS ─── */
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ─── STAGGERED ANIMATIONS ─── */
+
+.stagger-item {
+  animation: slide-in-up 0.6s ease-out backwards;
+}
+
+.stagger-item:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.stagger-item:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.stagger-item:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.stagger-item:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.stagger-item:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.stagger-item:nth-child(6) {
+  animation-delay: 0.5s;
+}
+
+/* ─── SMOOTH SCROLLING ─── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── FOCUS ANIMATIONS ─── */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  animation: pulse 0.3s ease-out;
+}
+
+/* ─── RESPONSIVE ANIMATIONS ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── DARK MODE ANIMATIONS ─── */
+
+@media (prefers-color-scheme: dark) {
+  .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(31, 169, 225, 0.4);
+  }
+}

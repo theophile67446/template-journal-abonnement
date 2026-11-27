@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contact_messages",
+  "info": {
+    "singularName": "contact-message",
+    "pluralName": "contact-messages",
+    "displayName": "Message Contact"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name":       { "type": "string", "required": true },
+    "email":      { "type": "email", "required": true },
+    "phone":      { "type": "string" },
+    "subject":    { "type": "enumeration", "enum": ["information","abonnement","publicite","technique","redaction","autre"], "required": true },
+    "message":    { "type": "text", "required": true },
+    "consent":    { "type": "boolean", "required": true },
+    "status":     { "type": "enumeration", "enum": ["new","read","replied","archived"], "default": "new" },
+    "ipAddress":  { "type": "string" },
+    "userAgent":  { "type": "string" },
+    "repliedAt":  { "type": "datetime" },
+    "adminNote":  { "type": "text" }
+  }
+}

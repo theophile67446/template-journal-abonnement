@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "multimedia_items",
+  "info": {
+    "singularName": "multimedia-item",
+    "pluralName": "multimedia-items",
+    "displayName": "Multimedia Item"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "slug": { "type": "uid", "targetField": "title" },
+    "title": { "type": "string", "required": true },
+    "type": {
+      "type": "enumeration",
+      "enum": ["video", "podcast", "gallery", "infographic", "live"],
+      "default": "video"
+    },
+    "category": { "type": "string" },
+    "mediaUrl": { "type": "string" },
+    "thumbnail": { "type": "string" },
+    "thumbnailMedia": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "duration": { "type": "string" },
+    "description": { "type": "text" },
+    "publishedDate": { "type": "date" },
+    "views": { "type": "integer", "default": 0 },
+    "isFeatured": { "type": "boolean", "default": false },
+    "isPremium": { "type": "boolean", "default": false },
+    "isActive": { "type": "boolean", "default": true },
+    "sourceLabel": { "type": "string" },
+    "tags": { "type": "json" },
+    "galleryImages": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images"]
+    }
+  }
+}

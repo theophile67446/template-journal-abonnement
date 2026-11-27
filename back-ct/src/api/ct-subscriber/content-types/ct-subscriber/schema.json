@@ -1,0 +1,87 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ct_subscribers",
+  "info": {
+    "singularName": "ct-subscriber",
+    "pluralName": "ct-subscribers",
+    "displayName": "CT Subscriber",
+    "description": "Abonnés front-ct (lecteurs Cameroon Tribune)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true,
+      "unique": true,
+      "minLength": 6,
+      "maxLength": 254
+    },
+    "phone": {
+      "type": "string"
+    },
+    "password": {
+      "type": "string",
+      "private": true
+    },
+    "defaultPassword": {
+      "type": "string",
+      "private": true
+    },
+    "accountStatus": {
+      "type": "enumeration",
+      "enum": ["actif", "inactif", "suspendu"],
+      "default": "actif"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "mustChangePassword": {
+      "type": "boolean",
+      "default": false
+    },
+    "subscription": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::ct-subscription.ct-subscription",
+      "mappedBy": "subscriber"
+    },
+    "registeredAt": {
+      "type": "datetime"
+    },
+    "lastAccess": {
+      "type": "string"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    },
+    "resetToken": {
+      "type": "string",
+      "private": true
+    },
+    "resetTokenExpiry": {
+      "type": "datetime"
+    },
+    "failedLoginAttempts": {
+      "type": "integer",
+      "default": 0
+    },
+    "lockedUntil": {
+      "type": "datetime"
+    },
+    "migratedFromAbonnement": {
+      "type": "boolean",
+      "default": false
+    },
+    "abonnementId": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,1334 @@
+{
+  "nav": {
+    "subscribe": "S'ABONNER",
+    "account": "ESPACE ABONNÉ",
+    "login": "Connexion",
+    "logout": "Déconnexion",
+    "search": "Recherche",
+    "home": "Accueil",
+    "more": "PLUS",
+    "government": "GOUVERNEMENT",
+    "personalities": "Personnalités",
+    "factCheck": "CT VÉRIFIE",
+    "kiosque": "KIOSQUE",
+    "multimedia": "MULTIMÉDIA"
+  },
+  "rubrics": {
+    "politique": "POLITIQUE",
+    "economie": "ÉCONOMIE",
+    "societe": "SOCIÉTÉ",
+    "sports": "SPORTS",
+    "culture": "CULTURE",
+    "regions": "RÉGIONS",
+    "international": "INTERNATIONAL",
+    "presidentiel": "PRÉSIDENTIEL",
+    "grandsEvenements": "Grands Événements"
+  },
+  "hero": {
+    "featured": "À la une",
+    "premium": "PREMIUM",
+    "sponsored": "SPONSORISÉ",
+    "breaking": "FLASH"
+  },
+  "sections": {
+    "enContinu": "En continu",
+    "aLaUne": "Articles à la une",
+    "selectionEditoriale": "Sélection éditoriale",
+    "politique": "Politique & Présidentiel",
+    "seeAll": "Voir tout",
+    "seeMore": "Voir plus",
+    "readMore": "Lire la suite",
+    "loadMore": "Charger plus",
+    "aLaUneDesc": "La sélection éditoriale de Cameroon Tribune. Retrouvez les articles mis en avant par la rédaction : enquêtes, analyses, exclusivités et grands reportages."
+  },
+  "article": {
+    "by": "Par",
+    "readTime": "{n} min de lecture",
+    "views": "{n} vues",
+    "publishedOn": "Publié le",
+    "updatedOn": "Mis à jour le",
+    "share": "Partager",
+    "copyLink": "Copier le lien",
+    "relatedArticles": "Articles similaires",
+    "comments": "Commentaires",
+    "addComment": "Ajouter un commentaire",
+    "premiumTitle": "Contenu Premium",
+    "premiumSubtitle": "Abonnez-vous pour accéder à cet article en intégralité.",
+    "subscribeBtn": "Voir les offres d'abonnement",
+    "frenchOnly": "Cet article est disponible en français uniquement."
+  },
+  "search": {
+    "placeholder": "Rechercher un article...",
+    "results": "{count} résultat(s) pour \"{query}\"",
+    "noResults": {
+      "title": "Aucun résultat trouvé",
+      "subtitle": "Nous n'avons trouvé aucun résultat pour '{query}'.",
+      "withFilters": "Essayez de modifier vos filtres."
+    },
+    "button": "Rechercher",
+    "resetFilters": "Réinitialiser",
+    "newSearch": "Nouvelle recherche",
+    "hero": {
+      "title": "Recherche Avancée",
+      "subtitle": "Explorez nos archives, articles, éditions et bien plus."
+    },
+    "filters": {
+      "title": "Filtres",
+      "rubrique": "Pertinence",
+      "period": "Période",
+      "contentType": "Type de contenu",
+      "author": "Auteur",
+      "from": "Du",
+      "to": "Au"
+    },
+    "initial": {
+      "title": "Que recherchez-vous ?",
+      "subtitle": "Saisissez vos mots-clés ci-dessus ou découvrez les sujets tendance de l'actualité."
+    },
+    "trending": "Tendances",
+    "suggestions": "Suggestions",
+    "popularSearches": "Recherches populaires",
+    "sections": {
+      "personalities": "Personnalités ({count})",
+      "jobs": "Offres d'emploi ({count})",
+      "viewAllJobs": "Voir toutes les offres",
+      "editions": "Éditions Kiosque ({count})"
+    }
+  },
+  "kiosque": {
+    "title": "Kiosque numérique",
+    "subtitle": "Éditions PDF du Cameroon Tribune",
+    "today": "Une du jour",
+    "preview": "Aperçu",
+    "read": "Lire",
+    "buy": "Achat unitaire",
+    "subscribe": "S'abonner",
+    "price": "{price} FCFA",
+    "edition": "Édition du {date}",
+    "filters": {
+      "all": "Toutes",
+      "ct": "Cameroon Tribune",
+      "nyanga": "Nyanga",
+      "weekend": "CT Weekend"
+    },
+    "archives": "Archives du kiosque",
+    "noEditions": "Aucune édition disponible",
+    "hero": {
+      "badge": "AUJOURD'HUI",
+      "desc": "L'édition numérique haute définition — disponible chaque matin dès 6h, sur tous vos appareils.",
+      "stats": {
+        "edition": "Édition",
+        "date": "Parution",
+        "pages": "Pages",
+        "publication": "Publication"
+      },
+      "secureAccess": "Accès sécurisé",
+      "archivesSince": "Archives depuis 1974"
+    },
+    "card": {
+      "new": "NOUVEAU",
+      "readAction": "Lire"
+    },
+    "list": {
+      "availableEditions": "{count} édition(s) disponible(s)",
+      "subscribeAction": "S'ABONNER",
+      "searchPlaceholder": "N° ou date...",
+      "filtersBtn": "Filtres",
+      "filterYear": "Année de parution",
+      "filterType": "Type d'édition",
+      "types": {
+        "daily": "Quotidien",
+        "special": "Hors-série",
+        "dossier": "Dossier spécial",
+        "legal": "Annonces Légales"
+      },
+      "applyFilters": "APPLIQUER",
+      "closeFilters": "Fermer",
+      "moreArchives": "VOIR PLUS D'ARCHIVES"
+    },
+    "benefits": {
+      "title": "Pourquoi le kiosque numérique ?",
+      "subtitle": "L'expérience du journal papier, partout et à tout moment",
+      "items": {
+        "immediate": {
+          "title": "Accès immédiat",
+          "desc": "Lisez l'édition du jour dès 6h du matin, avant l'arrivée des kiosques physiques."
+        },
+        "archives": {
+          "title": "Archives depuis 1974",
+          "desc": "Accédez à plus de 50 ans d'archives et retrouvez tous les grands moments de l'histoire du Cameroun."
+        },
+        "multi": {
+          "title": "Multi-appareils",
+          "desc": "Lisez sur tablette, smartphone ou ordinateur. Votre abonnement vous suit partout."
+        }
+      }
+    },
+    "cta": {
+      "title": "Abonnement Corporatif & Institutions",
+      "desc": "Offrez à vos collaborateurs un accès illimité à l'archive nationale. Solutions sur-mesure pour ministères, entreprises et bibliothèques.",
+      "viewOffers": "VOIR LES OFFRES",
+      "requestQuote": "DEMANDER UN DEVIS"
+    }
+  },
+  "kiosqueArchives": {
+    "nav": {
+      "kiosque": "Kiosque (abonnement)",
+      "archives": "Archives Numériques"
+    },
+    "hero": {
+      "badge": "Bibliothèque Nationale Digitale",
+      "titlePart1": "52 ANS",
+      "titlePart2": "D'HISTOIRE",
+      "subtitle": "\"Explorez le passé pour comprendre le présent. Plus de 15 000 numéros archivés et numérisés en haute définition.\"",
+      "stats": {
+        "editions": "Éditions",
+        "storage": "Stockage"
+      }
+    },
+    "search": {
+      "placeholder": "Chercher un numéro, un événement historique, une date...",
+      "advancedFilters": "Filtres Avancés"
+    },
+    "sidebar": {
+      "frequentSearches": "Recherches fréquentes",
+      "tags": [
+        "Élection présidentielle 1992",
+        "CAN 2000 - Finale Nigéria",
+        "Visite Jean-Paul II 1985",
+        "Création du Pipeline TCHAD-CAM"
+      ]
+    },
+    "results": {
+      "title": "Résultats de {month}",
+      "count": "({count} numéros)",
+      "pdfAvailable": "PDF DISPONIBLE",
+      "earlyAccess": "EARLY ACCESS",
+      "hdPremium": "HD PREMIUM",
+      "premium": "PREMIUM",
+      "pages": "{count} Pages",
+      "empty": {
+        "title": "Aucun résultat trouvé",
+        "desc": "Nous n'avons trouvé aucune édition correspondant à votre recherche pour {month}.",
+        "reset": "RÉINITIALISER TOUT"
+      }
+    },
+    "collections": {
+      "title": "Collections Thématiques",
+      "subtitle": "\"Les moments qui ont marqué le Cameroun, regroupés par nos experts documentalistes.\"",
+      "items": {
+        "sport": {
+          "title": "Sport & Légendes",
+          "desc": "Toutes les victoires des Lions Indomptables (1984-2022).",
+          "count": "{count} Éditions"
+        },
+        "discours": {
+          "title": "Grands Discours",
+          "desc": "Les messages à la nation qui ont changé le cours de l'histoire.",
+          "count": "{count} Éditions"
+        },
+        "reconstruction": {
+          "title": "Reconstruction",
+          "desc": "Le suivi des grands projets d'infrastructure du pays.",
+          "count": "{count} Éditions"
+        }
+      }
+    }
+  },
+  "archiveDetail": {
+    "types": {
+      "PHOTO": "Photo",
+      "DOCUMENT": "Document",
+      "DOSSIER": "Dossier",
+      "VIDEO": "Vidéo",
+      "UNE": "Une"
+    },
+    "notFound": {
+      "title": "Collection introuvable",
+      "desc": "Cette collection n'existe pas ou n'est pas encore publiée.",
+      "back": "Retour aux archives"
+    },
+    "header": {
+      "breadcrumb": "Archives & Mémoire"
+    },
+    "content": {
+      "title": "Documents de la collection",
+      "empty": "Aucun document dans cette collection pour le moment."
+    }
+  },
+  "kiosqueReader": {
+    "download": "Télécharger",
+    "loadingPage": "Chargement Page {page}...",
+    "restricted": {
+      "title": "Accès restreint",
+      "desc": "L'accès à l'intégralité du journal est réservé aux abonnés Premium. Vous avez lu les 2 premières pages gratuites.",
+      "subscribe": "S'ABONNER MAINTENANT",
+      "buy": "Acheter ce numéro ({price} FCFA)"
+    },
+    "controls": {
+      "page": "Page"
+    },
+    "footer": {
+      "copyright": "Copyright (c) 2026 SOPECAM",
+      "secure": "Lecteur certifié sécurisé",
+      "unlimited": "ACCÈS ILLIMITÉ ACTIVÉ",
+      "preview": "MODE APERÇU (PROTÉGÉ)"
+    }
+  },
+  "newsletter": {
+    "hero": {
+      "title": "L'actualité camerounaise, livrée chaque matin.",
+      "badge": "Newsletter Officielle",
+      "subscribers": "{n}+ Abonnés actifs",
+      "sendTime": "Heure d'envoi",
+      "delivery": "Taux de livraison"
+    },
+    "form": {
+      "title": "Choisissez vos thématiques",
+      "subtitle": "Sélectionnez au moins une thématique. Vous pouvez modifier vos préférences à tout moment.",
+      "emailPlaceholder": "votre@email.cm",
+      "subscribeBtn": "S'inscrire gratuitement",
+      "subscribeAnotherBtn": "Inscrire une autre adresse",
+      "backHome": "Retour à l'accueil",
+      "freeLabel": "Inscription gratuite",
+      "legal": "En vous inscrivant, vous acceptez de recevoir la newsletter de Cameroon Tribune. Désabonnement possible à tout moment.",
+      "successTitle": "Inscription enregistrée !",
+      "successText": "Un email de confirmation a été envoyé à {email}.",
+      "spamNote": "Si vous ne recevez pas l'email sous 5 minutes, vérifiez votre dossier spam."
+    },
+    "benefits": {
+      "title": "Pourquoi s'abonner ?",
+      "subtitle": "Un service éditorial de qualité, gratuit et sans engagement.",
+      "morning": {
+        "title": "Livraison chaque matin",
+        "text": "Recevez votre sélection d'actualités avant 7h pour démarrer la journée informé."
+      },
+      "topics": {
+        "title": "Thématiques à la carte",
+        "text": "Choisissez uniquement les rubriques qui vous intéressent."
+      },
+      "gdpr": {
+        "title": "Double opt-in & RGPD",
+        "text": "Votre inscription est sécurisée. Désabonnement immédiat en un clic."
+      },
+      "editorial": {
+        "title": "Sélection éditoriale",
+        "text": "Nos journalistes trient les informations les plus importantes pour vous."
+      }
+    },
+    "preview": {
+      "title": "Aperçu d'une édition type",
+      "subtitle": "Voici ce que vous recevrez chaque matin dans votre boîte mail.",
+      "header": "Cameroon Tribune — Matinale",
+      "section": "Sélection éditoriale du jour",
+      "unsubscribe": "Se désabonner"
+    },
+    "unsubscribe": {
+      "title": "Se désabonner",
+      "text": "Vous pouvez vous désabonner à tout moment depuis le lien présent dans chaque email, ou en entrant votre adresse ci-dessous.",
+      "placeholder": "Votre adresse email inscrite",
+      "btn": "SE DÉSABONNER",
+      "successText": "Votre désabonnement a été pris en compte. Vous ne recevrez plus d'emails de notre part.",
+      "errorText": "Une erreur est survenue. Veuillez réessayer ou contacter notre support."
+    },
+    "subscribe": "Voir",
+    "emailPlaceholder": "Votre adresse email",
+    "info": "Consultez la page newsletter pour voir le format et les parcours d'inscription."
+  },
+  "contact": {
+    "hero": {
+      "badge": "Contactez-nous",
+      "title": "Nous sommes à votre écoute",
+      "subtitle": "La Société de Presse et d'Éditions du Cameroun (SOPECAM), éditeur de Cameroon Tribune depuis 1974."
+    },
+    "form": {
+      "title": "Formulaire de contact",
+      "fields": {
+        "firstName": "Prénom",
+        "lastName": "Nom",
+        "email": "Email",
+        "phone": "Téléphone (optionnel)",
+        "subject": "Sujet",
+        "message": "Votre message",
+        "consent": "J'accepte que mes données soient utilisées pour traiter ma demande."
+      },
+      "subjects": {
+        "information": "Information générale",
+        "abonnement": "Abonnement",
+        "publicite": "Publicité",
+        "technique": "Support technique",
+        "redaction": "Rédaction",
+        "autre": "Autre"
+      },
+      "sendBtn": "Envoyer le message",
+      "sending": "Envoi en cours...",
+      "successTitle": "Message envoyé !",
+      "successText": "Nous avons bien reçu votre message et vous répondrons dans les plus brefs délais.",
+      "errorText": "Une erreur est survenue. Veuillez réessayer."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "categories": {
+        "general": "Général",
+        "abonnement": "Abonnement",
+        "numerique": "Numérique",
+        "publicite": "Publicité",
+        "technique": "Technique"
+      }
+    }
+  },
+  "archives": {
+    "title": "Archives & Mémoire",
+    "subtitle": "Plongez dans l'histoire du Cameroun à travers les archives de Cameroon Tribune.",
+    "search": "Rechercher dans les archives...",
+    "searchResults": "{n} résultat(s) pour \"{q}\"",
+    "collections": "Collections thématiques",
+    "memory": "Reliques & Curiosités",
+    "viewCollection": "Consulter la collection",
+    "noCollections": "Aucune collection disponible",
+    "documents": "Documents de la collection",
+    "noDocuments": "Aucun document dans cette collection pour le moment.",
+    "backToArchives": "Retour aux archives",
+    "notFound": "Collection introuvable",
+    "notFoundText": "Cette collection n'existe pas ou n'est pas encore publiée.",
+    "categories": {
+      "histoire": "Histoire",
+      "sports": "Sports",
+      "politique": "Politique",
+      "culture": "Culture",
+      "societe": "Société",
+      "international": "International"
+    }
+  },
+  "multimedia": {
+    "title": "L'info en mouvement",
+    "subtitle": "Vidéos, reportages, galeries et infographies de la rédaction Cameroon Tribune.",
+    "filters": {
+      "all": "Tous",
+      "video": "Vidéos",
+      "podcast": "Podcasts",
+      "gallery": "Galeries",
+      "infographic": "Infographies",
+      "live": "Lives"
+    },
+    "types": {
+      "video": "Vidéo",
+      "podcast": "Podcast",
+      "gallery": "Galerie",
+      "infographic": "Infographie",
+      "live": "Live"
+    },
+    "featured": "À la une",
+    "noContent": "Aucun contenu dans cette catégorie",
+    "viewAll": "Voir tout",
+    "relatedContent": "Contenus similaires",
+    "share": "Partager",
+    "externalSource": "Ce contenu s'ouvre dans une source externe.",
+    "openMedia": "Ouvrir le média",
+    "playerUnavailable": "Lecteur non disponible pour ce contenu.",
+    "premiumContent": "Contenu Premium",
+    "premiumSubtitle": "Abonnez-vous pour accéder à ce contenu exclusif.",
+    "contents": "contenu(s)"
+  },
+  "jobs": {
+    "title": "Offres d'emploi",
+    "subtitle": "Trouvez votre prochaine opportunité de carrière",
+    "hero": {
+      "title": "Boostez votre carrière\navec Cameroon Tribune",
+      "subtitle": "Découvrez les meilleures opportunités professionnelles dans les secteurs public et privé au Cameroun."
+    },
+    "searchPlaceholder": "Poste, entreprise, secteur...",
+    "search": "Rechercher",
+    "trends": "Tendances :",
+    "recruiters": {
+      "title": "Recruteurs ?",
+      "subtitle": "Diffusez vos offres sur notre portail."
+    },
+    "stats": {
+      "active": "Offres actives",
+      "featured": "En vedette"
+    },
+    "recruiterSpace": "Espace Recruteur",
+    "trust": "+ 500 entreprises nous font confiance",
+    "filters": {
+      "title": "Affiner",
+      "clearAll": "Tout effacer",
+      "contractType": "Type de contrat",
+      "region": "Région",
+      "experience": "Expérience",
+      "allRegions": "Toutes les régions",
+      "allLevels": "Tous niveaux",
+      "all": "Toutes",
+      "sector": "Secteur",
+      "type": "Type",
+      "location": "Lieu"
+    },
+    "results": "{count} offre disponible",
+    "total": "Sur {count} au total",
+    "tabs": {
+      "all": "Toutes",
+      "fulltime": "CDI / CDD",
+      "intern": "Stages"
+    },
+    "remote": "Télétravail",
+    "remotePossible": "Télétravail possible",
+    "viewOffer": "Voir l'offre",
+    "deadline": "Limite : {date}",
+    "loadMore": "Voir plus d'offres ({count} restantes)",
+    "types": {
+      "CDI": "CDI",
+      "CDD": "CDD",
+      "Stage": "Stage",
+      "Consultant": "Consultant",
+      "Freelance": "Freelance"
+    },
+    "apply": "Postuler",
+    "noJobs": "Aucune offre disponible pour le moment.",
+    "viewAll": "Voir toutes les offres",
+    "company": "Entreprise",
+    "location": "Localisation",
+    "publishedOn": "Publié le",
+    "contact": "Contact",
+    "detail": {
+      "loading": "Chargement de l'offre…",
+      "notFound": "Offre introuvable",
+      "notFoundText": "Cette offre n'existe pas ou a été retirée.",
+      "backToList": "Retour aux offres",
+      "company": "Entreprise",
+      "location": "Lieu",
+      "published": "Publié",
+      "saved": "ENREGISTRÉE",
+      "save": "SAUVEGARDER",
+      "tabDetails": "Détails du poste",
+      "tabCompany": "À propos de l'entreprise",
+      "descriptionTitle": "Description du poste",
+      "missions": "Missions et responsabilités",
+      "profile": "Profil recherché",
+      "benefits": "Avantages offerts",
+      "howToApply": "Comment postuler ?",
+      "applyInstructions": "Envoyez votre CV et lettre de motivation en précisant la référence {ref}.",
+      "applyByEmail": "POSTULER PAR EMAIL",
+      "seeFullOffer": "Consultez l'offre complète pour les modalités de candidature.",
+      "noCompanyDesc": "La description détaillée de l'entreprise n'est pas encore disponible.",
+      "visitWebsite": "Visiter le site web",
+      "noWebsite": "Site web non renseigné",
+      "similar": "Offres similaires",
+      "summary": "Récapitulatif",
+      "deadlineLbl": "Date limite",
+      "salary": "Salaire",
+      "undisclosed": "Non communiqué",
+      "sector": "Secteur",
+      "website": "Site web",
+      "learnMore": "En savoir plus",
+      "reference": "Référence de l'offre",
+      "warningTitle": "Avertissement",
+      "warningText": "Cameroon Tribune et la SOPECAM ne demandent jamais de paiement pour le dépôt d'une candidature. Ne versez jamais d'argent à un prétendu intermédiaire."
+    }
+  },
+  "tenders": {
+    "title": "Appels d'offres",
+    "hero": {
+      "title": "Appels d'offres & marchés publics",
+      "subtitle": "Avis officiels des marchés publics de l'État camerounais et des grandes institutions."
+    },
+    "searchPlaceholder": "Rechercher par titre, ministère ou référence...",
+    "filters": {
+      "title": "Filtres",
+      "sector": "Secteur",
+      "reset": "Réinitialiser les filtres"
+    },
+    "noSectors": "Aucun secteur disponible",
+    "legalNotices": {
+      "title": "Annonces légales",
+      "subtitle": "Publiez vos actes juridiques dans le journal officiel de Cameroon Tribune.",
+      "cta": "Service annonces légales"
+    },
+    "tabs": {
+      "all": "Tous",
+      "open": "Ouverts",
+      "eval": "En évaluation"
+    },
+    "loading": "Chargement des appels d'offres…",
+    "publishedOn": "Publié le {date}",
+    "deadline": "Date limite",
+    "pdfAvailable": "Dossier PDF disponible",
+    "viewDetails": "Voir les détails",
+    "noResults": "Aucun résultat ne correspond à votre recherche.",
+    "loadMore": "Voir plus ({count} restants)",
+    "notFound": "Appel d'offres introuvable",
+    "notFoundText": "Cet avis n'existe pas ou a été retiré.",
+    "backToList": "Retour aux appels d'offres",
+    "detail": {
+      "authority": "Autorité contractante",
+      "amount": "Montant estimatif",
+      "amountUndisclosed": "Non communiqué",
+      "publication": "Publication",
+      "description": "Description du marché",
+      "similar": "Marchés similaires",
+      "dossierTitle": "Dossier & contact",
+      "downloadPdf": "Télécharger le dossier (PDF)",
+      "noPdf": "Dossier PDF non disponible en ligne.",
+      "externalLink": "Lien externe du dossier",
+      "contactAuthority": "Contacter l'autorité",
+      "disclaimer": "Les avis publiés sur Cameroon Tribune sont diffusés à titre informatif. Vérifiez toujours les conditions officielles sur le site de l'autorité contractante."
+    },
+    "subtitle": "Marchés publics et appels à candidature",
+    "reference": "Référence",
+    "issuer": "Émetteur",
+    "estimatedAmount": "Montant estimé",
+    "sector": "Secteur",
+    "status": {
+      "open": "Ouvert",
+      "closed": "Clôturé"
+    },
+    "noTenders": "Aucun appel d'offres disponible.",
+    "downloadDocs": "Télécharger le dossier",
+    "contact": "Contact"
+  },
+  "enContinu": {
+    "title": "En continu",
+    "subtitle": "Actualité camerounaise et internationale en temps réel. Classement du plus récent au plus ancien.",
+    "updatedAt": "Mis à jour à {time}",
+    "autoRefresh": "Actualisation auto",
+    "loadMore": "Charger {count} articles de plus",
+    "loading": "Chargement…",
+    "allLoaded": "— Tous les articles ont été chargés —",
+    "displayed": "{shown} / {total} articles affichés",
+    "articleCount": "{count} article",
+    "noArticles": "Aucun article disponible pour le moment.",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue.",
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "yes": "Oui",
+    "no": "Non",
+    "or": "ou",
+    "and": "et",
+    "notFound": "Page introuvable",
+    "notFoundText": "La page que vous recherchez n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil",
+    "searchOnSite": "Rechercher sur le site",
+    "premium": "Premium",
+    "free": "Gratuit",
+    "new": "Nouveau",
+    "featured": "À la une",
+    "pinned": "Épinglé",
+    "flash": "FLASH",
+    "sponsored": "Sponsorisé",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié !",
+    "readMinutes": "{n} min",
+    "views": "{n} vues",
+    "likes": "{n} j'aime",
+    "comments": "{n} commentaire(s)",
+    "frenchOnly": "Cette page est disponible en français uniquement."
+  },
+  "footer": {
+    "tagline": "Le quotidien national du Cameroun depuis 1974",
+    "premiumDesc": "Accédez à l'information sans limite.",
+    "accountDesc": "Kiosque, facturation et gestion de compte.",
+    "adDesc": "Communiquez avec nos millions de lecteurs.",
+    "jobsDesc": "Rejoignez de grandes entreprises.",
+    "copyright": "Copyright (c) {year} SOPECAM",
+    "sopecamDesc": "Une mission d'information publique exigeante pour les citoyens et les professionnels.",
+    "sections": {
+      "editorial": "Actualités",
+      "institutions": "Institutions & État",
+      "sopecam": "Sites du Groupe",
+      "services": "Services Digitaux",
+      "business": "Business & Annonces",
+      "legal": "Infos & Légal"
+    },
+    "links": {
+      "subscribe": "S'abonner",
+      "kiosque": "Kiosque numérique",
+      "pdfArchive": "Archive des PDF (depuis 1974)",
+      "newsletter": "Newsletter",
+      "mobileApps": "Applications mobiles",
+      "advertise": "Publicité",
+      "legalNotices": "Annonces légales",
+      "recruiter": "Espace recruteur",
+      "jobs": "Offres d'emploi",
+      "about": "À propos",
+      "contact": "Contact",
+      "cgu": "Mentions légales",
+      "archives": "Archives"
+    }
+  },
+  "auth": {
+    "loginTitle": "Connexion à votre compte",
+    "email": "Adresse email",
+    "password": "Mot de passe",
+    "rememberMe": "Se souvenir de moi",
+    "loginBtn": "Se connecter",
+    "forgotPassword": "Mot de passe oublié ?",
+    "noAccount": "Pas encore de compte ?",
+    "createAccount": "Créer un compte",
+    "loginError": "Email ou mot de passe incorrect.",
+    "logoutSuccess": "Vous êtes déconnecté."
+  },
+  "edition": {
+    "title": "Édition du jour",
+    "digital": "Édition Numérique",
+    "readEdition": "Lire l'édition",
+    "kiosque": "Kiosque & abonnements",
+    "price": "{price} FCFA",
+    "perNumber": "FCFA / Numéro",
+    "secureReading": "Lecture cloud sécurisée",
+    "loading": "Chargement depuis le kiosque numérique...",
+    "viewCover": "Voir la une"
+  },
+  "government": {
+    "title": "Gouvernement du Cameroun",
+    "subtitle": "Suivez en temps réel l'organisation de l'exécutif camerounais. Une immersion dans les arcanes de la République à travers ses personnalités, ses fonctions et son histoire évolutive.",
+    "stats": {
+      "functions": "Fonctions suivies",
+      "events": "Événements structurants",
+      "personalities": "Personnalités reliées",
+      "updated": "Date de mise à jour"
+    },
+    "members": "membres",
+    "mandate": "Mandat",
+    "function": "Fonction",
+    "since": "Depuis",
+    "biography": "Biographie",
+    "articles": "{n} articles"
+  },
+  "personalities": {
+    "title": "Personnalités",
+    "subtitle": "Les personnalités dans l'actualité",
+    "notFound": "Personnalité introuvable",
+    "notFoundText": "Le profil demandé n'existe pas ou n'est pas encore disponible.",
+    "backToList": "Retour aux personnalités",
+    "tabs": {
+      "bio": "Biographie",
+      "timeline": "Parcours",
+      "articles": "Articles",
+      "documents": "Documents",
+      "network": "Réseau"
+    },
+    "stats": {
+      "articles": "articles",
+      "views": "consultations"
+    },
+    "currentActivity": "En ce moment",
+    "bornOn": "Né le {date}",
+    "bio": {
+      "collapse": "Réduire",
+      "readMore": "Lire la biographie complète",
+      "keyInfo": "Informations clés",
+      "currentRole": "Fonction actuelle",
+      "institution": "Institution",
+      "birthDate": "Date de naissance",
+      "birthPlace": "Lieu de naissance",
+      "govHistory": "Historique des fonctions",
+      "govHistoryDesc": "Lecture chronologique des mandats et des changements de poste documentés.",
+      "viewPost": "Voir ce poste"
+    },
+    "timeline": {
+      "title": "Parcours et événements clés",
+      "collapse": "Voir moins",
+      "showAll": "Voir tout le parcours ({count} événements)"
+    },
+    "articles": {
+      "title": "Articles associés",
+      "empty": "Les articles reliés à ce profil seront ajoutés à mesure qu'ils sont indexés sur le site."
+    },
+    "categories": {
+      "politique": "Politique",
+      "economie": "Économie",
+      "sports": "Sports",
+      "culture": "Culture",
+      "international": "International"
+    },
+    "viewProfile": "Voir le profil",
+    "noPersonalities": "Aucune personnalité disponible."
+  },
+  "home": {
+    "editorial": {
+      "title": "Éditorial",
+      "quote": "« Le Cameroun à l'heure des grandes décisions : entre ambition continentale et défis internes »",
+      "author": "La Rédaction",
+      "role": "Éditorialiste"
+    },
+    "regions": {
+      "allRegions": "Toutes les régions",
+      "cards": {
+        "centre": {
+          "region": "Centre",
+          "title": "Yaoundé : Modernisation du réseau routier urbain"
+        },
+        "littoral": {
+          "region": "Littoral",
+          "title": "Douala : Le port autonome bat un record de trafic"
+        },
+        "ouest": {
+          "region": "Ouest",
+          "title": "Bafoussam : Festival des arts et traditions"
+        },
+        "nord": {
+          "region": "Nord",
+          "title": "Garoua : Programme de reboisement lancé"
+        },
+        "sudOuest": {
+          "region": "Sud-Ouest",
+          "title": "Buéa : Reprise des activités économiques"
+        }
+      }
+    },
+    "kiosque": {
+      "todayTag": "Édition du jour (depuis back-abonnement)",
+      "lastAvailable": "Dernière édition disponible",
+      "readEpaper": "Lire le e-Paper (abonnement)",
+      "archives": "Archives (abonnement)",
+      "numberAndDate": "N° {num} — {date}"
+    },
+    "premium": {
+      "tag": "Offre premium",
+      "title": "Déchiffrez, Débattez, Décidez",
+      "desc": "Accédez à l'information complète sans limites. Articles premium, édition numérique, archives depuis 1974, sans publicité.",
+      "price": "FCFA / 6 mois",
+      "cta": "S'abonner maintenant"
+    },
+    "personalities": {
+      "alsoInNews": "Également dans l'actualité",
+      "viewProfile": "Voir le profil"
+    }
+  },
+  "factCheck": {
+    "hero": {
+      "service": "CT VÉRIFIE — SERVICE DE VÉRIFICATION",
+      "titlePart1": "Démêlez le ",
+      "titleVrai": "Vrai",
+      "titlePart2": " du ",
+      "titleFaux": "Faux",
+      "titlePart3": ".",
+      "subtitle": "Chaque jour, notre rédaction passe au crible les rumeurs circulant dans l'espace public pour vous apporter une information fiable, sourcée et vérifiée.",
+      "stat1": "Vérifications publiées",
+      "stat2": "Fake news isolées",
+      "stat3": "Confirmés vrais",
+      "searchPlaceholder": "Une rumeur WhatsApp ? Un sujet viral ? Cherchez ici…"
+    },
+    "verdict": {
+      "vrai": "Vrai",
+      "faux": "Faux",
+      "trompeur": "Trompeur",
+      "incomplet": "Incomplet",
+      "impossible": "Impossible à vérifier",
+      "impossibleShort": "Non vérifiable"
+    },
+    "filter": {
+      "title": "Filtrer",
+      "all": "Tous les dossiers",
+      "vrai": "Vérifié — Vrai",
+      "faux": "Vérifié — Faux",
+      "trompeur": "Trompeur",
+      "incomplet": "Incomplet",
+      "impossible": "Non vérifiable"
+    },
+    "sidebar": {
+      "reportTitle": "Signaler une rumeur",
+      "reportDesc": "Vous avez repéré une information douteuse sur WhatsApp ou Facebook ? Soumettez-la à nos journalistes.",
+      "reportBtn": "SOUMETTRE UN SUJET",
+      "ruleTitle": "Règle éditoriale",
+      "ruleDesc": "Chaque fact-check s'appuie sur au minimum 2 sources indépendantes et vérifiables."
+    },
+    "feed": {
+      "countText": "{count} vérification(s)",
+      "clearAll": "Tout effacer",
+      "readFull": "LIRE L'ENQUÊTE",
+      "sources": "{count} source(s)",
+      "noResultsTitle": "Aucun résultat",
+      "noResultsText": "Aucune vérification ne correspond à votre recherche. Soumettez-nous ce sujet pour une future enquête."
+    },
+    "overlay": {
+      "analysis": "ANALYSE DE LA RÉDACTION",
+      "sourcesTitle": "Sources consultées ({count})",
+      "recapTitle": "Récapitulatif",
+      "verdictLabel": "Verdict",
+      "publishedLabel": "Publié le",
+      "categoryLabel": "Catégorie",
+      "sourcesLabel": "Sources",
+      "officialSources": "{count} officielle(s)",
+      "fightFakeNews": "Luttez contre la désinformation",
+      "shareVerdict": "DIFFUSER CE VERDICT"
+    },
+    "reportModal": {
+      "title": "Signalement",
+      "subtitle": "Soumettez une rumeur à notre rédaction.",
+      "successTitle": "Signalement reçu !",
+      "successText": "Merci de votre contribution. Nos journalistes vont analyser votre soumission dans les plus brefs délais.",
+      "subjectLabel": "Sujet de la rumeur *",
+      "subjectPlaceholder": "Ex : Prime de Noël suspendue…",
+      "detailsLabel": "Détails ou lien *",
+      "detailsPlaceholder": "Où avez-vous vu cela ? Donnez plus de contexte.",
+      "anonymousNote": "Votre signalement sera traité de manière anonyme par notre équipe de fact-checkers.",
+      "submitBtn": "ENVOYER LE SIGNALEMENT"
+    }
+  },
+  "rubrique": {
+    "loading": "Chargement des articles…",
+    "home": "Accueil",
+    "all": "Tout",
+    "latestDecisions": "Dernières décisions",
+    "currentDossiers": "Dossiers en cours",
+    "noArticles": "Aucun article dans cette sous-rubrique pour le moment.",
+    "pagination": {
+      "prev": "Précédent",
+      "next": "Suivant"
+    },
+    "dontMiss": "À ne pas manquer",
+    "newsletterPlaceholder": "Votre adresse e-mail",
+    "newsletterBtn": "S'inscrire gratuitement",
+    "mostRead": "Les plus lus — {title}",
+    "otherRubrics": "Autres rubriques",
+    "premiumTitle": "Accès illimité",
+    "premiumDesc": "Lisez sans limites tous les articles premium de {title}.",
+    "premiumBtn": "S'abonner dès {price} FCFA/6 mois"
+  },
+  "majorEvents": {
+    "hero": {
+      "badge": "Portail Institutionnel",
+      "title1": "Grands Événements",
+      "title2": "Nationaux",
+      "subtitle": "La synthèse exhaustive des moments historiques qui façonnent le Cameroun d'aujourd'hui et de demain."
+    },
+    "filters": {
+      "all": "Tous les Événements",
+      "diplomacy": "Diplomatie",
+      "economy": "Économie",
+      "culture": "Culture",
+      "sovereignty": "Souveraineté"
+    },
+    "event": {
+      "participation": "Participation",
+      "impact": "Impact Majeur",
+      "discover": "Découvrir le dossier"
+    },
+    "sidebar": {
+      "todayEtoudi": "Aujourd'hui au Palais d'Étoudi",
+      "todayDesc": "Le Chef de l'État reçoit une délégation spéciale d'investisseurs technologiques dans le cadre de la MC14.",
+      "viewCommunique": "Voir le communiqué",
+      "adTag": "Publicité Premium",
+      "adText1": "VOTRE MARQUE AU CŒUR DE L'HISTOIRE",
+      "adText2": "(Format 300x600)",
+      "adBtn": "Réserver cet espace",
+      "archiveTitle": "Archives des Sommets",
+      "decryptionTitle": "Dossiers Décryptage",
+      "decryptionDesc": "Comprendre les enjeux de la MC14 en chiffres et graphiques interactifs.",
+      "consultDossier": "Consulter le dossier"
+    }
+  },
+  "userAccount": {
+    "breadcrumb": "Mon compte",
+    "header": {
+      "kiosqueBtn": "Kiosque",
+      "manageBtn": "Gérer l'abonnement",
+      "memberSince": "Membre depuis {date}",
+      "plan": "ABONNÉ INTÉGRAL"
+    },
+    "tabs": {
+      "dashboard": "Tableau de bord",
+      "library": "Mon Kiosque",
+      "profile": "Mon profil",
+      "subscription": "Abonnement",
+      "saved": "Articles sauvegardés",
+      "history": "Historique de lecture",
+      "notifications": "Notifications",
+      "security": "Sécurité",
+      "invoices": "Factures & Paiements"
+    },
+    "dashboard": {
+      "stats": {
+        "read": "Articles lus",
+        "readSub": "ce mois",
+        "saved": "Sauvegardés",
+        "savedSub": "articles",
+        "sub": "Abonnement",
+        "subStatus": "Actif",
+        "subPlan": "Intégrale",
+        "nextPayment": "Prochain paiement"
+      },
+      "quickAccess": {
+        "recentReading": "Lectures récentes",
+        "savedArticles": "Articles sauvegardés",
+        "viewAll": "Tout voir"
+      },
+      "subscription": {
+        "planLabel": "OFFRE INTÉGRALE",
+        "planDesc": "Articles Premium + Journal Numérique",
+        "renewal": "Prochain renouvellement le {date} à {price} FCFA/mois",
+        "manageBtn": "Gérer ?"
+      }
+    },
+    "library": {
+      "title": "Ma Bibliothèque Numérique",
+      "subtitle": "Accédez à vos éditions achetées et abonnements.",
+      "searchPlaceholder": "Rechercher par date ou numéro...",
+      "noEditions": "Aucune édition trouvée",
+      "noEditionsDesc": "Vos éditions achetées apparaîtront ici.",
+      "secureAccess": "Accès sécurisé exclusivement",
+      "secureDesc": "Pour des raisons de sécurité et de protection des droits, les éditions PDF sont consultables uniquement via notre lecteur interactif haute définition. Le téléchargement local n'est plus autorisé."
+    },
+    "profile": {
+      "title": "Informations personnelles",
+      "successMsg": "Vos informations ont été mises à jour avec succès.",
+      "edit": "Modifier",
+      "cancel": "Annuler",
+      "save": "Enregistrer les modifications",
+      "fields": {
+        "firstName": "Prénom",
+        "lastName": "Nom",
+        "email": "Adresse e-mail",
+        "phone": "Téléphone",
+        "city": "Ville",
+        "country": "Pays"
+      },
+      "preferences": {
+        "title": "Préférences de contenu",
+        "desc": "Sélectionnez les rubriques qui vous intéressent pour personnaliser votre fil d'actualités."
+      }
+    },
+    "subscriptionTab": {
+      "currentPlan": "Articles Premium + Journal Numérique (e-Reader)",
+      "active": "ACTIF",
+      "period": "Période",
+      "amount": "Montant",
+      "nextPayment": "Prochain paiement",
+      "paymentMethod": "Moyen de paiement",
+      "included": "Inclus dans votre abonnement",
+      "features": {
+        "premiumArticles": "Articles premium illimités",
+        "pdfJournal": "Journal numérique quotidien",
+        "archives": "Archives complètes",
+        "noAds": "Navigation sans publicité",
+        "newsletter": "Newsletters exclusives",
+        "earlyAccess": "Accès anticipé aux éditions"
+      },
+      "autoRenewal": "Renouvellement automatique",
+      "autoRenewalDesc": "Votre abonnement sera renouvelé automatiquement à la date d'échéance.",
+      "changePlan": "Changer de formule",
+      "changePayment": "Modifier le moyen de paiement",
+      "cancelBtn": "Résilier l'abonnement",
+      "otherPlans": "Autres formules disponibles",
+      "premiumPlan": {
+        "title": "Articles Premium",
+        "desc": "Accès illimité aux contenus exclusifs du site.",
+        "price": "{price} FCFA/mois"
+      },
+      "digitalPlan": {
+        "title": "Journal Numérique",
+        "desc": "Éditions numériques complètes + archives.",
+        "price": "{price} FCFA/mois"
+      },
+      "cancelModal": {
+        "title": "Résilier l'abonnement ?",
+        "warningTitle": "Vous perdrez l'accès à :",
+        "warningFeatures": [
+          "Articles premium exclusifs",
+          "Journal numérique PDF quotidien",
+          "Archives complètes",
+          "Navigation sans publicité"
+        ],
+        "info": "Votre abonnement restera actif jusqu'au {date}. Vous ne serez pas remboursé pour la période en cours.",
+        "keepBtn": "Garder mon abonnement",
+        "confirmBtn": "Confirmer la résiliation"
+      }
+    },
+    "saved": {
+      "title": "Articles sauvegardés ({count})",
+      "filters": {
+        "all": "Tous"
+      }
+    },
+    "history": {
+      "title": "Historique de lecture",
+      "clearBtn": "Effacer l'historique",
+      "read": "Lu"
+    },
+    "notifications": {
+      "title": "Préférences de notifications",
+      "subtitle": "Choisissez les alertes et newsletters que vous souhaitez recevoir.",
+      "securityNote": "Vous pouvez modifier ces préférences à tout moment. Nous ne partageons jamais vos données avec des tiers."
+    },
+    "security": {
+      "successMsg": "Votre mot de passe a été modifié avec succès.",
+      "passwordTitle": "Modifier le mot de passe",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "newPasswordPlaceholder": "Minimum 8 caractères",
+      "confirmPassword": "Confirmer le nouveau mot de passe",
+      "updatePasswordBtn": "Mettre à jour le mot de passe",
+      "sessionsTitle": "Sessions actives",
+      "disconnectAll": "Déconnecter toutes les sessions",
+      "currentSession": "ACTUELLE",
+      "disconnectSession": "Déconnecter",
+      "twoFactorTitle": "Authentification à deux facteurs (2FA)",
+      "twoFactorSubtitle": "Protection supplémentaire",
+      "twoFactorDesc": "Ajoutez une couche de sécurité à votre compte en activant la vérification par SMS lors de la connexion.",
+      "enableTwoFactor": "Activer la 2FA",
+      "deleteTitle": "Supprimer mon compte",
+      "deleteDesc": "Cette action est irréversible. Toutes vos données, articles sauvegardés et historique seront définitivement supprimés.",
+      "deleteBtn": "Supprimer définitivement mon compte"
+    },
+    "invoices": {
+      "paymentMethodTitle": "Moyen de paiement",
+      "defaultBadge": "PAR DÉFAUT",
+      "editBtn": "Modifier",
+      "addMethod": "+ Ajouter un moyen de paiement",
+      "historyTitle": "Historique des factures",
+      "downloadAll": "Tout télécharger",
+      "table": {
+        "invoiceNo": "N° Facture",
+        "date": "Date",
+        "desc": "Description",
+        "amount": "Montant",
+        "payment": "Paiement",
+        "status": "Statut",
+        "action": "Action"
+      },
+      "paid": "Payée",
+      "totalPaid": "Total payé sur les 12 derniers mois : {amount} FCFA",
+      "invoiceCount": "{count} factures"
+    }
+  },
+  "favorites": {
+    "hero": {
+      "badge": "Ma bibliothèque",
+      "title": "Mes articles favoris",
+      "emptyDesc": "Vous n'avez pas encore sauvegardé d'articles. Parcourez nos rubriques et marquez vos articles préférés.",
+      "descSingular": "Retrouvez votre {count} article sauvegardé, organisé par rubrique et par date.",
+      "descPlural": "Retrouvez vos {count} articles sauvegardés, organisés par rubrique et par date.",
+      "stats": {
+        "articles": "Articles",
+        "premium": "Premium",
+        "rubrics": "Rubriques",
+        "readTime": "Lecture",
+        "min": "min"
+      }
+    },
+    "empty": {
+      "title": "Votre bibliothèque est vide",
+      "desc": "Sauvegardez des articles en cliquant sur l'icône pour les retrouver ici à tout moment.",
+      "discoverBtn": "Découvrir nos articles"
+    },
+    "filters": {
+      "all": "Tout",
+      "type": "Type :",
+      "types": {
+        "all": "Tous",
+        "premium": "Premium",
+        "free": "Gratuits"
+      }
+    },
+    "controls": {
+      "selectAll": "Tout",
+      "selected": "{count} sélectionné",
+      "selectedPlural": "{count} sélectionnés",
+      "search": "Rechercher...",
+      "delete": "Supprimer ({count})",
+      "sortBy": {
+        "date": "Plus récent",
+        "rubric": "Par rubrique"
+      },
+      "views": {
+        "grid": "Grille",
+        "list": "Liste",
+        "collections": "Collections"
+      }
+    },
+    "results": {
+      "count": "{count} résultat pour \"{query}\"",
+      "countPlural": "{count} résultats pour \"{query}\"",
+      "empty": "Aucun résultat trouvé",
+      "reset": "Réinitialiser les filtres"
+    },
+    "card": {
+      "premium": "PREMIUM",
+      "remove": "Retirer des favoris",
+      "savedAt": "Sauvé le {date}",
+      "by": "Par {author}",
+      "read": "Lire"
+    },
+    "footer": {
+      "lastAdded": "Dernier ajout : {date}",
+      "clearAll": "Vider la bibliothèque",
+      "confirmTitle": "Confirmer la suppression ?",
+      "yes": "Oui",
+      "no": "Non"
+    }
+  },
+  "premiumPaywall": {
+    "loading": {
+      "title": "Vérification de votre accès",
+      "desc": "Merci de patienter pendant la confirmation de vos droits de lecture."
+    },
+    "login": {
+      "titleLegal": "Consultation réservée",
+      "titlePremium": "Se connecter pour lire la suite",
+      "desc": "Vous avez lu un extrait de cet article premium. Identifiez-vous avec votre compte abonné pour accéder à l'intégralité du contenu.",
+      "btn": "Se connecter pour lire la suite",
+      "links": {
+        "login": "Se connecter via mon espace abonnement",
+        "offers": "Découvrir les offres"
+      }
+    },
+    "subscribe": {
+      "messages": {
+        "expiredTitle": "Votre abonnement numérique a expiré",
+        "expiredDesc": "Renouvelez votre formule pour retrouver l'accès aux articles premium de Cameroon Tribune{expiry}.",
+        "expirySuffix": " (échéance : {date})",
+        "suspendedTitle": "Accès temporairement suspendu",
+        "suspendedDesc": "Votre compte abonné est suspendu. Contactez le service client de Cameroon Tribune pour rétablir votre accès.",
+        "pendingTitle": "Abonnement en cours d'activation",
+        "pendingDesc": "Votre souscription est en attente de validation. Vous pourrez lire cet article dès l'activation de votre formule.",
+        "requiredTitle": "Formule articles premium requise",
+        "requiredDesc": "Vous êtes connecté, mais votre compte ne dispose pas encore d'un abonnement couvrant les articles numériques. Choisissez une offre adaptée pour poursuivre votre lecture."
+      },
+      "offers": {
+        "legalBadge": "Recommandé pour professionnels",
+        "legalTitle": "PACK ANNONCES LÉGALES (ILLIMITÉ)",
+        "legalDesc": "Accès certifié à 100% des avis juridiques",
+        "premiumTitle": "Articles Premium",
+        "premiumPrice": "Dès 3 500 FCFA/mois",
+        "pdfTitle": "Journal PDF",
+        "pdfPrice": "Dès 4 375 FCFA/mois",
+        "bestBadge": "BEST",
+        "integralTitle": "Offre Intégrale",
+        "integralPrice": "Dès 6 500 FCFA/mois",
+        "btn": "Voir les formules d'abonnement"
+      }
+    }
+  },
+  "premiumLoginModal": {
+    "errors": {
+      "fillFields": "Veuillez remplir tous les champs.",
+      "invalidCredentials": "Identifiants incorrects.",
+      "networkError": "Erreur réseau. Veuillez réessayer."
+    },
+    "aria": {
+      "close": "Fermer la fenêtre de connexion",
+      "hidePassword": "Masquer le mot de passe",
+      "showPassword": "Afficher le mot de passe"
+    },
+    "header": {
+      "title": "Accès abonné",
+      "readArticle": "Pour lire",
+      "connectToAccess": "Connectez-vous pour accéder au contenu premium."
+    },
+    "success": {
+      "title": "Connexion réussie",
+      "desc": "Vérification de vos droits de lecture…"
+    },
+    "form": {
+      "loginViaPortal": "Se connecter via mon espace abonnement",
+      "orWithEmail": "ou avec votre e-mail",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "votre@email.cm",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "••••••••",
+      "connecting": "Connexion en cours…",
+      "connect": "Se connecter"
+    },
+    "footer": {
+      "notSubscribed": "Pas encore abonné ?",
+      "seeOffers": "Voir les offres",
+      "forgotPassword": "Mot de passe oublié ?"
+    }
+  },
+  "authPage": {
+    "hero": {
+      "title1": "L'information de référence,",
+      "title2": "à portée de main.",
+      "desc": "Connectez-vous pour accéder à votre espace personnel, gérer vos abonnements et profiter de l'expérience Cameroon Tribune.",
+      "benefits": [
+        "Accédez à vos articles sauvegardés",
+        "Gérez votre abonnement et vos préférences",
+        "Participez aux discussions et commentaires",
+        "Recevez des alertes personnalisées"
+      ],
+      "privacy": "Vos données sont protégées conformément à la loi camerounaise sur la protection des données personnelles."
+    },
+    "login": {
+      "subtitle": "Accédez à votre espace Cameroon Tribune.",
+      "continueGoogle": "Continuer avec Google",
+      "continueFacebook": "Continuer avec Facebook",
+      "orEmail": "ou par e-mail",
+      "subscribePrompt": "Vous souhaitez vous abonner ?",
+      "subscribeLink": "Découvrir nos offres d'abonnement"
+    },
+    "register": {
+      "backToLogin": "Retour à la connexion",
+      "subtitle": "Rejoignez la communauté Cameroon Tribune. C'est gratuit.",
+      "firstName": "Prénom *",
+      "firstNamePlaceholder": "Jean",
+      "lastName": "Nom *",
+      "lastNamePlaceholder": "Kamga",
+      "emailPlaceholder": "jean.kamga@email.com",
+      "phone": "Téléphone *",
+      "passwordDesc": "Minimum 8 caractères",
+      "confirmPassword": "Confirmer le mot de passe *",
+      "confirmPasswordPlaceholder": "Retapez votre mot de passe",
+      "passwordsMismatch": "Les mots de passe ne correspondent pas",
+      "strength": {
+        "tooShort": "Trop court",
+        "weak": "Faible",
+        "good": "Correct",
+        "strong": "Fort"
+      },
+      "termsPrefix": "J'accepte les",
+      "cgu": "Conditions Générales d'Utilisation",
+      "andThe": "et la",
+      "privacyPolicy": "Politique de Confidentialité",
+      "ofSopecam": "de la SOPECAM. *",
+      "newsletterOptIn": "Je souhaite recevoir la newsletter quotidienne de Cameroon Tribune (facultatif)",
+      "createAccountBtn": "Créer mon compte",
+      "creating": "Création...",
+      "alreadyHaveAccount": "Déjà un compte ?"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié ?",
+      "desc": "Entrez l'adresse e-mail associée à votre compte. Nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+      "sendLink": "Envoyer le lien de réinitialisation",
+      "sending": "Envoi..."
+    },
+    "forgotSent": {
+      "title": "E-mail envoyé !",
+      "desc1": "Un lien de réinitialisation a été envoyé à",
+      "desc2": "Vérifiez votre boîte de réception (et vos spams). Le lien est valide pendant 24 heures.",
+      "notReceived": "Pas reçu ?",
+      "resend": "Renvoyer l'e-mail",
+      "fallbackEmail": "votre adresse e-mail"
+    },
+    "loginSuccess": {
+      "title": "Connexion réussie !",
+      "welcome": "Bienvenue,",
+      "connected": ". Vous êtes maintenant connecté.",
+      "goHome": "Aller à l'accueil",
+      "mySpace": "Mon espace",
+      "fallbackUser": "utilisateur"
+    },
+    "registerSuccess": {
+      "title": "Compte créé avec succès !",
+      "welcome": "Bienvenue dans la communauté Cameroon Tribune,",
+      "checkEmailTitle": "Vérifiez votre e-mail",
+      "checkEmailDesc1": "Un e-mail de confirmation a été envoyé à",
+      "checkEmailDesc2": ". Cliquez sur le lien pour activer votre compte.",
+      "startReading": "Commencer à lire",
+      "discoverSubs": "Découvrir les abonnements",
+      "goToSpace": "Accéder à mon espace →"
+    }
+  }
+}

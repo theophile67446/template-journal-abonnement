@@ -1,0 +1,226 @@
+-- ============================================================
+-- SEED MULTIMÉDIA — Vidéos d'institutions camerounaises
+-- Sources : CRTV (national), Canal2 International, STV Cameroon, Équinoxe TV
+-- Généré le 18 juin 2026
+-- ============================================================
+
+SET NAMES utf8mb4;
+
+INSERT INTO multimedia_items
+  (document_id, slug, title, type, category, media_url, thumbnail,
+   duration, description, tags, published_date,
+   views, is_featured, is_premium, is_active, source_label,
+   created_at, updated_at, published_at, created_by_id, updated_by_id)
+VALUES
+
+-- ── CRTV (Chaîne nationale) ──────────────────────────────────────────────────
+
+('mm-crtv-001',
+ 'crtv-journal-20h-26-janvier-2025',
+ 'Journal Télévisé de 20H — CRTV du 26 Janvier 2025',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=6T6ZqjIaiGM',
+ NULL, NULL,
+ 'Journal télévisé de 20 heures de la CRTV du 26 janvier 2025. Toute l\'actualité nationale et internationale présentée par les journalistes de la Chaîne Nationale.',
+ '["CRTV","journal","actualité","politique","information"]',
+ '2025-01-26', 3400, 1, 0, 1, 'CRTV',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-crtv-002',
+ 'crtv-journal-20h-13-fevrier-2025',
+ 'Journal Télévisé de 20H — CRTV du 13 Février 2025',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=C5fmzmLKaow',
+ NULL, NULL,
+ 'Journal télévisé de 20 heures de la CRTV du 13 février 2025. Actualités nationales et internationales, décisions gouvernementales, vie des régions.',
+ '["CRTV","journal","actualité","information","gouvernement"]',
+ '2025-02-13', 2890, 0, 0, 1, 'CRTV',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-crtv-003',
+ 'crtv-journal-20h-28-fevrier-2025',
+ 'Journal Télévisé de 20H — CRTV du 28 Février 2025',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=2PqRVfbsJfk',
+ NULL, NULL,
+ 'Le journal télévisé de 20 heures de la CRTV du vendredi 28 février 2025. Suivi de l\'actualité politique, économique et sociale du Cameroun.',
+ '["CRTV","journal","actualité","politique","économie"]',
+ '2025-02-28', 3120, 0, 0, 1, 'CRTV',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-crtv-004',
+ 'crtv-journal-20h-02-avril-2025',
+ 'Journal Télévisé de 20H30 — CRTV du 2 Avril 2025',
+ 'video', 'Société',
+ 'https://www.youtube.com/watch?v=oD9O595qyig',
+ NULL, NULL,
+ 'Le journal télévisé de 20h30 de la CRTV du 2 avril 2025. Retrouvez l\'intégralité de l\'actualité camerounaise et internationale.',
+ '["CRTV","journal","actualité","société","information"]',
+ '2025-04-02', 2650, 0, 0, 1, 'CRTV',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-crtv-005',
+ 'crtv-journal-20h-06-novembre-2025',
+ 'Journal Télévisé de 20H — CRTV du 6 Novembre 2025',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=Od7-TPVbCLI',
+ NULL, NULL,
+ 'Journal télévisé de 20 heures de la CRTV du 6 novembre 2025. Actualité post-électorale, agenda présidentiel, vie économique et sociale.',
+ '["CRTV","journal","actualité","présidentielle","politique"]',
+ '2025-11-06', 5800, 1, 0, 1, 'CRTV',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-crtv-006',
+ 'crtv-news-entrepreneuriat-agricole-yaounde',
+ 'CRTV News — Formation en entrepreneuriat agricole durable à Yaoundé',
+ 'video', 'Économie',
+ 'https://www.youtube.com/watch?v=309qfFeV0LY',
+ NULL, NULL,
+ 'Reportage CRTV News sur une formation pratique en entrepreneuriat agricole durable organisée à Yaoundé. Focus sur les nouvelles techniques et les opportunités pour les jeunes agriculteurs camerounais.',
+ '["CRTV","agriculture","entrepreneuriat","Yaoundé","jeunesse","économie"]',
+ '2023-06-27', 1240, 0, 0, 1, 'CRTV News',
+ NOW(), NOW(), NOW(), 1, 1),
+
+-- ── Canal2 International ─────────────────────────────────────────────────────
+
+('mm-canal2-001',
+ 'canal2-journal-20h-04-mai-2025',
+ 'Journal 20H — Canal 2 International du 4 Mai 2025',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=77XYRsxLG-I',
+ NULL, NULL,
+ 'Le journal de 20 heures de Canal 2 International du dimanche 4 mai 2025. Toute l\'actualité camerounaise avec les équipes rédactionnelles de la première chaîne privée du Cameroun.',
+ '["Canal2","journal","actualité","politique","information"]',
+ '2025-05-04', 4200, 1, 0, 1, 'Canal 2 International',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-canal2-002',
+ 'canal2-journal-20h-14-juin-2025',
+ 'Journal 20H — Canal 2 International du 14 Juin 2025',
+ 'video', 'Société',
+ 'https://www.youtube.com/watch?v=4Q1g_Xf8vIA',
+ NULL, NULL,
+ 'Le journal de 20 heures de Canal 2 International du samedi 14 juin 2025. Actualités sociales, politiques et économiques du Cameroun et du monde.',
+ '["Canal2","journal","actualité","société","information"]',
+ '2025-06-14', 3780, 0, 0, 1, 'Canal 2 International',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-canal2-003',
+ 'canal2-journal-20h-22-juin-2025',
+ 'Journal 20H — Canal 2 International du 22 Juin 2025',
+ 'video', 'Économie',
+ 'https://www.youtube.com/watch?v=U2PjKCxLRi0',
+ NULL, NULL,
+ 'Le journal de 20 heures de Canal 2 International du dimanche 22 juin 2025. Regard sur l\'actualité économique et les faits de société marquants de la semaine.',
+ '["Canal2","journal","actualité","économie","société"]',
+ '2025-06-22', 3510, 0, 0, 1, 'Canal 2 International',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-canal2-004',
+ 'canal2-canal-presse-presidentielle-2025',
+ 'Canal Presse — Présidentielle 2025 : Les impatiences',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=t8MKyp5IgEw',
+ NULL, NULL,
+ 'Émission Canal Presse de Canal 2 International du 19 octobre 2025. Analyse des enjeux de la présidentielle 2025 : les impatiences des candidats et des partis, décryptage des stratégies politiques.',
+ '["Canal2","Canal Presse","présidentielle","2025","politique","analyse"]',
+ '2025-10-19', 8900, 1, 0, 1, 'Canal 2 International',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-canal2-005',
+ 'canal2-canal-presse-debut-campagne-2025',
+ 'Canal Presse — Début de campagne : état des lieux',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=5pUPpxAeFV0',
+ NULL, NULL,
+ 'Canal Presse du 28 septembre 2025 sur Canal 2 International. Bilan du début de la campagne électorale pour la présidentielle 2025 : positionnements, mobilisation et premières tensions.',
+ '["Canal2","Canal Presse","campagne","élection","présidentielle","politique"]',
+ '2025-09-28', 7650, 1, 0, 1, 'Canal 2 International',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-canal2-006',
+ 'canal2-journal-20h-02-novembre-2025',
+ 'Journal 20H — Canal 2 International du 2 Novembre 2025',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=nnJE-y2Qhp8',
+ NULL, NULL,
+ 'Le journal de 20 heures de Canal 2 International du dimanche 2 novembre 2025. Actualités post-présidentielle, résultats des élections et réactions des acteurs politiques.',
+ '["Canal2","journal","actualité","présidentielle","résultats","politique"]',
+ '2025-11-02', 12400, 1, 0, 1, 'Canal 2 International',
+ NOW(), NOW(), NOW(), 1, 1),
+
+-- ── STV Cameroon ─────────────────────────────────────────────────────────────
+
+('mm-stv-001',
+ 'stv-journal-bilingue-29-avril-2025',
+ 'Journal Télévisé Bilingue — STV du 29 Avril 2025',
+ 'video', 'Société',
+ 'https://www.youtube.com/watch?v=HX8YXIBnpS4',
+ NULL, NULL,
+ 'Journal télévisé bilingue (français/anglais) du 29 avril 2025 sur STV. Actualités des régions anglophones et francophones, vie nationale et internationale.',
+ '["STV","journal bilingue","anglophone","actualité","société"]',
+ '2025-04-29', 2340, 0, 0, 1, 'STV Cameroon',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-stv-002',
+ 'stv-journal-bilingue-07-juin-2025',
+ 'Journal Télévisé Bilingue — STV du 7 Juin 2025',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=93y5D66KEZ4',
+ NULL, NULL,
+ 'Journal télévisé bilingue de STV du 7 juin 2025. Couverture complète de l\'actualité nationale et internationale en français et en anglais.',
+ '["STV","journal bilingue","actualité","politique","information"]',
+ '2025-06-07', 2810, 0, 0, 1, 'STV Cameroon',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-stv-003',
+ 'stv-7hebdo-23-fevrier-2025',
+ '7HEBDO — Revue de la semaine sur STV du 23 Février 2025',
+ 'video', 'Société',
+ 'https://www.youtube.com/watch?v=oaXTZwH1CzQ',
+ NULL, NULL,
+ '7HEBDO du 23 février 2025 sur STV, présenté par Leila Reine NGANZEU. Revue des grands faits de la semaine : politique, économie, faits de société, culture.',
+ '["STV","7HEBDO","revue de presse","semaine","société","culture"]',
+ '2025-02-23', 3100, 1, 0, 1, 'STV Cameroon',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-stv-004',
+ 'stv-cartes-sur-table-13-mai-2025',
+ 'Cartes sur Table — Débat politique sur STV du 13 Mai 2025',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=E1mvl7yDseA',
+ NULL, NULL,
+ 'Émission Cartes sur Table du 13 mai 2025 sur STV, présentée par Dipita TONGO. Grand débat politique avec les représentants des principaux partis camerounais sur l\'actualité nationale.',
+ '["STV","Cartes sur Table","débat","politique","partis","présidentielle"]',
+ '2025-05-13', 4560, 1, 0, 1, 'STV Cameroon',
+ NOW(), NOW(), NOW(), 1, 1),
+
+('mm-stv-005',
+ 'stv-journal-bilingue-01-octobre-2025',
+ 'Journal Télévisé Bilingue — STV du 1er Octobre 2025',
+ 'video', 'Politique',
+ 'https://www.youtube.com/watch?v=0McHkL_HdsE',
+ NULL, NULL,
+ 'Journal télévisé bilingue de STV du 1er octobre 2025. Actualité de la campagne présidentielle, informations des dix régions du Cameroun, actualité internationale.',
+ '["STV","journal bilingue","actualité","campagne","présidentielle"]',
+ '2025-10-01', 5230, 0, 0, 1, 'STV Cameroon',
+ NOW(), NOW(), NOW(), 1, 1),
+
+-- ── Équinoxe TV ──────────────────────────────────────────────────────────────
+
+('mm-equi-001',
+ 'equinoxe-journal-20h-02-juin-2025',
+ 'Journal 20H et Débrief — Équinoxe TV du 2 Juin 2025',
+ 'video', 'Société',
+ 'https://www.youtube.com/watch?v=0vp028klLZU',
+ NULL, NULL,
+ 'Journal de 20 heures et débrief du lundi 2 juin 2025 sur Équinoxe TV. Analyse approfondie de l\'actualité camerounaise avec les experts de la rédaction.',
+ '["Équinoxe TV","journal","débrief","actualité","société","analyse"]',
+ '2025-06-02', 2980, 0, 0, 1, 'Équinoxe TV',
+ NOW(), NOW(), NOW(), 1, 1);
+
+-- ── Vérification ─────────────────────────────────────────────────────────────
+SELECT type, COUNT(*) as nb, source_label
+FROM multimedia_items
+GROUP BY type, source_label
+ORDER BY type, source_label;

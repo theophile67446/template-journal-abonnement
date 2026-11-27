@@ -1,0 +1,19 @@
+{
+  "name": "template-journal-abonnement",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo de la plateforme d'abonnement Cameroon Tribune (clone évolutif)",
+  "scripts": {
+    "dev:abonnement": "npm --prefix abonnement run dev",
+    "dev:back-abonnement": "npm --prefix back-abonnement run dev",
+    "dev:front-ct": "npm --prefix front-ct run dev",
+    "dev:back-ct": "npm --prefix back-ct run dev",
+    "dev:custom-back-ct": "npm --prefix custom-back-ct run dev",
+    "dev:mobile": "npm --prefix mobile-ab-ct run start",
+    "dev:journal": "npm --prefix Journal-main run dev",
+    "dev:sopecam": "npm --prefix sopecam-promote run dev"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.8.0"
+  }
+}

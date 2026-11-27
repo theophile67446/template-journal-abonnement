@@ -1,0 +1,116 @@
+{
+    "kind": "collectionType",
+    "collectionName": "payment_transactions",
+    "info": {
+        "singularName": "payment-transaction",
+        "pluralName": "payment-transactions",
+        "displayName": "Payment Transaction"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "renewalIntentId": {
+            "type": "string",
+            "required": true
+        },
+        "subscriberId": {
+            "type": "string",
+            "required": true
+        },
+        "subscriptionId": {
+            "type": "string"
+        },
+        "invoiceId": {
+            "type": "string"
+        },
+        "provider": {
+            "type": "enumeration",
+            "enum": [
+                "mtn_momo",
+                "orange_money",
+                "smobilepay",
+                "intouch",
+                "stripe",
+                "manual",
+                "unknown"
+            ],
+            "default": "unknown"
+        },
+        "method": {
+            "type": "enumeration",
+            "enum": [
+                "momo",
+                "om",
+                "card",
+                "agency",
+                "transfer",
+                "manual"
+            ],
+            "default": "manual"
+        },
+        "amount": {
+            "type": "string"
+        },
+        "amountNum": {
+            "type": "integer",
+            "default": 0
+        },
+        "currency": {
+            "type": "string",
+            "default": "XAF"
+        },
+        "phoneNumber": {
+            "type": "string"
+        },
+        "transactionStatus": {
+            "type": "enumeration",
+            "enum": [
+                "initiated",
+                "pending_user_action",
+                "pending_provider",
+                "paid",
+                "failed",
+                "expired",
+                "cancelled",
+                "refunded",
+                "disputed"
+            ],
+            "default": "initiated"
+        },
+        "providerReference": {
+            "type": "string"
+        },
+        "internalReference": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "idempotencyKey": {
+            "type": "string",
+            "unique": true
+        },
+        "failureCode": {
+            "type": "string"
+        },
+        "failureMessage": {
+            "type": "text"
+        },
+        "rawProviderPayload": {
+            "type": "json"
+        },
+        "attempts": {
+            "type": "integer",
+            "default": 0
+        },
+        "lastCheckedAt": {
+            "type": "datetime"
+        },
+        "paidAt": {
+            "type": "datetime"
+        },
+        "expiresAt": {
+            "type": "datetime"
+        }
+    }
+}

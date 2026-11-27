@@ -1,0 +1,56 @@
+{
+    "kind": "singleType",
+    "collectionName": "site_assets",
+    "info": {
+        "singularName": "site-asset",
+        "pluralName": "site-assets",
+        "displayName": "Site Asset"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "logo": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "loginHero": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "defaultCover1": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "defaultCover2": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "nyangaCover": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "dashboardBanner": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images"
+            ]
+        }
+    }
+}

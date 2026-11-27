@@ -1,0 +1,14 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.cameroontribune.abonnement",
+            "sha256_cert_fingerprints": [
+                "38:30:F6:4D:D2:BB:B3:79:FF:52:9C:CE:00:56:CF:51:CB:1B:B1:86:28:4F:5E:64:03:EA:2D:61:CA:36:10:88"
+            ]
+        }
+    }
+]

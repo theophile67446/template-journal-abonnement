@@ -1,0 +1,70 @@
+{
+    "kind": "collectionType",
+    "collectionName": "notification_logs",
+    "info": {
+        "singularName": "notification-log",
+        "pluralName": "notification-logs",
+        "displayName": "Notification Log",
+        "description": "Journal des envois de notifications (email et WhatsApp)"
+    },
+    "options": {
+        "timestamps": true,
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "subscriberId": {
+            "type": "string",
+            "required": false
+        },
+        "subscriberEmail": {
+            "type": "email"
+        },
+        "subscriberPhone": {
+            "type": "string"
+        },
+        "editionId": {
+            "type": "string",
+            "required": false
+        },
+        "editionTitle": {
+            "type": "string"
+        },
+        "channel": {
+            "type": "enumeration",
+            "enum": ["email", "whatsapp"],
+            "required": true
+        },
+        "requestedChannel": {
+            "type": "enumeration",
+            "enum": ["email", "whatsapp"],
+            "required": true
+        },
+        "status": {
+            "type": "enumeration",
+            "enum": [
+                "sent",
+                "failed",
+                "fallback_email_sent",
+                "fallback_email_failed",
+                "skipped"
+            ],
+            "required": true
+        },
+        "provider": {
+            "type": "string"
+        },
+        "providerMessageId": {
+            "type": "string"
+        },
+        "fallbackUsed": {
+            "type": "boolean",
+            "default": false
+        },
+        "errorMessage": {
+            "type": "text"
+        },
+        "sentAt": {
+            "type": "datetime"
+        }
+    }
+}

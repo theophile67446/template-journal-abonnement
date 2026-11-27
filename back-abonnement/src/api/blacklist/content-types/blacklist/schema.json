@@ -1,0 +1,28 @@
+{
+    "kind": "collectionType",
+    "collectionName": "blacklists",
+    "info": {
+        "singularName": "blacklist",
+        "pluralName": "blacklists",
+        "displayName": "Blacklist",
+        "description": "Liste des emails ou IPs bannis"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "identifier": {
+            "type": "string",
+            "required": true,
+            "unique": true,
+            "description": "Email ou adresse IP à bannir"
+        },
+        "reason": {
+            "type": "string"
+        },
+        "isActive": {
+            "type": "boolean",
+            "default": true
+        }
+    }
+}

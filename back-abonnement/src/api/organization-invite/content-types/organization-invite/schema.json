@@ -1,0 +1,56 @@
+{
+    "kind": "collectionType",
+    "collectionName": "organization_invites",
+    "info": {
+        "singularName": "organization-invite",
+        "pluralName": "organization-invites",
+        "displayName": "Organization Invite"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "email": {
+            "type": "email",
+            "required": true
+        },
+        "organizationId": {
+            "type": "string",
+            "required": true
+        },
+        "organizationName": {
+            "type": "string"
+        },
+        "role": {
+            "type": "enumeration",
+            "enum": ["member", "org_admin", "billing"],
+            "default": "member"
+        },
+        "token": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "inviteStatus": {
+            "type": "enumeration",
+            "enum": ["pending", "accepted", "expired", "cancelled"],
+            "default": "pending"
+        },
+        "invitedBySubscriberId": {
+            "type": "string"
+        },
+        "invitedByName": {
+            "type": "string"
+        },
+        "expiresAt": {
+            "type": "datetime",
+            "required": true
+        },
+        "acceptedAt": {
+            "type": "datetime"
+        },
+        "acceptedBySubscriberId": {
+            "type": "string"
+        }
+    }
+}

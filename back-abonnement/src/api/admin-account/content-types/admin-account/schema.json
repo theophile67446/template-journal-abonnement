@@ -1,0 +1,45 @@
+{
+    "kind": "collectionType",
+    "collectionName": "admin_accounts",
+    "info": {
+        "singularName": "admin-account",
+        "pluralName": "admin-accounts",
+        "displayName": "Admin Account"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "email": {
+            "type": "email",
+            "required": true
+        },
+        "role": {
+            "type": "enumeration",
+            "enum": [
+                "Super Admin",
+                "Editeur",
+                "Support",
+                "Marketing"
+            ]
+        },
+        "password": {
+            "type": "string"
+        },
+        "twoFactorSecret": {
+            "type": "string"
+        },
+        "twoFactorEnabled": {
+            "type": "boolean",
+            "default": false
+        },
+        "isActive": {
+            "type": "boolean",
+            "default": true
+        }
+    }
+}

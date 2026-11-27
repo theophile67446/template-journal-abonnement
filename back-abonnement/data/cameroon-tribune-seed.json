@@ -1,0 +1,619 @@
+{
+  "editions": [
+    {
+      "id": 1,
+      "title": "Cameroon Tribune N12456",
+      "date": "01/04/2026",
+      "type": "CT",
+      "typeLabel": "Cameroon Tribune",
+      "status": "published",
+      "cover": "https://d2xsxph8kpxj0f.cloudfront.net/310519663491800903/hBJznMBPHJWkC7beMJDKjs/ct-cover-1-hBFrS6SwdxoB4iT9rjmrbf.webp",
+      "views": 1247,
+      "pages": 24,
+      "summary": "Le gouvernement lance un plan de developpement numerique national."
+    },
+    {
+      "id": 2,
+      "title": "Cameroon Tribune N12455",
+      "date": "31/03/2026",
+      "type": "CT",
+      "typeLabel": "Cameroon Tribune",
+      "status": "published",
+      "cover": "https://d2xsxph8kpxj0f.cloudfront.net/310519663491800903/hBJznMBPHJWkC7beMJDKjs/ct-cover-2-3C6Wk3ZxpXA8fJcYgrSENr.webp",
+      "views": 2103,
+      "pages": 24,
+      "summary": "Essor economique : le Cameroun capte de nouveaux investissements."
+    },
+    {
+      "id": 3,
+      "title": "Nyanga - Mars 2026",
+      "date": "28/03/2026",
+      "type": "NYG",
+      "typeLabel": "Nyanga",
+      "status": "published",
+      "cover": "https://d2xsxph8kpxj0f.cloudfront.net/310519663491800903/hBJznMBPHJWkC7beMJDKjs/nyanga-cover-MUCYP7JwZ2Z4eyubSViyA9.webp",
+      "views": 876,
+      "pages": 36,
+      "summary": "Art, heritage et modernite dans l'edition culturelle du mois."
+    },
+    {
+      "id": 4,
+      "title": "Cameroon Tribune N12454",
+      "date": "30/03/2026",
+      "type": "CT",
+      "typeLabel": "Cameroon Tribune",
+      "status": "published",
+      "cover": "https://d2xsxph8kpxj0f.cloudfront.net/310519663491800903/hBJznMBPHJWkC7beMJDKjs/ct-cover-1-hBFrS6SwdxoB4iT9rjmrbf.webp",
+      "views": 1890,
+      "pages": 24,
+      "summary": "Reformes administratives : vers une efficacite accrue."
+    },
+    {
+      "id": 5,
+      "title": "Cameroon Tribune N12453",
+      "date": "29/03/2026",
+      "type": "CT",
+      "typeLabel": "Cameroon Tribune",
+      "status": "published",
+      "cover": "https://d2xsxph8kpxj0f.cloudfront.net/310519663491800903/hBJznMBPHJWkC7beMJDKjs/ct-cover-2-3C6Wk3ZxpXA8fJcYgrSENr.webp",
+      "views": 1654,
+      "pages": 24,
+      "summary": "Cooperation regionale : sommet strategique a Yaounde."
+    },
+    {
+      "id": 6,
+      "title": "Nyanga - Fevrier 2026",
+      "date": "21/03/2026",
+      "type": "NYG",
+      "typeLabel": "Nyanga",
+      "status": "draft",
+      "cover": "https://d2xsxph8kpxj0f.cloudfront.net/310519663491800903/hBJznMBPHJWkC7beMJDKjs/nyanga-cover-MUCYP7JwZ2Z4eyubSViyA9.webp",
+      "views": 0,
+      "pages": 32,
+      "summary": "Brouillon en cours de preparation."
+    },
+    {
+      "id": 7,
+      "title": "Cameroon Tribune N12452",
+      "date": "28/03/2026",
+      "type": "CT",
+      "typeLabel": "Cameroon Tribune",
+      "status": "published",
+      "cover": "https://d2xsxph8kpxj0f.cloudfront.net/310519663491800903/hBJznMBPHJWkC7beMJDKjs/ct-cover-1-hBFrS6SwdxoB4iT9rjmrbf.webp",
+      "views": 1432,
+      "pages": 24,
+      "summary": "Societe : l'acces a l'eau potable s'ameliore."
+    },
+    {
+      "id": 8,
+      "title": "Cameroon Tribune N12451",
+      "date": "27/03/2026",
+      "type": "CT",
+      "typeLabel": "Cameroon Tribune",
+      "status": "archived",
+      "cover": "https://d2xsxph8kpxj0f.cloudfront.net/310519663491800903/hBJznMBPHJWkC7beMJDKjs/ct-cover-2-3C6Wk3ZxpXA8fJcYgrSENr.webp",
+      "views": 2567,
+      "pages": 24,
+      "summary": "Agriculture : vers une autosuffisance alimentaire renforcee."
+    }
+  ],
+  "editionTypes": [
+    {
+      "id": 1,
+      "name": "Cameroon Tribune",
+      "code": "CT",
+      "description": "Quotidien national bilingue.",
+      "active": true,
+      "displayOrder": 1,
+      "namingPattern": "label-date"
+    },
+    {
+      "id": 2,
+      "name": "Nyanga",
+      "code": "NYG",
+      "description": "Magazine culturel et patrimonial.",
+      "active": true,
+      "displayOrder": 2,
+      "namingPattern": "code-iso-date"
+    }
+  ],
+  "subscribers": [
+    {
+      "id": 1,
+      "name": "Jean-Pierre Kamga",
+      "email": "jp.kamga@gmail.com",
+      "category": "personnel",
+      "status": "actif",
+      "subscription": "12 mois",
+      "expiry": "15/09/2026",
+      "phone": "+237 699 123 456",
+      "createdAt": "15/09/2024",
+      "lastAccess": "01/04/2026 14:32",
+      "password": "User123!"
+    },
+    {
+      "id": 2,
+      "name": "Ministere des Finances",
+      "email": "abonnement@minfi.cm",
+      "category": "institution",
+      "status": "actif",
+      "subscription": "12 mois",
+      "expiry": "01/12/2026",
+      "phone": "+237 222 234 567",
+      "createdAt": "01/12/2024",
+      "lastAccess": "01/04/2026 09:12",
+      "password": "Minfi123!"
+    },
+    {
+      "id": 3,
+      "name": "Marie Fouda",
+      "email": "m.fouda@yahoo.fr",
+      "category": "personnel",
+      "status": "expiré",
+      "subscription": "6 mois",
+      "expiry": "10/02/2026",
+      "phone": "+237 677 345 678",
+      "createdAt": "10/08/2025",
+      "lastAccess": "11/02/2026 08:45",
+      "password": "Marie123!"
+    },
+    {
+      "id": 4,
+      "name": "Total Energies Cameroun",
+      "email": "comm@total.cm",
+      "category": "entreprise",
+      "status": "actif",
+      "subscription": "12 mois",
+      "expiry": "30/06/2026",
+      "phone": "+237 233 456 789",
+      "createdAt": "30/06/2025",
+      "lastAccess": "31/03/2026 16:04",
+      "password": "Total123!"
+    },
+    {
+      "id": 5,
+      "name": "Ambassade de France",
+      "email": "presse@ambafrance-cm.org",
+      "category": "organisation_internationale",
+      "status": "actif",
+      "subscription": "12 mois",
+      "expiry": "15/11/2026",
+      "phone": "+237 222 567 890",
+      "createdAt": "15/11/2024",
+      "lastAccess": "29/03/2026 12:08",
+      "password": "Ambafrance123!"
+    },
+    {
+      "id": 6,
+      "name": "Paul Essomba",
+      "email": "p.essomba@vip.cm",
+      "category": "VIP",
+      "status": "suspendu",
+      "subscription": "12 mois",
+      "expiry": "01/01/2027",
+      "phone": "+237 699 000 001",
+      "createdAt": "01/01/2025",
+      "lastAccess": "30/03/2026 10:10",
+      "password": "Paul123!"
+    },
+    {
+      "id": 7,
+      "name": "Universite de Yaounde I",
+      "email": "biblio@uy1.cm",
+      "category": "institution",
+      "status": "actif",
+      "subscription": "12 mois",
+      "expiry": "20/08/2026",
+      "phone": "+237 222 678 901",
+      "createdAt": "20/08/2024",
+      "lastAccess": "01/04/2026 07:54",
+      "password": "Uy1123!"
+    },
+    {
+      "id": 8,
+      "name": "Banque Atlantique",
+      "email": "direction@ba.cm",
+      "category": "entreprise",
+      "status": "actif",
+      "subscription": "12 mois",
+      "expiry": "05/07/2026",
+      "phone": "+237 233 789 012",
+      "createdAt": "05/07/2025",
+      "lastAccess": "30/03/2026 18:31",
+      "password": "Atlantique123!"
+    },
+    {
+      "id": 9,
+      "name": "Sophie Nkoulou",
+      "email": "s.nkoulou@outlook.fr",
+      "category": "diaspora",
+      "status": "actif",
+      "subscription": "6 mois",
+      "expiry": "22/06/2026",
+      "phone": "+33 6 12 34 56 78",
+      "createdAt": "22/12/2025",
+      "lastAccess": "01/04/2026 13:10",
+      "password": "Sophie123!"
+    },
+    {
+      "id": 10,
+      "name": "OMS Cameroun",
+      "email": "info@who-cm.org",
+      "category": "organisation_internationale",
+      "status": "actif",
+      "subscription": "12 mois",
+      "expiry": "10/10/2026",
+      "phone": "+237 222 890 123",
+      "createdAt": "10/10/2024",
+      "lastAccess": "28/03/2026 15:44",
+      "password": "Oms123!"
+    }
+  ],
+  "offers": [
+    {
+      "id": 1,
+      "name": "Abonnement 6 mois",
+      "duration": "6 mois",
+      "durationMonths": 6,
+      "price": "26 250 FCFA",
+      "priceNum": 26250,
+      "active": true,
+      "description": "Acces complet au kiosque pendant 6 mois."
+    },
+    {
+      "id": 2,
+      "name": "Abonnement 12 mois",
+      "duration": "12 mois",
+      "durationMonths": 12,
+      "price": "52 500 FCFA",
+      "priceNum": 52500,
+      "active": true,
+      "description": "Offre recommandee avec acces complet sur 12 mois."
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": 1,
+      "subscriberId": 1,
+      "subscriberName": "Jean-Pierre Kamga",
+      "offerId": 2,
+      "offer": "12 mois",
+      "startDate": "15/09/2025",
+      "endDate": "15/09/2026",
+      "status": "actif",
+      "amount": "52 500 FCFA",
+      "paymentMethod": "Virement"
+    },
+    {
+      "id": 2,
+      "subscriberId": 2,
+      "subscriberName": "Ministere des Finances",
+      "offerId": 2,
+      "offer": "12 mois",
+      "startDate": "01/12/2025",
+      "endDate": "01/12/2026",
+      "status": "actif",
+      "amount": "52 500 FCFA",
+      "paymentMethod": "Bon de commande"
+    },
+    {
+      "id": 3,
+      "subscriberId": 3,
+      "subscriberName": "Marie Fouda",
+      "offerId": 1,
+      "offer": "6 mois",
+      "startDate": "10/08/2025",
+      "endDate": "10/02/2026",
+      "status": "expiré",
+      "amount": "26 250 FCFA",
+      "paymentMethod": "Mobile Money"
+    },
+    {
+      "id": 4,
+      "subscriberId": 4,
+      "subscriberName": "Total Energies Cameroun",
+      "offerId": 2,
+      "offer": "12 mois",
+      "startDate": "30/06/2025",
+      "endDate": "30/06/2026",
+      "status": "actif",
+      "amount": "52 500 FCFA",
+      "paymentMethod": "Virement"
+    },
+    {
+      "id": 5,
+      "subscriberId": 5,
+      "subscriberName": "Ambassade de France",
+      "offerId": 2,
+      "offer": "12 mois",
+      "startDate": "15/11/2025",
+      "endDate": "15/11/2026",
+      "status": "actif",
+      "amount": "52 500 FCFA",
+      "paymentMethod": "Virement"
+    },
+    {
+      "id": 6,
+      "subscriberId": 6,
+      "subscriberName": "Paul Essomba",
+      "offerId": 2,
+      "offer": "12 mois",
+      "startDate": "01/01/2026",
+      "endDate": "01/01/2027",
+      "status": "suspendu",
+      "amount": "52 500 FCFA",
+      "paymentMethod": "Especes"
+    },
+    {
+      "id": 7,
+      "subscriberId": 9,
+      "subscriberName": "Sophie Nkoulou",
+      "offerId": 1,
+      "offer": "6 mois",
+      "startDate": "22/12/2025",
+      "endDate": "22/06/2026",
+      "status": "actif",
+      "amount": "26 250 FCFA",
+      "paymentMethod": "Carte"
+    }
+  ],
+  "devices": [
+    {
+      "id": 1,
+      "subscriberId": 1,
+      "name": "MacBook Pro",
+      "type": "desktop",
+      "browser": "Chrome 124",
+      "lastActive": "Actif maintenant",
+      "ip": "154.72.xxx.xxx",
+      "current": true
+    },
+    {
+      "id": 2,
+      "subscriberId": 1,
+      "name": "iPhone 15",
+      "type": "mobile",
+      "browser": "Safari 18",
+      "lastActive": "Hier, 18h45",
+      "ip": "197.239.xxx.xxx",
+      "current": false
+    },
+    {
+      "id": 3,
+      "subscriberId": 9,
+      "name": "Surface Pro",
+      "type": "tablet",
+      "browser": "Edge 123",
+      "lastActive": "31/03/2026 09:11",
+      "ip": "41.202.xxx.xxx",
+      "current": false
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "subscriberId": 1,
+      "title": "Nouvelle edition disponible",
+      "message": "Cameroon Tribune N12456 du 01/04/2026 est disponible dans votre kiosque.",
+      "type": "info",
+      "date": "01/04/2026 08:00",
+      "read": false
+    },
+    {
+      "id": 2,
+      "subscriberId": 1,
+      "title": "Rappel d'expiration",
+      "message": "Votre abonnement expire dans moins de 6 mois. Pensez a anticiper le renouvellement.",
+      "type": "warning",
+      "date": "31/03/2026 10:00",
+      "read": false
+    },
+    {
+      "id": 3,
+      "subscriberId": 1,
+      "title": "Paiement confirme",
+      "message": "Votre paiement de 52 500 FCFA a ete enregistre avec succes.",
+      "type": "success",
+      "date": "15/03/2026 14:30",
+      "read": true
+    },
+    {
+      "id": 4,
+      "subscriberId": 9,
+      "title": "Edition archivee disponible",
+      "message": "Les archives de mars sont accessibles depuis votre kiosque.",
+      "type": "info",
+      "date": "29/03/2026 07:50",
+      "read": false
+    }
+  ],
+  "notificationBatches": [
+    {
+      "id": 1,
+      "title": "Nouvelle edition disponible",
+      "message": "La nouvelle edition du jour a ete publiee.",
+      "audience": "all",
+      "recipients": 4287,
+      "date": "01/04/2026 08:00"
+    },
+    {
+      "id": 2,
+      "title": "Rappel de renouvellement",
+      "message": "Votre abonnement arrive bientot a expiration.",
+      "audience": "expired",
+      "recipients": 489,
+      "date": "25/03/2026 09:30"
+    },
+    {
+      "id": 3,
+      "title": "Maintenance programmee",
+      "message": "Une maintenance aura lieu samedi de 22h a minuit.",
+      "audience": "all",
+      "recipients": 4287,
+      "date": "20/03/2026 17:00"
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": 1,
+      "actor": "Admin (Super Admin)",
+      "action": "Creation edition",
+      "target": "Cameroon Tribune N12456",
+      "date": "01/04/2026 07:30",
+      "ip": "154.72.168.12"
+    },
+    {
+      "id": 2,
+      "actor": "Admin (Editeur)",
+      "action": "Publication edition",
+      "target": "Cameroon Tribune N12456",
+      "date": "01/04/2026 07:45",
+      "ip": "154.72.168.12"
+    },
+    {
+      "id": 3,
+      "actor": "Admin (Support)",
+      "action": "Reinitialisation mot de passe",
+      "target": "Marie Fouda",
+      "date": "31/03/2026 16:20",
+      "ip": "154.72.168.15"
+    },
+    {
+      "id": 4,
+      "actor": "Admin (Super Admin)",
+      "action": "Suspension compte",
+      "target": "Paul Essomba",
+      "date": "31/03/2026 14:10",
+      "ip": "154.72.168.12"
+    },
+    {
+      "id": 5,
+      "actor": "Systeme",
+      "action": "Expiration abonnement",
+      "target": "Marie Fouda",
+      "date": "10/02/2026 00:00",
+      "ip": "-"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "FAC-2025-0042",
+      "subscriberId": 1,
+      "subscriptionId": 1,
+      "date": "15/09/2025",
+      "period": "Sept 2025 - Sept 2026",
+      "amount": "52 500 FCFA",
+      "status": "Payée"
+    },
+    {
+      "id": "FAC-2024-0018",
+      "subscriberId": 1,
+      "subscriptionId": 1,
+      "date": "15/09/2024",
+      "period": "Sept 2024 - Sept 2025",
+      "amount": "52 500 FCFA",
+      "status": "Payée"
+    },
+    {
+      "id": "FAC-2025-0109",
+      "subscriberId": 9,
+      "subscriptionId": 7,
+      "date": "22/12/2025",
+      "period": "Dec 2025 - Juin 2026",
+      "amount": "26 250 FCFA",
+      "status": "Payée"
+    }
+  ],
+  "supportTickets": [
+    {
+      "id": "TK-001",
+      "subscriberId": 1,
+      "subject": "Probleme d'acces au PDF",
+      "message": "Impossible d'ouvrir l'edition archivee sur mobile.",
+      "status": "résolu",
+      "date": "25/03/2026",
+      "updatedAt": "26/03/2026 11:15"
+    },
+    {
+      "id": "TK-002",
+      "subscriberId": 1,
+      "subject": "Question sur le renouvellement",
+      "message": "Je souhaite renouveler mon abonnement avant la date d'echeance.",
+      "status": "ouvert",
+      "date": "30/03/2026",
+      "updatedAt": "30/03/2026 10:08"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": 1,
+      "name": "Campagne renouvellement Mars",
+      "subject": "Renouvelez votre abonnement avant expiration",
+      "content": "Nous vous accompagnons pour renouveler votre acces sans interruption.",
+      "status": "envoyée",
+      "date": "01/03/2026",
+      "audience": "expired",
+      "recipients": 489,
+      "opened": 312,
+      "clicked": 87
+    },
+    {
+      "id": 2,
+      "name": "Bienvenue nouveaux abonnes",
+      "subject": "Bienvenue sur votre kiosque numerique",
+      "content": "Retrouvez vos editions et gerez vos preferences dans votre espace.",
+      "status": "envoyée",
+      "date": "15/02/2026",
+      "audience": "all",
+      "recipients": 156,
+      "opened": 134,
+      "clicked": 45
+    },
+    {
+      "id": 3,
+      "name": "Offre speciale Fete nationale",
+      "subject": "Une offre speciale arrive bientot",
+      "content": "Profitez d'une remise reservee a certains abonnes.",
+      "status": "brouillon",
+      "date": "-",
+      "audience": "manual",
+      "recipients": 0,
+      "opened": 0,
+      "clicked": 0
+    }
+  ],
+  "settings": {
+    "platformName": "Cameroon Tribune",
+    "contactEmail": "abonnement@cameroontribune.cm",
+    "phone": "+237 222 30 41 50",
+    "address": "Yaounde, Cameroun",
+    "archiveBeforeDate": "01/01/2026",
+    "deviceLimit": 3,
+    "autoBlock": true,
+    "twoFactorForAdmins": true,
+    "watermarkPdf": true,
+    "notifications": {
+      "reminder30": true,
+      "reminder7": true,
+      "newEdition": true,
+      "paymentConfirmation": true,
+      "deviceOverflow": true
+    }
+  },
+  "adminAccounts": [
+    {
+      "id": 1,
+      "name": "Super Admin",
+      "email": "admin@cameroontribune.cm",
+      "role": "Super Admin",
+      "password": "Admin123!"
+    },
+    {
+      "id": 2,
+      "name": "Equipe Marketing",
+      "email": "marketing@cameroontribune.cm",
+      "role": "Marketing",
+      "password": "Market123!"
+    }
+  ]
+}

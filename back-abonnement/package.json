@@ -1,0 +1,62 @@
+{
+  "name": "backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "seed": "node ./scripts/seed.js",
+    "seed:platform": "node ./scripts/seed.js",
+    "migrate:organizations": "node ./scripts/migrate-companies-to-organizations.js",
+    "migrate:organizations:dry": "node ./scripts/migrate-companies-to-organizations.js --dry-run",
+    "linearize:pdfs": "node ./scripts/linearize-edition-pdfs.mjs",
+    "start": "node ./scripts/start-strapi.js",
+    "strapi": "strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "test:catalog": "vitest run src/config/sopecam-product-catalog.test.ts"
+  },
+  "dependencies": {
+    "@strapi/plugin-cloud": "5.45.0",
+    "@strapi/plugin-users-permissions": "5.45.0",
+    "@strapi/provider-upload-aws-s3": "5.45.0",
+    "@strapi/strapi": "5.45.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/nodemailer": "^8.0.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "12.8.0",
+    "firebase-admin": "^13.8.0",
+    "mailersend": "^2.8.0",
+    "mysql2": "^3.21.1",
+    "nodemailer": "^8.0.5",
+    "otplib": "^13.4.0",
+    "pg": "^8.21.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "resend": "^6.12.2",
+    "styled-components": "^6.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20.0.0 <=24.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "3d3f6279-3a7f-4457-b676-091f453b1c3e",
+    "installId": "d568533db51ca11b6eddad9cae926d27653099f02bbc4734e9c092d8a41b34dd"
+  }
+}

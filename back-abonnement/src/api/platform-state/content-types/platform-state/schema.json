@@ -1,0 +1,27 @@
+{
+    "kind": "singleType",
+    "collectionName": "platform_states",
+    "info": {
+        "singularName": "platform-state",
+        "pluralName": "platform-states",
+        "displayName": "Platform State",
+        "description": "Etat applicatif Cameroon Tribune persiste en base"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "payload": {
+            "type": "json",
+            "required": true
+        },
+        "seedVersion": {
+            "type": "string",
+            "default": "cameroon-tribune-v1"
+        },
+        "seededAt": {
+            "type": "datetime"
+        }
+    }
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ad_reservations",
+  "info": {
+    "singularName": "ad-reservation",
+    "pluralName": "ad-reservations",
+    "displayName": "Réservation publicitaire"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "reference":           { "type": "string",  "unique": true },
+    "start_date":          { "type": "date",    "required": true },
+    "end_date":            { "type": "date",    "required": true },
+    "booking_status": {
+      "type": "enumeration",
+      "enum": ["pending", "confirmed", "active", "completed", "cancelled"],
+      "default": "pending"
+    },
+    "total_price":         { "type": "decimal" },
+    "notes":               { "type": "text" },
+    "cancelled_at":        { "type": "datetime" },
+    "cancellation_reason": { "type": "text" },
+
+    "headline":            { "type": "string"  },
+    "body":                { "type": "text"    },
+    "image_url":           { "type": "string"  },
+    "link_url":            { "type": "string"  },
+    "cta_label":           { "type": "string"  },
+    "is_simple_image":     { "type": "boolean", "default": false },
+    "background_color":    { "type": "string"  },
+    "text_color":          { "type": "string"  },
+
+    "ad_space": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ad-package.ad-package",
+      "inversedBy": "reservations"
+    },
+    "advertiser": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::advertiser.advertiser",
+      "inversedBy": "reservations"
+    }
+  }
+}

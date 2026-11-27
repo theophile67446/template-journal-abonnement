@@ -1,0 +1,72 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tenders",
+  "info": {
+    "singularName": "tender",
+    "pluralName": "tenders",
+    "displayName": "Tender"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "reference": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "sector": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "publishDate": {
+      "type": "date"
+    },
+    "deadline": {
+      "type": "date"
+    },
+    "estimatedAmount": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "documentsUrl": {
+      "type": "string"
+    },
+    "contactEmail": {
+      "type": "string"
+    },
+    "document": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"]
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["ouvert", "en-evaluation", "attribue", "clos"],
+      "default": "ouvert"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "isPremium": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

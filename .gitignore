@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------------
+# Monorepo Template Journal — règles communes (les .gitignore de chaque
+# application restent actifs et s'appliquent à leur sous-arbre).
+# ---------------------------------------------------------------------------
+
+# Dépendances
+node_modules/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+
+# Builds et artefacts
+.next/
+out/
+dist/
+build/
+temp-dist/
+.expo/
+web-build/
+.turbo/
+.vercel/
+.angular/
+coverage/
+*.tsbuildinfo
+
+# Secrets / environnement (les .env.example sont versionnés)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Caches et données locales
+.strapi/
+.npm-cache/
+.manus-logs/
+.cache/
+storage/
+.prisma/
+.android/
+*.log
+.DS_Store
+Thumbs.db
+
+# Archives de déploiement
+*.tgz
+*.tar.gz

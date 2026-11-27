@@ -1,0 +1,86 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sponsored_campaigns",
+  "info": {
+    "singularName": "sponsored-campaign",
+    "pluralName": "sponsored-campaigns",
+    "displayName": "Campagne sponsorisée",
+    "description": "Lie un article à un annonceur avec un modèle de diffusion, des dates et un prix contractuel"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "article": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::article.article",
+      "required": true
+    },
+    "advertiser": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::advertiser.advertiser",
+      "inversedBy": "sponsoredCampaigns",
+      "required": true
+    },
+    "adPackage": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ad-package.ad-package"
+    },
+    "sponsorshipModel": {
+      "type": "enumeration",
+      "enum": ["evergreen", "featured_window", "auto_archive", "full_unpublish"],
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["draft", "scheduled", "active", "boost_ended", "completed", "cancelled"],
+      "default": "draft"
+    },
+    "startAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "endAt": {
+      "type": "datetime"
+    },
+    "boostDays": {
+      "type": "integer",
+      "min": 0,
+      "default": 0
+    },
+    "boostEndsAt": {
+      "type": "datetime"
+    },
+    "isPermanentBadge": {
+      "type": "boolean",
+      "default": false
+    },
+    "priceAmount": {
+      "type": "decimal",
+      "min": 0
+    },
+    "priceCurrency": {
+      "type": "string",
+      "default": "XAF"
+    },
+    "contractReference": {
+      "type": "string"
+    },
+    "commercialPackage": {
+      "type": "string"
+    },
+    "createdByAdmin": {
+      "type": "string"
+    },
+    "lastLifecycleRunAt": {
+      "type": "datetime"
+    },
+    "notes": {
+      "type": "text"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "newsletter_subscribers",
+  "info": {
+    "singularName": "newsletter-subscriber",
+    "pluralName": "newsletter-subscribers",
+    "displayName": "Newsletter Subscriber"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "email": { "type": "email", "required": true, "unique": true },
+    "topics": { "type": "json" },
+    "isActive": { "type": "boolean", "default": true },
+    "isConfirmed": { "type": "boolean", "default": false },
+    "confirmedAt": { "type": "datetime" },
+    "unsubscribeToken": { "type": "string" },
+    "source": {
+      "type": "enumeration",
+      "enum": ["footer", "page", "banner", "other"],
+      "default": "page"
+    }
+  }
+}

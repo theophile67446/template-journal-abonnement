@@ -1,0 +1,13 @@
+{
+  "kind": "singleType",
+  "collectionName": "newsletter_setting",
+  "info": {
+    "singularName": "newsletter-setting",
+    "pluralName": "newsletter-settings",
+    "displayName": "Newsletter Setting"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "isEnabled": { "type": "boolean", "default": true }
+  }
+}

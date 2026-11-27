@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "advertisers",
+  "info": {
+    "singularName": "advertiser",
+    "pluralName": "advertisers",
+    "displayName": "Annonceur"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "company_name": { "type": "string", "required": true },
+    "contact_email": { "type": "email", "required": true },
+    "contact_phone": { "type": "string" },
+    "address": { "type": "text" },
+    "payment_method": {
+      "type": "enumeration",
+      "enum": ["credit_card", "bank_transfer", "invoice"],
+      "default": "invoice"
+    },
+    "is_active": { "type": "boolean", "default": true },
+    "notes": { "type": "text" },
+    "banners": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::ad-banner.ad-banner",
+      "mappedBy": "advertiser"
+    },
+    "reservations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::ad-reservation.ad-reservation",
+      "mappedBy": "advertiser"
+    },
+    "sponsoredCampaigns": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::sponsored-campaign.sponsored-campaign",
+      "mappedBy": "advertiser"
+    }
+  }
+}

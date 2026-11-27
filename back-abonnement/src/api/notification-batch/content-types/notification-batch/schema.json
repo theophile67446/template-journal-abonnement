@@ -1,0 +1,31 @@
+{
+    "kind": "collectionType",
+    "collectionName": "notification_batches",
+    "info": {
+        "singularName": "notification-batch",
+        "pluralName": "notification-batches",
+        "displayName": "Notification Batch"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "message": {
+            "type": "text"
+        },
+        "audience": {
+            "type": "string"
+        },
+        "recipients": {
+            "type": "integer",
+            "default": 0
+        },
+        "date": {
+            "type": "string"
+        }
+    }
+}

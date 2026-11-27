@@ -1,0 +1,62 @@
+{
+  "_comment": "RÈGLE T-02 : Les agrégats journaliers sont PRÉ-CALCULÉS (cache). Une fois isFrozen=true, le jour est clôturé et ne sera plus recalculé. Le jour courant (J) est toujours live — fusionner daily(J-1..from) + events(today) dans les services de lecture (M5). RÈGLE R-02 : Ces agrégats ne sont jamais supprimés même si la campagne passe à completed.",
+  "kind": "collectionType",
+  "collectionName": "sponsored_analytics_dailies",
+  "info": {
+    "singularName": "sponsored-analytics-daily",
+    "pluralName": "sponsored-analytics-dailies",
+    "displayName": "Agrégat analytics journalier",
+    "description": "Cache pré-calculé par campagne et par jour — isFrozen=true une fois le jour clôturé (T-02)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "campaign": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::sponsored-campaign.sponsored-campaign",
+      "required": true
+    },
+    "date": {
+      "type": "date",
+      "required": true
+    },
+    "pageViews": {
+      "type": "integer",
+      "default": 0
+    },
+    "uniqueSessions": {
+      "type": "integer",
+      "default": 0
+    },
+    "outboundClicks": {
+      "type": "integer",
+      "default": 0
+    },
+    "readCompleteCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "conversionCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "avgDwellSeconds": {
+      "type": "float",
+      "default": 0
+    },
+    "ctr": {
+      "type": "float",
+      "default": 0
+    },
+    "topReferrers": {
+      "type": "json"
+    },
+    "isFrozen": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "newsletter_topics",
+  "info": {
+    "singularName": "newsletter-topic",
+    "pluralName": "newsletter-topics",
+    "displayName": "Newsletter — Thématique"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "topicId":     { "type": "string", "required": true, "unique": true },
+    "label":       { "type": "string", "required": true },
+    "description": { "type": "string" },
+    "color":       { "type": "string" },
+    "sortOrder":   { "type": "integer", "default": 0 },
+    "isActive":    { "type": "boolean", "default": true }
+  }
+}

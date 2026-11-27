@@ -1,0 +1,67 @@
+{
+    "kind": "collectionType",
+    "collectionName": "invoices",
+    "info": {
+        "singularName": "invoice",
+        "pluralName": "invoices",
+        "displayName": "Invoice"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "reference": {
+            "type": "string",
+            "required": true
+        },
+        "subscriberId": {
+            "type": "string"
+        },
+        "subscriptionId": {
+            "type": "string"
+        },
+        "date": {
+            "type": "string"
+        },
+        "period": {
+            "type": "string"
+        },
+        "amount": {
+            "type": "string"
+        },
+        "paymentStatus": {
+            "type": "string",
+            "default": "En attente"
+        },
+        "paymentTransactionId": {
+            "type": "string"
+        },
+        "paymentProvider": {
+            "type": "string"
+        },
+        "paymentReference": {
+            "type": "string"
+        },
+        "paymentPhone": {
+            "type": "string"
+        },
+        "paymentProofUrl": {
+            "type": "string"
+        },
+        "paymentProofName": {
+            "type": "string"
+        },
+        "paymentProofUploadedAt": {
+            "type": "datetime"
+        },
+        "paidAt": {
+            "type": "datetime"
+        },
+        "failureReason": {
+            "type": "text"
+        },
+        "organizationId": {
+            "type": "string"
+        }
+    }
+}

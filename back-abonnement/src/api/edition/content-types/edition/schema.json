@@ -1,0 +1,179 @@
+{
+  "kind": "collectionType",
+  "collectionName": "editions",
+  "info": {
+    "singularName": "edition",
+    "pluralName": "editions",
+    "displayName": "Edition",
+    "description": "Gère les éditions du journal avec support PDF"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": [
+      "createdAt",
+      "updatedAt"
+    ],
+    "draftandpublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255,
+      "minLength": 1,
+      "configurable": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "configurable": false
+    },
+    "type": {
+      "type": "string",
+      "configurable": false
+    },
+    "typeLabel": {
+      "type": "string",
+      "configurable": false
+    },
+    "num": {
+      "type": "string",
+      "maxLength": 64,
+      "configurable": false
+    },
+    "publicationStatus": {
+      "type": "enumeration",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ],
+      "default": "draft",
+      "configurable": false
+    },
+    "summary": {
+      "type": "text",
+      "configurable": false
+    },
+    "pages": {
+      "type": "integer",
+      "configurable": false
+    },
+    "pageCount": {
+      "type": "integer",
+      "configurable": false
+    },
+    "views": {
+      "type": "integer",
+      "default": 0,
+      "configurable": false
+    },
+    "cover": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false,
+      "configurable": false,
+      "required": false
+    },
+    "coverUrl": {
+      "type": "string",
+      "configurable": false
+    },
+    "pdfFile": {
+      "allowedTypes": [
+        "files"
+      ],
+      "type": "media",
+      "multiple": false,
+      "configurable": false,
+      "required": false
+    },
+    "pdfUrl": {
+      "type": "string",
+      "configurable": false
+    },
+    "readerPages": {
+      "type": "json",
+      "configurable": false
+    },
+    "processingStatus": {
+      "type": "enumeration",
+      "enum": [
+        "missing",
+        "queued",
+        "processing",
+        "ready",
+        "failed"
+      ],
+      "default": "missing",
+      "configurable": false
+    },
+    "processingError": {
+      "type": "text",
+      "configurable": false
+    },
+    "fileSize": {
+      "type": "biginteger",
+      "configurable": false
+    },
+    "sha256": {
+      "type": "string",
+      "configurable": false
+    },
+    "audioStatus": {
+      "type": "enumeration",
+      "enum": [
+        "missing",
+        "queued",
+        "generating",
+        "ready",
+        "failed"
+      ],
+      "default": "missing",
+      "configurable": false
+    },
+    "audioProvider": {
+      "type": "string",
+      "configurable": false
+    },
+    "audioModel": {
+      "type": "string",
+      "configurable": false
+    },
+    "audioVoice": {
+      "type": "string",
+      "configurable": false
+    },
+    "audioUrl": {
+      "type": "string",
+      "configurable": false
+    },
+    "audioSegments": {
+      "type": "json",
+      "configurable": false
+    },
+    "audioNarration": {
+      "type": "text",
+      "configurable": false
+    },
+    "audioGeneratedAt": {
+      "type": "datetime",
+      "configurable": false
+    },
+    "audioError": {
+      "type": "text",
+      "configurable": false
+    },
+    "deletedAt": {
+      "type": "datetime",
+      "configurable": false
+    }
+  }
+}

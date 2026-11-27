@@ -1,0 +1,111 @@
+{
+    "kind": "collectionType",
+    "collectionName": "renewal_intents",
+    "info": {
+        "singularName": "renewal-intent",
+        "pluralName": "renewal-intents",
+        "displayName": "Renewal Intent"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "subscriberId": {
+            "type": "string",
+            "required": true
+        },
+        "subscriberEmail": {
+            "type": "email"
+        },
+        "offerId": {
+            "type": "string",
+            "required": true
+        },
+        "offerName": {
+            "type": "string"
+        },
+        "amount": {
+            "type": "string"
+        },
+        "amountNum": {
+            "type": "integer",
+            "default": 0
+        },
+        "currency": {
+            "type": "string",
+            "default": "XAF"
+        },
+        "startDate": {
+            "type": "string"
+        },
+        "endDate": {
+            "type": "string"
+        },
+        "renewalMode": {
+            "type": "enumeration",
+            "enum": [
+                "new",
+                "stack",
+                "manual_override"
+            ],
+            "default": "new"
+        },
+        "intentStatus": {
+            "type": "enumeration",
+            "enum": [
+                "draft",
+                "pending_payment",
+                "paid",
+                "activated",
+                "cancelled",
+                "expired"
+            ],
+            "default": "draft"
+        },
+        "createdBy": {
+            "type": "enumeration",
+            "enum": [
+                "subscriber",
+                "admin",
+                "system"
+            ],
+            "default": "subscriber"
+        },
+        "createdByAdmin": {
+            "type": "string"
+        },
+        "sourceChannel": {
+            "type": "enumeration",
+            "enum": [
+                "web",
+                "admin",
+                "whatsapp",
+                "support",
+                "system"
+            ],
+            "default": "web"
+        },
+        "expiresAt": {
+            "type": "datetime"
+        },
+        "activatedAt": {
+            "type": "datetime"
+        },
+        "cancelledAt": {
+            "type": "datetime"
+        },
+        "organizationId": {
+            "type": "string"
+        },
+        "billingScope": {
+            "type": "enumeration",
+            "enum": ["individual", "organization"],
+            "default": "individual"
+        },
+        "seatCount": {
+            "type": "integer",
+            "default": 1,
+            "min": 1
+        }
+    }
+}

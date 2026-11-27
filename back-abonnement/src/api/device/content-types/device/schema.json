@@ -1,0 +1,58 @@
+{
+    "kind": "collectionType",
+    "collectionName": "devices",
+    "info": {
+        "singularName": "device",
+        "pluralName": "devices",
+        "displayName": "Device"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "subscriberId": {
+            "type": "string",
+            "required": true
+        },
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "deviceType": {
+            "type": "string"
+        },
+        "browser": {
+            "type": "string"
+        },
+        "lastActive": {
+            "type": "string"
+        },
+        "ip": {
+            "type": "string"
+        },
+        "current": {
+            "type": "boolean",
+            "default": false
+        },
+        "fingerprint": {
+            "type": "string"
+        },
+        "userAgent": {
+            "type": "text"
+        },
+        "pushToken": {
+            "type": "text"
+        },
+        "pushPlatform": {
+            "type": "enumeration",
+            "enum": [
+                "web",
+                "android",
+                "ios"
+            ]
+        },
+        "pushTokenUpdatedAt": {
+            "type": "datetime"
+        }
+    }
+}

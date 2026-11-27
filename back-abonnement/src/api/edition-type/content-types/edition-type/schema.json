@@ -1,0 +1,37 @@
+{
+    "kind": "collectionType",
+    "collectionName": "edition_types",
+    "info": {
+        "singularName": "edition-type",
+        "pluralName": "edition-types",
+        "displayName": "Edition Type"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "code": {
+            "type": "string",
+            "required": true
+        },
+        "description": {
+            "type": "text"
+        },
+        "active": {
+            "type": "boolean",
+            "default": true
+        },
+        "displayOrder": {
+            "type": "integer",
+            "default": 0
+        },
+        "namingPattern": {
+            "type": "string",
+            "default": "label-date"
+        }
+    }
+}

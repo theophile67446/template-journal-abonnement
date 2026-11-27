@@ -1,0 +1,7 @@
+"use client";
+
+import NotFound from "@/src-pages/NotFound";
+
+export default function Page() {
+  return <NotFound />;
+}

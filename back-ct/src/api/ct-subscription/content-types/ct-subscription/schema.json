@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ct_subscriptions",
+  "info": {
+    "singularName": "ct-subscription",
+    "pluralName": "ct-subscriptions",
+    "displayName": "CT Subscription",
+    "description": "Abonnements des lecteurs front-ct"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "subscriber": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::ct-subscriber.ct-subscriber",
+      "inversedBy": "subscription"
+    },
+    "planCode": {
+      "type": "string"
+    },
+    "planLabel": {
+      "type": "string"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["actif", "expiré", "suspendu", "annulé", "en_attente"],
+      "default": "en_attente"
+    },
+    "coversDigital": {
+      "type": "boolean",
+      "default": true
+    },
+    "coversPdf": {
+      "type": "boolean",
+      "default": false
+    },
+    "startDate": {
+      "type": "date"
+    },
+    "endDate": {
+      "type": "date"
+    },
+    "autoRenew": {
+      "type": "boolean",
+      "default": false
+    },
+    "paymentMethod": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "text"
+    }
+  }
+}

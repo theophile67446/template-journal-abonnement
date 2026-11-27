@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "legal_notice_types",
+  "info": {
+    "singularName": "legal-notice-type",
+    "pluralName": "legal-notice-types",
+    "displayName": "Legal Notice Type"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "priceFcf": {
+      "type": "integer",
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

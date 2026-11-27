@@ -1,0 +1,40 @@
+{
+  "_comment": "RÈGLE R-05 : Toute action automatique du cron lifecycle (boost expiré, campagne terminée, archivage, dépublication) DOIT produire une entrée dans cette collection. Les logs sont append-only — jamais modifiés. Ils servent d'audit trail et d'aide au diagnostic.",
+  "kind": "collectionType",
+  "collectionName": "sponsored_lifecycle_logs",
+  "info": {
+    "singularName": "sponsored-lifecycle-log",
+    "pluralName": "sponsored-lifecycle-logs",
+    "displayName": "Log lifecycle sponsorisé",
+    "description": "Audit trail de toutes les transitions automatiques du moteur lifecycle (R-05)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "campaign": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::sponsored-campaign.sponsored-campaign",
+      "required": true
+    },
+    "action": {
+      "type": "string",
+      "required": true
+    },
+    "previousStatus": {
+      "type": "string"
+    },
+    "newStatus": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "json"
+    },
+    "executedAt": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}

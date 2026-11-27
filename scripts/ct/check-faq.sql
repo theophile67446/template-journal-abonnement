@@ -1,0 +1,1 @@
+SELECT action, enabled FROM strapi.up_permissions WHERE action LIKE "%faq%";

@@ -1,0 +1,57 @@
+{
+  "name": "back-ct",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "seed": "node ./scripts/seed.js",
+    "seed:ct": "node ./scripts/seed.js",
+    "migrate:breaking-news-v2": "node ./scripts/migrate-breaking-news-v2.js",
+    "migrate:breaking-news-v2:dry": "node ./scripts/migrate-breaking-news-v2.js --dry-run",
+    "test:display-rules": "npx --yes tsx ./src/api/breaking-news/services/display-rules.test.ts",
+    "test:slot-conflict": "npx --yes tsx ./src/api/breaking-news/services/slot-conflict.test.ts",
+    "test:lifecycle-rules": "npx --yes tsx ./src/api/sponsored-campaign/services/lifecycle-rules.test.ts",
+    "migrate:sponsored-legacy": "node ./scripts/migrate-sponsored-legacy.js",
+    "migrate:sponsored-legacy:dry": "node ./scripts/migrate-sponsored-legacy.js --dry-run",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+  },
+  "dependencies": {
+    "@ckeditor/strapi-plugin-ckeditor": "^1.1.2",
+    "@strapi/plugin-cloud": "5.46.0",
+    "@strapi/plugin-users-permissions": "5.46.0",
+    "@strapi/strapi": "5.46.0",
+    "fs-extra": "^10.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mime-types": "^2.1.27",
+    "mysql2": "3.20.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "axios": "^1.16.1",
+    "cheerio": "^1.2.0",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.0.0 <=24.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "a3d71195-07ee-488b-8ffc-b93145297e83",
+    "installId": "4384c7da95402432bd358e9cb732f290cf4e1bda65579b8da10ea42ac03f2784"
+  }
+}

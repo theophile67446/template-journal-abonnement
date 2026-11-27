@@ -1,0 +1,29 @@
+{
+    "kind": "collectionType",
+    "collectionName": "activity_logs",
+    "info": {
+        "singularName": "activity-log",
+        "pluralName": "activity-logs",
+        "displayName": "Activity Log"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "actor": {
+            "type": "string"
+        },
+        "action": {
+            "type": "string"
+        },
+        "target": {
+            "type": "string"
+        },
+        "date": {
+            "type": "string"
+        },
+        "ip": {
+            "type": "string"
+        }
+    }
+}

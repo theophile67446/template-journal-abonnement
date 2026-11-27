@@ -1,0 +1,130 @@
+# CT-DIGITAL-2026 — mobile-ab-ct (Application Mobile Cameroon Tribune)
+# Cline Rules — IA Context
+
+## PROJET
+Application mobile React Native / Expo — portail abonné mobile de Cameroon Tribune (SOPECAM).
+Authentification, lecture d'articles, kiosque PDF, gestion d'abonnement, notifications push.
+Données via back-abonnement (Strapi v5, :1337).
+
+## STACK
+- Expo SDK 52 — Expo Router (file-based routing)
+- React Native + TypeScript 5
+- StyleSheet.create — styles natifs UNIQUEMENT (pas de Tailwind)
+- Ionicons / @expo/vector-icons — icônes
+- SecureStore — stockage sécurisé du token (jamais AsyncStorage)
+- expo-notifications — notifications push
+- Bundle ID : com.cameroontribune.abonnement
+
+## ARCHITECTURE
+```
+app/
+  _layout.tsx / index.tsx / onboarding.tsx / connexion.tsx
+  premiere-connexion.tsx / changer-mot-de-passe.tsx
+  reinitialiser-mot-de-passe.tsx
+  (subscriber)/
+    _layout.tsx           → guard session + mustChangePassword
+    (tabs)/               → navigation onglets
+      index.tsx (accueil) kiosque.tsx abonnement.tsx profil.tsx
+      recherche.tsx compte.tsx facturation.tsx appareils.tsx
+      notifications.tsx securite.tsx support.tsx lire.tsx
+    lecteur/              → lecteur PDF/article
+    abonnement-new.tsx payment-abonnement.tsx
+  (admin)/
+    (tabs)/               → abonnements, abonnes, analytics, campagnes,
+                            editions, logs, notifications, parametres,
+                            support, types-editions, menu
+components/
+  ct-ui.tsx               → CTButton, CTCard, CTHero, CTScreen
+  edition-card.tsx / page-header.tsx / themed-text.tsx
+constants/
+  theme.ts                → Colors, Spacing, Radius, Typography
+contexts/ hooks/ lib/
+```
+
+## CONVENTIONS ABSOLUES
+
+### Styles — StyleSheet.create
+```typescript
+import { StyleSheet } from "react-native";
+import { Colors, Spacing, Radius } from "@/constants/theme";
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: Colors.light.background,
+    padding: Spacing.md,
+    borderRadius: Radius.md,
+  },
+  title: {
+    fontFamily: "Inter-SemiBold",
+    fontSize: 16,
+    color: Colors.light.text,
+  },
+});
+```
+
+### Navigation Expo Router
+```typescript
+import { router, useLocalSearchParams } from "expo-router";
+
+router.push("/(subscriber)/(tabs)/kiosque");
+router.replace("/connexion");
+
+const { slug } = useLocalSearchParams<{ slug: string }>();
+```
+
+### Session — SecureStore (jamais AsyncStorage)
+```typescript
+import * as SecureStore from "expo-secure-store";
+
+await SecureStore.setItemAsync("ct-token", token);
+const token = await SecureStore.getItemAsync("ct-token");
+await SecureStore.deleteItemAsync("ct-token"); // logout
+```
+
+### Appels API
+```typescript
+const token = await SecureStore.getItemAsync("ct-token");
+const res = await fetch(`${process.env.EXPO_PUBLIC_BACK_URL}/api/[endpoint]`, {
+  headers: { Authorization: `Bearer ${token}` },
+});
+```
+
+### Composants CT (ct-ui.tsx)
+```typescript
+<CTButton label="Se connecter" variant="primary" onPress={fn} loading={false} />
+<CTCard elevation={1}><CTCardContent>{children}</CTCardContent></CTCard>
+<CTScreen title="Kiosque" showBack scrollable>{children}</CTScreen>
+```
+
+### mustChangePassword
+```typescript
+// Vérifier après chaque login et dans _layout.tsx du groupe (subscriber)
+if (payload.mustChangePassword) {
+  router.replace("/changer-mot-de-passe");
+}
+```
+
+## VARIABLES D'ENVIRONNEMENT
+- `EXPO_PUBLIC_BACK_URL` — URL back-abonnement :1337
+- `EXPO_PUBLIC_STRAPI_URL` — URL back-ct :1338
+
+## IDENTITÉ VISUELLE
+- CT Green #0A8A43, CT Red #F21F26, CT Blue #1FA9E1
+- CT Yellow #E8C21A (premium), CT Anthracite #1D2939, CT Cream #F8F8F5
+- Dark mode : fond #121212, carte #1E1E1E, texte #F5F5F5
+
+## RÈGLES CRITIQUES — NE JAMAIS FAIRE
+- ❌ Styles inline — toujours StyleSheet.create()
+- ❌ AsyncStorage pour le token — toujours SecureStore
+- ❌ Appels API sans token Authorization
+- ❌ Ignorer mustChangePassword
+- ❌ id integer depuis l'API — toujours documentId
+- ❌ Dupliquer tokens design — toujours constants/theme.ts
+- ❌ useEffect pour navigation — toujours router.push/replace
+- ❌ Tailwind — pas disponible sur React Native
+
+## RELATIONS INTER-PROJETS
+- back-abonnement (../back-abonnement) : source principale, :1337
+- back-ct (../ct/back-ct) : articles, :1338
+- abonnement (../abonnement) : portail web équivalent, :443
+- VPS : srv1603650.hstgr.cloud, Docker ct-net
